@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de Renovación Web — Solar Servicios Sociales</title>
+  <meta name="description" content="Presentación visual Antes y Después de la renovación web para Solar Servicios Sociales.">
+  <link rel="icon" href="assets/logo-solar.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================================
+       FIXED 16:9 STAGE: MANDATORY BASE STYLES
+       Include this ENTIRE file in every presentation.
+       Slides are authored at 1920×1080 and scaled as a whole.
+       =========================================== */
+
+    /* 1. Lock the browser viewport */
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--stage-bg, #0b2436);
+    }
+
+    /* 2. Full-window deck viewport */
+    .deck-viewport {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: var(--stage-bg, #0b2436);
+    }
+
+    /* 3. Fixed 16:9 design canvas.
+       JavaScript sets transform: translate(...) scale(...). */
+    .deck-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        transform-origin: 0 0;
+        background: var(--slide-bg, #fff);
+    }
+
+    /* 4. Slides stack inside the fixed stage.
+       Content must be laid out at 1920×1080, not reflowed per device. */
+    .slide {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        background: var(--slide-bg, #fff);
+        transition: opacity 0.35s ease;
+    }
+
+    .slide.active,
+    .slide.visible {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 1;
+    }
+
+    /* 5. Keep media inside authored slide bounds */
+    img,
+    video,
+    canvas,
+    svg {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    /* 6. Presentation chrome stays outside the slide design system */
+    .deck-controls {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        z-index: 1000;
+    }
+
+    /* 7. Print one fixed-size slide per page */
+    @media print {
+        html,
+        body {
+            width: 1920px;
+            height: auto;
+            overflow: visible;
+            background: #fff;
+        }
+
+        .deck-viewport {
+            position: static;
+            overflow: visible;
+            background: #fff;
+        }
+
+        .deck-stage {
+            position: static;
+            width: auto;
+            height: auto;
+            transform: none !important;
+            background: none;
+        }
+
+        .slide {
+            position: relative;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            width: 1920px;
+            height: 1080px;
+            break-after: page;
+            page-break-after: always;
+        }
+
+        .slide:last-child {
+            break-after: auto;
+            page-break-after: auto;
+        }
+
+        .deck-controls,
+        .deck-progress {
+            display: none !important;
+        }
+    }
+
+    /* 8. Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.2s !important;
+        }
+    }
+
+    /* ===========================================
+       SOLAR SERVICIOS SOCIALES — DECK THEME
+       =========================================== */
+    :root {
+      --stage-bg: #0b2436;
+      --slide-bg: #f6f9fc;
+      --blue-deep: #124b70;
+      --blue-brand: #1c6a9c;
+      --blue-soft: #e6f0f7;
+      --red-cta: #cc392a;
+      --green-wa: #126b36;
+      --ink: #182430;
+      --ink-muted: #3b4c5e;
+      --border: #cbd8e4;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Open Sans", system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    .slide {
+      padding: 64px 88px 110px;
+      background: linear-gradient(160deg, #ffffff 0%, #f4f8fb 100%);
+      font-family: "Open Sans", system-ui, sans-serif;
+    }
+
+    .slide--deep {
+      background: linear-gradient(135deg, #0d3854 0%, #124b70 60%, #1c6a9c 100%);
+      color: #ffffff;
+    }
+
+    /* Top slide header */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-family: "Heebo", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .slide--deep .slide-kicker {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .slide-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "Heebo", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
+    .slide-brand-mini img {
+      height: 52px;
+      width: auto;
+    }
+
+    .slide-title {
+      font-family: "Heebo", sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .slide--deep .slide-title {
+      color: #ffffff;
+    }
+
+    .slide-subtitle {
+      font-size: 29px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      max-width: 1380px;
+      margin-bottom: 38px;
+    }
+
+    .slide--deep .slide-subtitle {
+      color: #dbeaf5;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.visible .d1 { transition-delay: 0.06s; }
+    .slide.visible .d2 { transition-delay: 0.14s; }
+    .slide.visible .d3 { transition-delay: 0.22s; }
+    .slide.visible .d4 { transition-delay: 0.30s; }
+
+    /* Slide 1: Cover */
+    .cover-layout {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .cover-title {
+      font-family: "Heebo", sans-serif;
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.06;
+      color: #ffffff;
+      margin-bottom: 26px;
+    }
+
+    .cover-lead {
+      font-size: 34px;
+      line-height: 1.4;
+      color: #e4f0f8;
+      margin-bottom: 42px;
+      max-width: 920px;
+    }
+
+    .cover-pills {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cover-pill {
+      padding: 14px 26px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-family: "Heebo", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .cover-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 56px 48px;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-card img {
+      height: 220px;
+      width: auto;
+      margin: 0 auto 28px;
+    }
+
+    .cover-card__caption {
+      font-family: "Heebo", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      line-height: 1.35;
+    }
+
+    .cover-card__sub {
+      margin-top: 10px;
+      font-size: 21px;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 2: 3 Pillar cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      margin-top: 20px;
+    }
+
+    .pillar-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-top: 10px solid var(--blue-deep);
+      border-radius: 22px;
+      padding: 42px 36px;
+      box-shadow: 0 12px 32px rgba(18, 75, 112, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pillar-card__icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Heebo", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    .pillar-card h3 {
+      font-family: "Heebo", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+
+    .pillar-card p {
+      font-size: 25px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 3: 4 Diagnostic findings */
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .finding-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-left: 10px solid var(--red-cta);
+      border-radius: 20px;
+      padding: 34px 36px;
+      box-shadow: 0 10px 28px rgba(18, 75, 112, 0.07);
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .finding-num {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fdeceb;
+      color: var(--red-cta);
+      font-family: "Heebo", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finding-card h3 {
+      font-family: "Heebo", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .finding-card p {
+      font-size: 23px;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    /* Slides 4 & 6: Desktop Before / After */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .shot-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(18, 75, 112, 0.1);
+    }
+
+    .shot-box--after {
+      border-color: var(--green-wa);
+      box-shadow: 0 16px 38px rgba(18, 107, 54, 0.14);
+    }
+
+    .shot-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .badge-before,
+    .badge-after {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: "Heebo", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-before {
+      background: #fdeceb;
+      color: var(--red-cta);
+    }
+
+    .badge-after {
+      background: #e6f4ec;
+      color: var(--green-wa);
+    }
+
+    .shot-note {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .shot-frame {
+      width: 100%;
+      height: 490px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #d5e0eb;
+      background: #f0f4f8;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .takeaways-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .takeaway-pill {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--blue-deep);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+
+    /* Slide 5: Mobile Before / After */
+    .mobile-compare-layout {
+      display: grid;
+      grid-template-columns: 420px 420px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .phone-frame {
+      background: #182430;
+      border-radius: 36px;
+      padding: 16px;
+      box-shadow: 0 20px 48px rgba(18, 75, 112, 0.2);
+    }
+
+    .phone-frame--after {
+      background: var(--blue-deep);
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 620px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .mobile-points {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .mobile-point {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-left: 10px solid var(--green-wa);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 10px 24px rgba(18, 75, 112, 0.08);
+    }
+
+    .mobile-point h3 {
+      font-family: "Heebo", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 8px;
+    }
+
+    .mobile-point p {
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 7: Contact focus */
+    .contact-showcase {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .shot-frame--tall {
+      height: 620px;
+    }
+
+    /* Slide 8: 4-step timeline */
+    .timeline-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .step-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-top: 10px solid var(--blue-brand);
+      border-radius: 20px;
+      padding: 36px 30px;
+      box-shadow: 0 12px 30px rgba(18, 75, 112, 0.08);
+    }
+
+    .step-box--current {
+      border-top-color: var(--red-cta);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--blue-deep);
+      color: #ffffff;
+      font-family: "Heebo", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .step-box--current .step-num {
+      background: var(--red-cta);
+    }
+
+    .step-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      text-transform: uppercase;
+    }
+
+    .step-box--current .step-tag {
+      color: var(--red-cta);
+    }
+
+    .step-box h3 {
+      font-family: "Heebo", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .step-box p {
+      font-size: 22px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Slide 9: Closing CTA */
+    .closing-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1350px;
+    }
+
+    .closing-actions {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .deck-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 40px;
+      border-radius: 16px;
+      font-family: "Heebo", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .deck-cta--primary {
+      background: var(--red-cta);
+      color: #ffffff;
+    }
+
+    .deck-cta--secondary {
+      background: #ffffff;
+      color: var(--blue-deep);
+    }
+
+    /* Outside stage: progress & controls */
+    .deck-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 1000;
+    }
+
+    .deck-progress__bar {
+      height: 100%;
+      width: 11.1%;
+      background: #48a7e0;
+      transition: width 0.25s ease;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(14, 34, 51, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: #ffffff;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .ctrl-btn--accent {
+      background: #cc392a;
+      border-color: #cc392a;
+    }
+
+    .ctrl-counter {
+      padding: 0 8px;
+      color: #dbeaf5;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-progress" aria-hidden="true">
+    <div class="deck-progress__bar" id="progressBar"></div>
+  </div>
+
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide slide--deep active" aria-label="Portada">
+        <div class="cover-layout">
+          <div>
+            <span class="slide-kicker reveal d1">Propuesta de Mejora Web</span>
+            <h1 class="cover-title reveal d2">Solar Servicios Sociales</h1>
+            <p class="cover-lead reveal d3">
+              La misma identidad de siempre, con una página mucho más clara, rápida y cómoda para las familias.
+            </p>
+            <div class="cover-pills reveal d4">
+              <span class="cover-pill">Más clara</span>
+              <span class="cover-pill">Pensada para personas mayores</span>
+              <span class="cover-pill">Cómoda en el celular</span>
+            </div>
+          </div>
+
+          <div class="cover-card reveal d3">
+            <img src="assets/logo-solar.png" alt="Logo Solar Servicios Sociales">
+            <p class="cover-card__caption">Comparativa visual<br>Antes y Después</p>
+            <p class="cover-card__sub">Diagnóstico simple y versión renovada lista para probar</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: POR QUÉ RENOVARLA -->
+      <section class="slide" aria-label="Por qué renovarla">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">El punto de partida</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">¿Por qué renovar la página hoy?</h2>
+        <p class="slide-subtitle reveal d2">Quien entra a buscar un servicio de sepelio o una urgencia médica necesita respuestas en segundos, sin complicaciones.</p>
+
+        <div class="cards-3">
+          <article class="pillar-card reveal d2">
+            <div class="pillar-card__icon">1</div>
+            <h3>Para personas mayores</h3>
+            <p>Letras nítidas, buen contraste y textos directos. Sin renglones inclinados difíciles de leer ni pantallas eternas.</p>
+          </article>
+          <article class="pillar-card reveal d3">
+            <div class="pillar-card__icon">2</div>
+            <h3>Para momentos urgentes</h3>
+            <p>El 0800 de atención las 24 horas siempre visible arriba de todo, acompañado de una guía simple en 3 pasos.</p>
+          </article>
+          <article class="pillar-card reveal d4">
+            <div class="pillar-card__icon">3</div>
+            <h3>Para usar desde el celular</h3>
+            <p>Cada teléfono y correo se puede tocar para llamar o escribir al instante, sin botones que tapen la lectura.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: QUÉ ENCONTRAMOS HOY -->
+      <section class="slide" aria-label="Qué encontramos hoy">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Diagnóstico actual</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Qué encontramos en la página actual</h2>
+        <p class="slide-subtitle reveal d2">Cuatro trabas concretas que hoy frenan o confunden a quien entra buscando ayuda:</p>
+
+        <div class="findings-grid">
+          <div class="finding-card reveal d1">
+            <span class="finding-num">1</span>
+            <div>
+              <h3>Teléfonos que no llaman</h3>
+              <p>Ningún número de la web se puede tocar desde el celular para llamar; la persona tiene que copiarlo a mano.</p>
+            </div>
+          </div>
+          <div class="finding-card reveal d2">
+            <span class="finding-num">2</span>
+            <div>
+              <h3>Atención 24 hs escondida</h3>
+              <p>El aviso de atención las 24 horas por siniestros aparece recién al final de toda la página.</p>
+            </div>
+          </div>
+          <div class="finding-card reveal d3">
+            <span class="finding-num">3</span>
+            <div>
+              <h3>Lectura cansadora y repetida</h3>
+              <p>Se repiten los mismos textos dos veces, en letra gris clara e inclinada, alargando demasiado el recorrido.</p>
+            </div>
+          </div>
+          <div class="finding-card reveal d4">
+            <span class="finding-num">4</span>
+            <div>
+              <h3>Información faltante o cruzada</h3>
+              <p>La página de Boulevard Sepelios está vacía de datos útiles y en la portada aparecen dos direcciones y teléfonos distintos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ANTES Y DESPUÉS — PORTADA PC -->
+      <section class="slide" aria-label="Antes y Después en computadora">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Comparativa · Computadora</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Portada principal: Antes y Después</h2>
+
+        <div class="compare-grid reveal d2">
+          <div class="shot-box">
+            <div class="shot-badge-row">
+              <span class="badge-before">ANTES</span>
+              <span class="shot-note">Solo se ve la foto de recepción recortada</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/comparativa/antes-desktop.jpg" alt="Página actual de Solar en computadora">
+            </div>
+          </div>
+
+          <div class="shot-box shot-box--after">
+            <div class="shot-badge-row">
+              <span class="badge-after">DESPUÉS</span>
+              <span class="shot-note">Mensaje claro, 0800 y WhatsApp en el primer segundo</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/comparativa/despues-desktop.jpg" alt="Nueva propuesta de Solar en computadora">
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaways-3 reveal d3">
+          <div class="takeaway-pill">Se entiende qué hace la empresa apenas abre la pantalla</div>
+          <div class="takeaway-pill">Botones directos para llamar gratis las 24 hs o escribir por WhatsApp</div>
+          <div class="takeaway-pill">Botón "Pagar mi cuota" visible y destacado en color rojo claro</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ANTES Y DESPUÉS — CELULAR -->
+      <section class="slide" aria-label="Antes y Después en celular">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Comparativa · Celular</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Desde el celular: Antes y Después</h2>
+
+        <div class="mobile-compare-layout">
+          <div class="phone-frame reveal d1">
+            <div class="phone-header"><span class="badge-before">ANTES</span></div>
+            <div class="phone-screen">
+              <img src="assets/comparativa/antes-mobile.jpg" alt="Página actual en celular">
+            </div>
+          </div>
+
+          <div class="phone-frame phone-frame--after reveal d2">
+            <div class="phone-header"><span class="badge-after">DESPUÉS</span></div>
+            <div class="phone-screen">
+              <img src="assets/comparativa/despues-mobile.jpg" alt="Nueva propuesta en celular">
+            </div>
+          </div>
+
+          <div class="mobile-points reveal d3">
+            <div class="mobile-point">
+              <h3>WhatsApp ya no tapa los títulos</h3>
+              <p>Antes era una barra gigante que cubría el texto. Ahora es un botón discreto en la esquina.</p>
+            </div>
+            <div class="mobile-point">
+              <h3>Pagar mi cuota siempre a la vista</h3>
+              <p>Antes quedaba escondido dentro del menú. Ahora está arriba junto al logo para entrar directo.</p>
+            </div>
+            <div class="mobile-point">
+              <h3>Llamar al 0800 con un toque</h3>
+              <p>El número gratuito queda fijo arriba de la pantalla para llamar al instante desde cualquier parte.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: ANTES Y DESPUÉS — SERVICIOS Y PRESTADORES -->
+      <section class="slide" aria-label="Servicios y prestadores">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Comparativa · Servicios y Prestadores</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Servicios y Prestadores: más orden y utilidad</h2>
+
+        <div class="compare-grid reveal d2">
+          <div class="shot-box">
+            <div class="shot-badge-row">
+              <span class="badge-before">ANTES</span>
+              <span class="shot-note">Cuadros que parecen botones pero no hacen nada</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/comparativa/antes-servicios.jpg" alt="Sección de servicios actual">
+            </div>
+          </div>
+
+          <div class="shot-box shot-box--after">
+            <div class="shot-badge-row">
+              <span class="badge-after">DESPUÉS</span>
+              <span class="shot-note">Logos ordenados + ficha completa al tocar cada empresa</span>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/comparativa/despues-prestadores.jpg" alt="Sección de prestadores renovada">
+            </div>
+          </div>
+        </div>
+
+        <div class="takeaways-3 reveal d3">
+          <div class="takeaway-pill">Menú con palabras claras en lugar de siglas sueltas</div>
+          <div class="takeaway-pill">Teléfonos, horarios y direcciones de CAP, EMI y Seguros al instante</div>
+          <div class="takeaway-pill">Espacio listo en Boulevard Sepelios para sumar su información oficial</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: DESPUÉS — CONTACTO MÁS SIMPLE -->
+      <section class="slide" aria-label="Contacto más simple">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Mejora clave · Contacto</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Contacto pensado para quien prefiere hablar por teléfono</h2>
+
+        <div class="contact-showcase">
+          <div class="shot-box shot-box--after reveal d2">
+            <div class="shot-badge-row">
+              <span class="badge-after">NUEVO DISEÑO</span>
+              <span class="shot-note">Formulario simple + mapa y canales directos ordenados</span>
+            </div>
+            <div class="shot-frame shot-frame--tall">
+              <img src="assets/comparativa/despues-contacto.jpg" alt="Nueva sección de contacto y mapa">
+            </div>
+          </div>
+
+          <div class="mobile-points reveal d3">
+            <div class="mobile-point">
+              <h3>"¿Querés que te llamemos?"</h3>
+              <p>Alcanza con dejar nombre y teléfono. Ya no obliga a tener correo electrónico para consultar.</p>
+            </div>
+            <div class="mobile-point">
+              <h3>Datos unificados y claros</h3>
+              <p>Línea gratuita 24 hs, teléfonos fijos, WhatsApp, correo y dirección de Bv. Arturo Illia 164 en un solo lugar.</p>
+            </div>
+            <div class="mobile-point">
+              <h3>Lectura descansada</h3>
+              <p>Fondo limpio, casillas grandes fáciles de tocar y botones bien contrastados.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CÓMO SEGUIMOS -->
+      <section class="slide" aria-label="Plan de trabajo">
+        <div class="slide-top">
+          <span class="slide-kicker reveal d1">Plan de trabajo</span>
+          <div class="slide-brand-mini"><img src="assets/logo-solar.png" alt="Solar"></div>
+        </div>
+        <h2 class="slide-title reveal d1">Cómo seguimos paso a paso</h2>
+        <p class="slide-subtitle reveal d2">Un camino ordenado para revisar primero en familia y después presentar algo sólido a la empresa.</p>
+
+        <div class="timeline-4">
+          <article class="step-box step-box--current reveal d1">
+            <span class="step-num">1</span>
+            <span class="step-tag">Paso actual</span>
+            <h3>Revisar juntos y ajustar</h3>
+            <p>Probar el prototipo en computadora y celular, definir textos y hacer los retoques que prefieran.</p>
+          </article>
+          <article class="step-box reveal d2">
+            <span class="step-num">2</span>
+            <span class="step-tag">Materiales</span>
+            <h3>Sumar logos y Boulevard</h3>
+            <p>Cargar los logos en alta calidad y completar los datos oficiales de salas y servicios de Boulevard Sepelios.</p>
+          </article>
+          <article class="step-box reveal d3">
+            <span class="step-num">3</span>
+            <span class="step-tag">Prueba real</span>
+            <h3>Probar con mayores</h3>
+            <p>Confirmar con 2 o 3 personas mayores que encuentran el 0800, prestadores y pagos sin ayuda.</p>
+          </article>
+          <article class="step-box reveal d4">
+            <span class="step-num">4</span>
+            <span class="step-tag">Publicación</span>
+            <h3>Presentar y publicar</h3>
+            <p>Mostrar la propuesta terminada a Solar Servicios Sociales y dejar conectada la página definitiva.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CIERRE -->
+      <section class="slide slide--deep" aria-label="Cierre y acceso en vivo">
+        <div class="closing-box">
+          <span class="slide-kicker reveal d1">Listo para probar</span>
+          <h2 class="cover-title reveal d2">Probá la nueva web en vivo desde acá</h2>
+          <p class="cover-lead reveal d3">
+            Ya podés navegar el prototipo en computadora o celular, tocar los botones, probar las pestañas de prestadores y revisar el informe completo.
+          </p>
+          <div class="closing-actions reveal d4">
+            <a class="deck-cta deck-cta--primary" href="index.html">Abrir Prototipo de la Nueva Web →</a>
+            <a class="deck-cta deck-cta--secondary" href="propuesta-ux-ui.html">Ver Informe Escrito</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <nav class="deck-controls" aria-label="Controles de la presentación">
+    <button type="button" class="ctrl-btn" id="prevBtn">← Anterior</button>
+    <span class="ctrl-counter" id="slideCounter">1 / 9</span>
+    <button type="button" class="ctrl-btn" id="nextBtn">Siguiente →</button>
+    <button type="button" class="ctrl-btn" id="fsBtn">Pantalla completa</button>
+    <button type="button" class="ctrl-btn" onclick="window.print()">Guardar PDF</button>
+    <a class="ctrl-btn ctrl-btn--accent" href="index.html">Ver Web Nueva</a>
+  </nav>
+
+  <script>
+    class SlidePresentation {
+      constructor() {
+        this.stage = document.getElementById("deckStage");
+        this.slides = Array.from(document.querySelectorAll(".slide"));
+        this.counter = document.getElementById("slideCounter");
+        this.progressBar = document.getElementById("progressBar");
+        this.current = 0;
+
+        this.setupStageScale();
+        this.setupControls();
+        this.setupKeyboard();
+        this.setupTouch();
+        this.showSlide(0);
+      }
+
+      setupStageScale() {
+        const updateScale = () => {
+          const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+          const x = (window.innerWidth - 1920 * factor) / 2;
+          const y = (window.innerHeight - 1080 * factor) / 2;
+          this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        updateScale();
+        window.addEventListener("resize", updateScale);
+      }
+
+      showSlide(index) {
+        const target = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.current = target;
+
+        this.slides.forEach((slide, i) => {
+          const active = i === target;
+          slide.classList.toggle("active", active);
+          slide.classList.toggle("visible", active);
+        });
+
+        this.counter.textContent = `${target + 1} / ${this.slides.length}`;
+        this.progressBar.style.width = `${((target + 1) / this.slides.length) * 100}%`;
+      }
+
+      next() {
+        this.showSlide(this.current + 1);
+      }
+
+      prev() {
+        this.showSlide(this.current - 1);
+      }
+
+      setupControls() {
+        document.getElementById("prevBtn").addEventListener("click", () => this.prev());
+        document.getElementById("nextBtn").addEventListener("click", () => this.next());
+
+        const fsBtn = document.getElementById("fsBtn");
+        fsBtn.addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+            fsBtn.textContent = "Salir pantalla completa";
+          } else {
+            document.exitFullscreen?.();
+            fsBtn.textContent = "Pantalla completa";
+          }
+        });
+      }
+
+      setupKeyboard() {
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+            e.preventDefault();
+            this.next();
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            this.prev();
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            this.showSlide(0);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            this.showSlide(this.slides.length - 1);
+          }
+        });
+      }
+
+      setupTouch() {
+        let startX = 0;
+        let startY = 0;
+        document.addEventListener("touchstart", (e) => {
+          startX = e.changedTouches[0].clientX;
+          startY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        document.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) this.next();
+            else this.prev();
+          }
+        }, { passive: true });
+      }
+    }
+
+    new SlidePresentation();
+  </script>
+</body>
+</html>

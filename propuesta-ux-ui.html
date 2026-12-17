@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico UX/UI y Plan de Trabajo — Solar Servicios Sociales</title>
+  <meta name="description" content="Documento ejecutivo de diagnóstico UX/UI y plan de mejora para Solar Servicios Sociales orientado a adultos mayores.">
+  <link rel="icon" href="assets/logo-solar.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-brand: #1C6A9C;
+      --blue-deep: #124B70;
+      --accent-cta: #CC392A;
+      --green-ok: #126B36;
+      --text-main: #182430;
+      --text-sec: #3B4C5E;
+      --border: #CBD8E4;
+      --bg-soft: #F4F7FA;
+      --bg-warm: #FDF7F4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Open Sans", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: #E9EFF5;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--blue-deep);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.16);
+    }
+    .toolbar__title {
+      font-family: "Heebo", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .toolbar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .tbtn--primary {
+      background: var(--accent-cta);
+      border-color: var(--accent-cta);
+    }
+    .tbtn:hover { opacity: 0.92; }
+
+    .doc-sheet {
+      max-width: 980px;
+      margin: 28px auto;
+      background: #FFFFFF;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(18, 75, 112, 0.12);
+      overflow: hidden;
+    }
+    .doc-cover {
+      padding: 36px 44px;
+      border-bottom: 4px solid var(--blue-brand);
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft) 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .doc-cover img {
+      height: 76px;
+      width: auto;
+    }
+    .doc-kicker {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-deep);
+    }
+    h1, h2, h3 {
+      font-family: "Heebo", sans-serif;
+      color: var(--text-main);
+      margin-top: 0;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 {
+      font-size: 21px;
+      color: var(--blue-deep);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin: 30px 0 14px;
+    }
+    h3 { font-size: 17px; margin-bottom: 6px; }
+    .doc-meta {
+      margin: 0;
+      color: var(--text-sec);
+      font-size: 14.5px;
+    }
+    .doc-body {
+      padding: 30px 44px 44px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+    .kpi-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-card__num {
+      font-family: "Heebo", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1.15;
+    }
+    .kpi-card__label {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      margin-top: 4px;
+    }
+    .alert-box {
+      background: var(--bg-warm);
+      border-left: 5px solid var(--accent-cta);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 24px;
+      font-size: 14.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-deep);
+      color: #FFFFFF;
+      font-family: "Heebo", sans-serif;
+    }
+    tr:nth-child(even) td { background: #FAFBFD; }
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .flow-step {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue-deep);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .flow-step strong {
+      display: block;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+    .stage-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      background: #FFFFFF;
+    }
+    .stage-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #E6F0F7;
+      color: var(--blue-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .checklist li {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-soft);
+    }
+
+    @media (max-width: 780px) {
+      .doc-cover, .doc-body { padding: 22px; }
+      .kpi-grid, .flow-row, .stages-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; font-size: 13px; }
+      .toolbar { display: none; }
+      .doc-sheet { margin: 0; box-shadow: none; border-radius: 0; max-width: 100%; }
+      .stage-card, .kpi-card, .flow-step, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar__title">Propuesta UX/UI · Solar Servicios Sociales</div>
+    <div class="toolbar__actions">
+      <button type="button" class="tbtn" onclick="window.print()">Imprimir / Guardar como PDF</button>
+      <a class="tbtn" href="presentacion.html">Ver Presentación 16:9</a>
+      <a class="tbtn tbtn--primary" href="index.html">Ver Prototipo Interactivo →</a>
+    </div>
+  </div>
+
+  <article class="doc-sheet">
+    <header class="doc-cover">
+      <div>
+        <p class="doc-kicker">Informe Ejecutivo y Plan de Trabajo UX/UI</p>
+        <h1>Renovación Web · Solar Servicios Sociales</h1>
+        <p class="doc-meta">Sitio analizado: <strong>solarservicios.com.ar</strong> · Enfoque: Accesibilidad para personas mayores y respuesta en urgencias · Identidad marcaria preservada</p>
+      </div>
+      <img src="assets/logo-solar.png" alt="Logo Solar Servicios Sociales">
+    </header>
+
+    <div class="doc-body">
+      <h2>1. Resumen Ejecutivo del Diagnóstico</h2>
+      <p>
+        Se realizó una auditoría completa en Chrome (escritorio y celular) sobre <strong>solarservicios.com.ar</strong> y sus subpáginas. Si bien la base técnica cumple aspectos automáticos básicos (Lighthouse 93/100), la experiencia real para <strong>adultos mayores y familiares en momentos de urgencia</strong> presenta fricciones importantes que reducen la confianza y la velocidad de contacto.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card__num">0 enlaces</div>
+          <div class="kpi-card__label">Teléfonos y correos tocables (<code>tel:</code> / <code>mailto:</code>) en todo el sitio actual</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__num">7.305 px</div>
+          <div class="kpi-card__label">Largo de la portada en celular (casi 9 pantallas de scroll con texto repetido)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__num">1.98 : 1</div>
+          <div class="kpi-card__label">Contraste del botón de WhatsApp actual (el mínimo legible es 4.5 : 1)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card__num">72%</div>
+          <div class="kpi-card__label">Ancho del celular tapado por la barra flotante de WhatsApp sobre títulos y footer</div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong>Hallazgos críticos para corregir de inmediato:</strong>
+        (1) La línea de <strong>Atención de Siniestros 24 hs (0800-888-2400)</strong> está oculta al final de la portada;
+        (2) La sección de <strong>Boulevard Sepelios</strong> está vacía de información útil;
+        (3) Hay contradicción de dirección y teléfonos en la misma página (<code>Illia 160</code> y <code>421-3200</code> en una imagen vs. <code>Illia 164</code> y <code>421-3300</code> en contacto).
+      </div>
+
+      <h2>2. Situación Actual vs. Propuesta de Mejora (Sin cambiar la marca)</h2>
+      <p>Se conservan el logotipo, el azul institucional (<code>#1C6A9C</code>) y el acento terracota (<code>#C85A39</code>), calibrando contrastes y jerarquía para lograr lectura cómoda sin esfuerzo.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Situación Actual</th>
+            <th>Solución en el Prototipo Renovado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Urgencias 24 hs y Primer Pantallazo</strong></td>
+            <td>Sin <code>&lt;h1&gt;</code> visible; la recepción ocupa la pantalla sin mensaje de valor ni botones de acción. El horario 24 hs está a más de 4.500 px abajo.</td>
+            <td>Barra superior fija con <strong>0800-888-2400</strong> cliqueable, titular claro, 2 botones grandes (Llamar 24 hs y WhatsApp) y guía rápida 1-2-3.</td>
+          </tr>
+          <tr>
+            <td><strong>Contrastes (WCAG)</strong></td>
+            <td>Texto gris <code>#7A7A7A</code> sobre blanco (4.29:1), texto fino sobre azul (4.33:1), botón terracota (4.22:1) y WhatsApp (1.98:1) reprueban accesibilidad.</td>
+            <td>Texto oscuro <code>#182430</code> (15.5:1), azul profundo <code>#124B70</code> (9.16:1), botón de pago rojo vivo <code>#CC392A</code> (4.98:1) y WhatsApp <code>#126B36</code> (6.4:1).</td>
+          </tr>
+          <tr>
+            <td><strong>Tipografía y Lectura</strong></td>
+            <td>Párrafos completos en cursiva (<code>&lt;em&gt;</code>), peso fino (300), menú en 14–15 px y errores (<em>Oftamología</em>, <em>Illìa</em>).</td>
+            <td>Tamaño único equilibrado de <strong>17 px</strong> sin cursivas, interlineado cómodo (1.48) y ortografía corregida.</td>
+          </tr>
+          <tr>
+            <td><strong>Menú y Pagos Online</strong></td>
+            <td>Desplegable con siglas sueltas (<em>Boulevard, CAP, EMI</em>); desaparece al bajar; en celular oculta Pagos Online dentro del menú.</td>
+            <td>Menú fijo claro con descripción humana y botón <strong>Pagar mi cuota</strong> siempre visible en PC y celular.</td>
+          </tr>
+          <tr>
+            <td><strong>Tarjetas y Prestadores</strong></td>
+            <td>4 placas JPG que parecen botones pero no tienen enlace; carrusel automático con puntos de 10×10 px cuyo botón siempre lleva a Boulevard.</td>
+            <td>3 tarjetas HTML reales + grilla estática de los 6 logos conectada a <strong>pestañas accesibles</strong> con teléfonos cliqueables y direcciones reales.</td>
+          </tr>
+          <tr>
+            <td><strong>Formularios y Contacto</strong></td>
+            <td>Pide suscribirse a novedades sobre una foto con ruido; en Contacto usa campo numérico para teléfono, inputs bajos (38 px) y mail obligatorio.</td>
+            <td>Formulario único <em>"¿Querés que te llamemos?"</em> con campos grandes (52 px), teléfono <code>type="tel"</code> y correo opcional.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Flujo de Atención Simplificado para el Usuario</h2>
+      <div class="flow-row">
+        <div class="flow-step">
+          <strong>1. Entrada Clara</strong>
+          El afiliado ve en 3 segundos qué cubre Solar y cómo comunicarse sin buscar.
+        </div>
+        <div class="flow-step">
+          <strong>2. Urgencia 24 hs</strong>
+          Un toque en <code>0800-888-2400</code> inicia la llamada; guía en 3 pasos reduce la ansiedad.
+        </div>
+        <div class="flow-step">
+          <strong>3. Consulta o Trámite</strong>
+          WhatsApp directo, pedido de llamado telefónico o acceso directo a Pagos Online.
+        </div>
+        <div class="flow-step">
+          <strong>4. Prestadores</strong>
+          Pestañas simples con dirección, horarios y teléfonos tocables de CAP, EMI, Seguros y Boulevard.
+        </div>
+      </div>
+
+      <h2>4. Plan de Trabajo en 4 Etapas</h2>
+      <div class="stages-grid">
+        <div class="stage-card">
+          <span class="stage-badge">Etapa 1 · En curso</span>
+          <h3>Validación interna con prototipo vivo</h3>
+          <p>Revisión conjunta del prototipo interactivo en computadora y celular para probar combinaciones, textos y tamaño de controles antes de mostrarlo a la empresa.</p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-badge">Etapa 2 · Insumos</span>
+          <h3>Carga de logos HD y Boulevard Sepelios</h3>
+          <p>Reemplazar los logos actuales por originales en alta resolución e incorporar la información completa de salas, traslados y teléfonos de Boulevard Sepelios.</p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-badge">Etapa 3 · Validación</span>
+          <h3>Pruebas con adultos mayores</h3>
+          <p>Validar tareas reales en celular (llamar al 0800, buscar EMI, ir a pagar cuota) y confirmar puntaje 100/100 en accesibilidad Lighthouse.</p>
+        </div>
+        <div class="stage-card">
+          <span class="stage-badge">Etapa 4 · Salida a producción</span>
+          <h3>Presentación y publicación final</h3>
+          <p>Presentar el diagnóstico y el prototipo aprobado a Solar Servicios Sociales, conectar el formulario al correo oficial y publicar la versión definitiva.</p>
+        </div>
+      </div>
+
+      <h2>5. Checklist previo a la presentación con la empresa</h2>
+      <ul class="checklist">
+        <li><strong>[ ] Logos oficiales en alta calidad:</strong> Solar Servicios Sociales + Boulevard, CAP, EMI, El Norte, Beneficio y Previnca.</li>
+        <li><strong>[ ] Contenido de Boulevard Sepelios:</strong> Descripción de servicios, salas velatorias, traslados, dirección y teléfono directo (hoy marcado como pendiente).</li>
+        <li><strong>[ ] Confirmación final de datos oficiales:</strong> Bv. Arturo Illia 164 (CP 5000), 0800-888-2400, (0351) 421-3100 / 421-3300, WhatsApp 351 679-8911 y portal de pagos.</li>
+        <li><strong>[ ] Destino del formulario:</strong> Definir si las solicitudes de llamado se envían a <code>info@solarservicios.com.ar</code> o a WhatsApp comercial.</li>
+      </ul>
+    </div>
+  </article>
+</body>
+</html>
