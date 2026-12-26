@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Solar Servicios Sociales | Sepelio, Salud y Seguros en Córdoba</title>
-  <meta name="description" content="Solar Servicios Sociales en Córdoba: planes de sepelio e inhumación, cobertura médica (CAP y EMI) y seguros familiares. Atención de siniestros las 24 hs al 0800-888-2400.">
+  <meta name="description" content="Solar Servicios Sociales en Córdoba: guía rápida para consultas de sepelios e inhumación, salud médica (CAP y EMI), seguros y pagos online. Atención 24 hs al 0800-888-2400.">
+  <meta name="theme-color" content="#0B2C5F">
   <link rel="icon" href="assets/logo-solar.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,512 +13,1136 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <a class="skip-link" href="#app-stage">Saltar al contenido principal</a>
 
-  <!-- Barra superior de urgencias y legibilidad -->
-  <div class="site-chrome">
-    <div class="utility-bar" role="region" aria-label="Atención urgente y contacto">
-      <div class="container utility-bar__inner">
-        <a class="utility-bar__phone" href="tel:08008882400">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" fill="currentColor"/>
-          </svg>
-          <span>Atención de Siniestros 24 hs · <strong>0800-888-2400</strong> <span class="utility-bar__free">(Gratis)</span></span>
-        </a>
-
-        <div class="utility-bar__right">
-          <a class="utility-bar__email" href="mailto:info@solarservicios.com.ar">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="currentColor"/>
-            </svg>
-            <span>info@solarservicios.com.ar</span>
-          </a>
+  <div class="desktop-canvas">
+    <div class="app-shell">
+      <!-- Barra superior contextual -->
+      <header id="app-topbar" class="app-topbar" data-home="true">
+        <div class="topbar-home">
+          <img
+            class="topbar-logo"
+            src="assets/logo-solar.png"
+            alt="Solar Servicios Sociales"
+            width="108"
+            height="80"
+          >
+          <div class="topbar-brand-text">
+            <span class="topbar-brand-name">Solar Servicios</span>
+            <span class="topbar-brand-sub">Córdoba · Atención 24 hs</span>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Navegación principal fija -->
-    <header class="main-header">
-      <div class="container main-header__inner">
-        <a class="brand-logo" href="#inicio" aria-label="Solar Servicios Sociales, ir al inicio">
-          <img src="assets/logo-solar.png" alt="Logo Solar Servicios Sociales" width="146" height="108">
-        </a>
-
-        <nav id="nav-principal" class="main-nav" aria-label="Menú principal">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="#inicio">Inicio</a></li>
-            <li class="nav-item-dropdown">
-              <button
-                type="button"
-                id="btn-servicios-menu"
-                class="nav-link nav-dropdown-toggle"
-                aria-expanded="false"
-                aria-controls="submenu-servicios"
-              >
-                <span>Servicios</span>
-                <svg class="icon-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M7 10l5 5 5-5H7z" fill="currentColor"/>
-                </svg>
-              </button>
-              <ul id="submenu-servicios" class="nav-submenu" hidden>
-                <li><a class="nav-sublink" href="#servicios" data-select-tab="boulevard">Sepelio e Inhumación (Boulevard)</a></li>
-                <li><a class="nav-sublink" href="#prestadores" data-select-tab="cap">Atención Médica (CAP)</a></li>
-                <li><a class="nav-sublink" href="#prestadores" data-select-tab="emi">Emergencias Médicas 24 hs (EMI)</a></li>
-                <li><a class="nav-sublink" href="#prestadores" data-select-tab="seguros">Seguros Generales</a></li>
-              </ul>
-            </li>
-            <li><a class="nav-link" href="#urgencias">Urgencias 24 hs</a></li>
-            <li><a class="nav-link" href="#prestadores">Prestadores</a></li>
-            <li><a class="nav-link" href="#contacto">Contacto</a></li>
-          </ul>
-        </nav>
-
-        <div class="header-actions">
-          <a
-            class="btn btn-accent header-pay-btn"
-            href="https://pagos.solarservicios.com.ar:8091/login/dni"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pagar mi cuota
-          </a>
-          <button
-            type="button"
-            id="mobile-menu-toggle"
-            class="mobile-menu-btn"
-            aria-expanded="false"
-            aria-controls="nav-principal"
-            aria-label="Abrir menú de navegación"
-          >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" fill="currentColor"/>
+        <div class="topbar-nav">
+          <button type="button" id="btn-back" class="topbar-btn topbar-btn--back" aria-label="Volver a la pantalla anterior">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
             </svg>
-            <span>Menú</span>
+            <span>Volver</span>
+          </button>
+
+          <span id="topbar-title" class="topbar-title">Inicio</span>
+
+          <button type="button" id="btn-home" class="topbar-btn topbar-btn--home" aria-label="Ir a la pantalla de inicio">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/>
+            </svg>
+            <span>Inicio</span>
           </button>
         </div>
-      </div>
-    </header>
-  </div>
 
-  <main id="contenido-principal">
-    <!-- Hero Principal -->
-    <section id="inicio" class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <h1>Acompañamos y protegemos a tu familia en cada etapa</h1>
-          <p class="hero__lead">
-            Planes de sepelio e inhumación, atención médica y seguros familiares con respaldo cercano, trato humano y respuesta inmediata cuando más lo necesitás.
-          </p>
+        <button
+          type="button"
+          id="btn-text-size"
+          class="text-size-btn"
+          aria-pressed="false"
+          aria-label="Agrandar tamaño de letra"
+          title="Agrandar o restaurar tamaño de letra"
+        >
+          <span class="text-size-btn__label">A+</span>
+        </button>
+      </header>
 
-          <div class="hero__actions">
-            <a class="btn btn-primary btn-lg" href="tel:08008882400">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <!-- Escenario principal: muestra una sola pantalla a la vez -->
+      <main id="app-stage" class="app-stage" tabindex="-1">
+
+        <!-- ============================================
+             PANTALLA 0: INICIO (HUB GUIADO)
+             ============================================ -->
+        <section
+          class="view"
+          id="view-inicio"
+          data-view="inicio"
+          data-parent=""
+          data-title="Solar Servicios Sociales"
+          data-wa-text="Hola, quisiera consultar por los servicios de Solar Servicios Sociales."
+        >
+          <div class="view-intro view-intro--home">
+            <h1 class="view-title" tabindex="-1">¿En qué te podemos ayudar hoy?</h1>
+            <p class="view-subtitle">Tocá una opción y te guiamos paso a paso.</p>
+          </div>
+
+          <div class="bubble-list" role="navigation" aria-label="Opciones principales de Solar Servicios Sociales">
+            <button type="button" class="bubble-btn bubble-btn--featured" data-goto="sepelio">
+              <span class="bubble-icon bubble-icon--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Sepelios e Inhumación</span>
+                <span class="bubble-desc">Urgencias 24 hs, salas, cremación y mascotas</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="salud">
+              <span class="bubble-icon bubble-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Salud Médica</span>
+                <span class="bubble-desc">Consultorios CAP, urgencias EMI y convenios</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="seguros">
+              <span class="bubble-icon bubble-icon--indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 15l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Seguros</span>
+                <span class="bubble-desc">Vida, salud, trasplante y accidentes personales</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="pagos">
+              <span class="bubble-icon bubble-icon--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Pagar mi cuota</span>
+                <span class="bubble-desc">Pagá online con tu DNI y medios habilitados</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="contacto">
+              <span class="bubble-icon bubble-icon--warm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Contacto y Sucursales</span>
+                <span class="bubble-desc">Bv. Illia 160, teléfonos, horarios o que te llamen</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="hub-footer">
+            <p class="hub-trust">Respaldo en Córdoba: Boulevard · CAP · EMI · Previnca · El Norte</p>
+            <a class="hub-compare-link" href="clasica.html">Comparar con versión web clásica →</a>
+          </div>
+        </section>
+
+        <!-- ============================================
+             RAMA 1A: SEPELIOS E INHUMACIÓN
+             ============================================ -->
+        <section
+          class="view"
+          id="view-sepelio"
+          data-view="sepelio"
+          data-parent="inicio"
+          data-title="Sepelios"
+          data-wa-text="Hola, quisiera consultar por los planes de Sepelios e Inhumación de Solar."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Sepelios e Inhumación</h2>
+            <p class="view-subtitle">Elegí qué necesitás consultar:</p>
+          </div>
+
+          <div class="bubble-list">
+            <button type="button" class="bubble-btn bubble-btn--urgent" data-goto="sepelio-urgencia">
+              <span class="bubble-icon bubble-icon--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Tengo una urgencia ahora</span>
+                <span class="bubble-desc">Guía rápida 1-2-3 y línea gratuita 24 hs</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="sepelio-velatorio">
+              <span class="bubble-icon bubble-icon--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 3L4 9v12h16V9l-8-6zm0 2.62L18 10v9H6v-9l6-4.38zM11 11h2v5h-2v-5zm-2 2h6v2H9v-2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Servicio de Sepelio</span>
+                <span class="bubble-desc">Salas velatorias, ataúd, carroza y trámites</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="sepelio-inhumacion">
+              <span class="bubble-icon bubble-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Inhumación y Cremación</span>
+                <span class="bubble-desc">Cementerio privado, parcela parque o nicho</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="sepelio-mascotas">
+              <span class="bubble-icon bubble-icon--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4.5 9.5a2 2 0 100-4 2 2 0 000 4zm15 0a2 2 0 100-4 2 2 0 000 4zm-10.5-3a2 2 0 100-4 2 2 0 000 4zm6 0a2 2 0 100-4 2 2 0 000 4zm-3 4.5c-2.76 0-5.5 2.24-5.5 5 0 2.04 1.65 3.5 3.5 3.5.94 0 1.56-.35 2-.35s1.06.35 2 .35c1.85 0 3.5-1.46 3.5-3.5 0-2.76-2.74-5-5.5-5z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-badge">Nuevo servicio</span>
+                <span class="bubble-title">Cremación de Mascotas</span>
+                <span class="bubble-desc">Ellos también son parte de la Familia</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2A-1: Urgencia 24 hs -->
+        <section
+          class="view"
+          id="view-sepelio-urgencia"
+          data-view="sepelio-urgencia"
+          data-parent="sepelio"
+          data-title="Urgencia 24 hs"
+          data-wa-text="Hola, necesito asistencia urgente con Solar Servicios Sociales."
+          hidden
+        >
+          <div class="view-intro">
+            <span class="status-chip status-chip--urgent">Atención de Siniestros · 24 hs</span>
+            <h2 class="view-title" tabindex="-1">¿Necesitás asistencia ahora?</h2>
+            <p class="view-subtitle">Seguí estos 3 pasos simples. Te acompañamos en todo momento.</p>
+          </div>
+
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3>Llamá gratis las 24 hs</h3>
+                <p>Comunicate sin cargo al <strong>0800-888-2400</strong> en cualquier momento del día o la noche.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Tené a mano el DNI del titular</h3>
+                <p>Con el número verificamos tu cobertura al instante, sin papeles ni demoras.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3>Nos ocupamos de coordinar todo</h3>
+                <p>Te guiamos por teléfono y organizamos el servicio con respeto y calidez.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="action-stack">
+            <a class="cta-btn cta-btn--urgent" href="tel:08008882400">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" fill="currentColor"/>
               </svg>
               <span>Contacto Emergencia · 0800-888-2400</span>
             </a>
+          </div>
+        </section>
 
+        <!-- 2A-2: Servicio de Sepelio (Salas Velatorias / Boulevard) -->
+        <section
+          class="view"
+          id="view-sepelio-velatorio"
+          data-view="sepelio-velatorio"
+          data-parent="sepelio"
+          data-title="Sepelio"
+          data-wa-text="Hola, quisiera consultar por el Servicio de Sepelio y Salas Velatorias."
+          hidden
+        >
+          <div class="detail-card">
+            <div class="detail-logo-row">
+              <img class="partner-logo" src="assets/logo-boulevard.png" alt="Boulevard Sepelios" width="180" height="65">
+              <span class="status-chip">Planes Familiares, Grupales e Individuales</span>
+            </div>
+
+            <h2 class="view-title" tabindex="-1">Salas Velatorias y Sepelio</h2>
+            <p class="view-subtitle">Acompañamos tu despedida con el respeto y calidez de siempre.</p>
+
+            <ul class="check-list">
+              <li>Ataúd Bóveda</li>
+              <li>Capilla ardiente</li>
+              <li>Carroza Fúnebre</li>
+              <li>Auto de acompañamiento</li>
+              <li>Trámite en Registro Civil</li>
+              <li>Anuncio en diario local</li>
+            </ul>
+          </div>
+
+          <div class="action-stack">
             <a
-              class="btn btn-whatsapp btn-lg"
-              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20los%20planes%20de%20Solar%20Servicios%20Sociales."
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20el%20Servicio%20de%20Sepelio%20y%20Salas%20Velatorias."
               target="_blank"
               rel="noopener noreferrer"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.02c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z" fill="currentColor"/>
-              </svg>
+              <span>Consultar planes por WhatsApp</span>
+            </a>
+            <a class="cta-btn cta-btn--outline" href="tel:08008882400">
+              <span>Llamar 24 hs · 0800-888-2400</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2A-3: Inhumación y Cremación -->
+        <section
+          class="view"
+          id="view-sepelio-inhumacion"
+          data-view="sepelio-inhumacion"
+          data-parent="sepelio"
+          data-title="Inhumación"
+          data-wa-text="Hola, quisiera información sobre Inhumación, parcela, nicho o cremación."
+          hidden
+        >
+          <div class="view-intro">
+            <span class="status-chip">Planes Familiares, Grupales e Individuales</span>
+            <h2 class="view-title" tabindex="-1">Inhumación y Cremación</h2>
+            <p class="view-subtitle">Opciones disponibles según tu plan:</p>
+          </div>
+
+          <div class="option-grid">
+            <article class="mini-card">
+              <h3>Cremación</h3>
+              <p>En cementerio privado.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Parcela otorgada por la empresa</h3>
+              <p>En cementerio parque.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Parcela propia</h3>
+              <p>Con cobertura de gastos de apertura y cierre.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Nicho en cofradía particular</h3>
+              <p>Pago por un año calendario.</p>
+            </article>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20Inhumaci%C3%B3n%2C%20parcela%2C%20nicho%20o%20cremaci%C3%B3n."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span>Consultar por WhatsApp</span>
             </a>
           </div>
+        </section>
 
-          <ul class="trust-strip" aria-label="Puntos destacados de atención">
-            <li>Atención 24 hs ante siniestros</li>
-            <li>Trámites simples y claros</li>
-            <li>Bv. Arturo Illia 164, Córdoba</li>
-          </ul>
-        </div>
+        <!-- 2A-4: Cremación de Mascotas -->
+        <section
+          class="view"
+          id="view-sepelio-mascotas"
+          data-view="sepelio-mascotas"
+          data-parent="sepelio"
+          data-title="Mascotas"
+          data-wa-text="Hola, quisiera consultar por los planes de Cremación de Mascotas."
+          hidden
+        >
+          <div class="detail-card detail-card--magenta">
+            <span class="status-chip status-chip--magenta">Nuevo servicio</span>
+            <h2 class="view-title" tabindex="-1">Cremación de Mascotas</h2>
+            <p class="quote-highlight">“Ellos también son parte de la Familia.”</p>
+            <p class="card-body-text">
+              Acompañamos tu despedida con el respeto y calidez de siempre. Escribinos y te contamos los planes y opciones disponibles para cuidar a tu compañero en ese momento difícil.
+            </p>
+          </div>
 
-        <div class="hero__media">
-          <div class="hero__photo-frame">
-            <img
-              src="assets/solar-recepcion.jpg"
-              alt="Recepción de Solar Servicios Sociales en Córdoba con atención presencial"
-              width="767"
-              height="345"
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20los%20planes%20de%20Cremaci%C3%B3n%20de%20Mascotas."
+              target="_blank"
+              rel="noopener noreferrer"
             >
-          </div>
-          <div class="hero__hours-card">
-            <p class="hero__hours-title">Atención presencial en sucursal</p>
-            <p class="hero__hours-detail">Lunes a Viernes de 8:00 a 18:00 hs · <strong>Atención de siniestros las 24 hs</strong></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Guía de Urgencias 1-2-3 -->
-    <section id="urgencias" class="section section--soft">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Guía rápida para familiares y afiliados</p>
-          <h2>¿Necesitás asistencia ahora mismo?</h2>
-          <p class="section-subtitle">En momentos difíciles queremos darte claridad. Seguí estos tres pasos simples:</p>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">1</span>
-            <h3>Llamá gratis las 24 hs</h3>
-            <p>Comunicate sin cargo al <a class="inline-tel" href="tel:08008882400">0800-888-2400</a> por sepelios o siniestros. Ante urgencias médicas con EMI, llamá al <a class="inline-tel" href="tel:08101222364">0810-1222-364</a>.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">2</span>
-            <h3>Tené a mano el DNI del titular</h3>
-            <p>Con el número de documento verificamos tu cobertura en el momento, sin papeles ni vueltas innecesarias.</p>
-          </li>
-          <li class="step-card">
-            <span class="step-card__num" aria-hidden="true">3</span>
-            <h3>Nos ocupamos de coordinar todo</h3>
-            <p>Nuestro equipo te guía paso a paso por teléfono y organiza la asistencia o el servicio con respeto y rapidez.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Nuestros Servicios -->
-    <section id="servicios" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Cobertura integral sin complicaciones</p>
-          <h2>Nuestros Servicios</h2>
-          <p class="section-subtitle">Elegí el área que querés consultar para ver teléfonos, direcciones y coberturas incluidas.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card service-card--featured">
-            <div class="service-card__badge">Servicio principal</div>
-            <h3>Sepelio e Inhumación</h3>
-            <p>Previsión familiar para tener todo resuelto con dignidad y respeto, aliviando cargas emocionales y económicas.</p>
-            <ul class="check-list">
-              <li>Atención inmediata de siniestros las 24 hs</li>
-              <li>Planes familiares e individuales accesibles</li>
-              <li>Prestación junto a Boulevard Sepelios</li>
-            </ul>
-            <a class="btn btn-primary btn-block" href="#prestadores" data-select-tab="boulevard">
-              Ver detalle de Boulevard Sepelios
+              <span>Consultar planes de Mascotas por WhatsApp</span>
             </a>
-          </article>
+          </div>
+        </section>
 
-          <article class="service-card">
-            <div class="service-card__badge service-card__badge--neutral">Salud y Emergencias</div>
-            <h3>Salud y Emergencias Médicas</h3>
-            <p>Atención médica ambulatoria, consultorios odontológicos y servicio de emergencias a domicilio las 24 horas.</p>
-            <ul class="check-list">
-              <li>Consultorios externos y especialidades en CAP</li>
-              <li>Médico a domicilio, online y urgencias con EMI</li>
-              <li>Atención preventiva para toda la familia</li>
+        <!-- ============================================
+             RAMA 1B: SALUD MÉDICA
+             ============================================ -->
+        <section
+          class="view"
+          id="view-salud"
+          data-view="salud"
+          data-parent="inicio"
+          data-title="Salud Médica"
+          data-wa-text="Hola, quisiera consultar por la cobertura de Salud Médica (CAP / EMI / Convenios)."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Salud Médica</h2>
+            <p class="view-subtitle">¿Qué atención o beneficio buscás?</p>
+          </div>
+
+          <div class="bubble-list">
+            <button type="button" class="bubble-btn" data-goto="salud-cap">
+              <span class="bubble-icon bubble-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">CAP — Consultorios Médicos</span>
+                <span class="bubble-desc">Especialidades, odontología y fichas escolares</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn bubble-btn--urgent" data-goto="salud-emi">
+              <span class="bubble-icon bubble-icon--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9v2H6.5c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM13 11h2v2h-2v2h-2v-2H9v-2h2V9h2v2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">EMI — Emergencias 24 hs</span>
+                <span class="bubble-desc">Urgencias médicas y médico a domicilio</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="salud-convenios">
+              <span class="bubble-icon bubble-icon--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7A1.5 1.5 0 117 5.5 1.5 1.5 0 015.5 7z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Convenios y Descuentos</span>
+                <span class="bubble-desc">Farmacias, ópticas, laboratorios y jurídicos</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2B-1: CAP Consultorios -->
+        <section
+          class="view"
+          id="view-salud-cap"
+          data-view="salud-cap"
+          data-parent="salud"
+          data-title="CAP"
+          data-wa-text="Hola, quisiera consultar por turnos o especialidades médicas en CAP."
+          hidden
+        >
+          <div class="detail-card">
+            <div class="detail-logo-row">
+              <img class="partner-logo" src="assets/logo-cap.png" alt="CAP Centro de Atención Personalizada" width="160" height="62">
+            </div>
+
+            <h2 class="view-title" tabindex="-1">CAP — Consultorios Médicos</h2>
+            <p class="view-subtitle">Centro de Atención Personalizada en Córdoba.</p>
+
+            <ul class="pill-list" aria-label="Especialidades y servicios CAP">
+              <li>Clínica Médica</li>
+              <li>Pediatría</li>
+              <li>Ginecología</li>
+              <li>Cardiología</li>
+              <li>Oftalmología</li>
+              <li>Consultorios Odontológicos</li>
+              <li>Fichas Médicas Escolares</li>
+              <li><strong>EMMAC Digital</strong></li>
             </ul>
-            <a class="btn btn-outline-primary btn-block" href="#prestadores" data-select-tab="cap">
-              Ver CAP y EMI
-            </a>
-          </article>
 
-          <article class="service-card">
-            <div class="service-card__badge service-card__badge--neutral">Protección familiar</div>
-            <h3>Seguros Generales</h3>
-            <p>Respaldo económico y protección patrimonial para cuidar a tus seres queridos frente a imprevistos.</p>
-            <ul class="check-list">
-              <li>Seguros de vida y accidentes personales</li>
-              <li>Cobertura por enfermedad grave y cirugía</li>
-              <li>Respaldo de Previnca, El Norte y Beneficio</li>
+            <dl class="info-dl">
+              <dt>Dirección</dt>
+              <dd>Independencia 276, Córdoba</dd>
+              <dt>Horario</dt>
+              <dd>Lun a Vie de 9:00 a 18:30 hs</dd>
+              <dt>Correo</dt>
+              <dd><a class="inline-link" href="mailto:centromedicocap@hotmail.com">centromedicocap@hotmail.com</a></dd>
+            </dl>
+          </div>
+
+          <div class="action-stack">
+            <a class="cta-btn cta-btn--primary" href="tel:+543514256447">
+              <span>Llamar a CAP · (0351) 425-6447</span>
+            </a>
+            <a class="cta-btn cta-btn--outline" href="tel:+543514256088">
+              <span>Línea alternativa · (0351) 425-6088</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2B-2: EMI Emergencias 24 hs -->
+        <section
+          class="view"
+          id="view-salud-emi"
+          data-view="salud-emi"
+          data-parent="salud"
+          data-title="EMI 24 hs"
+          data-wa-text="Hola, quisiera consultar sobre el servicio de emergencias médicas EMI."
+          hidden
+        >
+          <div class="detail-card">
+            <div class="detail-logo-row">
+              <img class="partner-logo" src="assets/logo-emi.png" alt="EMI Emergencias Médicas" width="160" height="62">
+              <span class="status-chip status-chip--urgent">24 hs</span>
+            </div>
+
+            <h2 class="view-title" tabindex="-1">EMI — Emergencias Médicas</h2>
+            <p class="view-subtitle">Urgencias y consultas a domicilio las 24 horas.</p>
+
+            <ul class="pill-list" aria-label="Prestaciones EMI">
+              <li>Urgencias Médicas 24 hs</li>
+              <li>Médico a Domicilio</li>
+              <li>Médico Online</li>
+              <li>Enfermería a domicilio</li>
             </ul>
-            <a class="btn btn-outline-primary btn-block" href="#prestadores" data-select-tab="seguros">
-              Ver aseguradoras
+
+            <div class="notice-box">
+              <p>Servicio programado dentro del ejido municipal. Abona coseguro al médico en efectivo o transferencia.</p>
+            </div>
+
+            <dl class="info-dl">
+              <dt>Dirección</dt>
+              <dd>25 de Mayo 424, Córdoba</dd>
+            </dl>
+          </div>
+
+          <div class="action-stack">
+            <a class="cta-btn cta-btn--urgent" href="tel:08104444364">
+              <span>Llamar a EMI 24 hs · 0810-444-4364</span>
             </a>
-          </article>
-        </div>
-      </div>
-    </section>
+            <a class="cta-btn cta-btn--outline" href="tel:08101222364">
+              <span>Línea alternativa · 0810-1222-364</span>
+            </a>
+            <a
+              class="cta-btn cta-btn--soft"
+              href="https://play.google.com/store/apps/details?id=app.yo.emi&hl=es_AR"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Descargar App EMI Online (Google Play)</span>
+            </a>
+          </div>
+        </section>
 
-    <!-- Prestadores: Grilla estática + Detalle por pestañas -->
-    <section id="prestadores" class="section section--soft">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Red de respaldo en Córdoba</p>
-          <h2>Nuestros Prestadores y Coberturas</h2>
-          <p class="section-subtitle">Tocá cualquier empresa para ver teléfonos, horarios y direcciones de atención.</p>
-        </div>
-
-        <div class="logos-grid" aria-label="Logotipos de prestadores asociados">
-          <button type="button" class="logo-tile is-selected" data-tab-target="boulevard">
-            <img src="assets/logo-boulevard.png" alt="Boulevard Sepelios" width="220" height="80">
-            <span>Sepelios</span>
-          </button>
-          <button type="button" class="logo-tile" data-tab-target="cap">
-            <img src="assets/logo-cap.png" alt="CAP Centro de Atención Personalizada" width="220" height="80">
-            <span>Atención Médica</span>
-          </button>
-          <button type="button" class="logo-tile" data-tab-target="emi">
-            <img src="assets/logo-emi.png" alt="EMI Emergencias Médicas" width="220" height="80">
-            <span>Emergencias 24 hs</span>
-          </button>
-          <button type="button" class="logo-tile" data-tab-target="seguros">
-            <img src="assets/logo-elnorte.jpg" alt="El Norte Seguros" width="220" height="80">
-            <span>Aseguradora</span>
-          </button>
-          <button type="button" class="logo-tile" data-tab-target="seguros">
-            <img src="assets/logo-beneficio.png" alt="Beneficio Compañía de Seguros" width="220" height="80">
-            <span>Aseguradora</span>
-          </button>
-          <button type="button" class="logo-tile" data-tab-target="seguros">
-            <img src="assets/logo-previnca.jpg" alt="Previnca Seguros" width="220" height="80">
-            <span>Aseguradora</span>
-          </button>
-        </div>
-
-        <div class="provider-tabs">
-          <div class="tablist" role="tablist" aria-label="Detalle de cada prestador">
-            <button
-              type="button"
-              role="tab"
-              id="tab-boulevard"
-              class="tab-btn is-active"
-              aria-selected="true"
-              aria-controls="panel-boulevard"
-              data-tab="boulevard"
-            >
-              Boulevard Sepelios
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-cap"
-              class="tab-btn"
-              aria-selected="false"
-              aria-controls="panel-cap"
-              data-tab="cap"
-            >
-              CAP (Atención Médica)
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-emi"
-              class="tab-btn"
-              aria-selected="false"
-              aria-controls="panel-emi"
-              data-tab="emi"
-            >
-              EMI (Emergencias 24 hs)
-            </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-seguros"
-              class="tab-btn"
-              aria-selected="false"
-              aria-controls="panel-seguros"
-              data-tab="seguros"
-            >
-              Seguros (Previnca · El Norte · Beneficio)
-            </button>
+        <!-- 2B-3: Convenios y Descuentos -->
+        <section
+          class="view"
+          id="view-salud-convenios"
+          data-view="salud-convenios"
+          data-parent="salud"
+          data-title="Convenios"
+          data-wa-text="Hola, quisiera consultar por los convenios y descuentos especiales para afiliados."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Convenios para Afiliados</h2>
+            <p class="view-subtitle">Descuentos y beneficios especiales en Córdoba:</p>
           </div>
 
-          <!-- Panel 1: Boulevard (vacío / pendiente de carga según solicitud) -->
-          <div id="panel-boulevard" class="tab-panel" role="tabpanel" aria-labelledby="tab-boulevard">
-            <div class="panel-head">
-              <div>
-                <h3>Boulevard Sepelios</h3>
-                <p class="panel-lead">Servicios funerarios e inhumación</p>
-              </div>
-              <a class="btn btn-primary" href="tel:08008882400">Llamar a Solar 24 hs · 0800-888-2400</a>
+          <div class="option-grid option-grid--stack">
+            <article class="mini-card">
+              <h3>Farmacias</h3>
+              <p>Farmacias RED y Red VIG Farma.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Ópticas</h3>
+              <p>Óptica Garlati y Óptica Clarylent.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Estudios y Salud</h3>
+              <p>Laboratorios y Diagnóstico por Imágenes.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Gremios</h3>
+              <p>Alianza estratégica con Gremios.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Servicios Jurídicos</h3>
+              <p>Grupo VAG — Dra. Analía E. García (Abogada).</p>
+            </article>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20los%20convenios%20y%20descuentos%20especiales%20para%20afiliados."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Consultar convenios por WhatsApp</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ============================================
+             RAMA 1C: SEGUROS
+             ============================================ -->
+        <section
+          class="view"
+          id="view-seguros"
+          data-view="seguros"
+          data-parent="inicio"
+          data-title="Seguros"
+          data-wa-text="Hola, quisiera información sobre los seguros de Solar Servicios Sociales."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Seguros</h2>
+            <p class="view-subtitle">Elegí la cobertura que querés conocer:</p>
+          </div>
+
+          <div class="bubble-list">
+            <button type="button" class="bubble-btn" data-goto="seguros-vida">
+              <span class="bubble-icon bubble-icon--indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Seguro de Vida</span>
+                <span class="bubble-desc">Vida Total y Especial · Hasta 64 años sin límite</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="seguros-salud">
+              <span class="bubble-icon bubble-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Salud, Trasplante y Accidentes</span>
+                <span class="bubble-desc">Enfermedad grave, cirugías y accidentes personales</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="seguros-empresas">
+              <span class="bubble-icon bubble-icon--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Aseguradoras que nos respaldan</span>
+                <span class="bubble-desc">El Norte, Previnca, Beneficio y supervisión SSN</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2C-1: Seguro de Vida -->
+        <section
+          class="view"
+          id="view-seguros-vida"
+          data-view="seguros-vida"
+          data-parent="seguros"
+          data-title="Vida"
+          data-wa-text="Hola, quisiera consultar por el Seguro de Vida Total y Especial."
+          hidden
+        >
+          <div class="detail-card">
+            <span class="status-chip">Planes individuales y familiares</span>
+            <h2 class="view-title" tabindex="-1">Seguro de Vida</h2>
+            <p class="view-subtitle">Seguro de Vida Total y Seguro de Vida Especial con cobertura mundial.</p>
+
+            <div class="highlight-stat">
+              <span class="highlight-stat__label">Capital asegurado</span>
+              <span class="highlight-stat__value">Desde $2.000.000 hasta $8.000.000</span>
             </div>
 
-            <div class="placeholder-box">
-              <p class="placeholder-box__title">Información institucional de Boulevard Sepelios pendiente de carga</p>
-              <p class="placeholder-box__text">
-                En este espacio se incorporarán los detalles confirmados por la empresa: salas velatorias, traslados, opciones de inhumación o cremación, dirección y teléfonos directos. Mientras tanto, ante cualquier consulta o urgencia, podés comunicarte las 24 horas al <a class="inline-tel" href="tel:08008882400">0800-888-2400</a>.
-              </p>
+            <ul class="check-list">
+              <li>Ingreso para personas hasta 64 años</li>
+              <li>Sin límite de permanencia</li>
+              <li>Cobertura mundial para vos y tu familia</li>
+              <li>Planes individuales y familiares a medida</li>
+            </ul>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20el%20Seguro%20de%20Vida%20Total%20y%20Especial."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Consultar por WhatsApp</span>
+            </a>
+            <a class="cta-btn cta-btn--primary" href="tel:+543514213100">
+              <span>Llamar a oficina · (0351) 421-3100</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2C-2: Salud, Trasplante y Accidentes -->
+        <section
+          class="view"
+          id="view-seguros-salud"
+          data-view="seguros-salud"
+          data-parent="seguros"
+          data-title="Salud y Acc."
+          data-wa-text="Hola, quisiera consultar por Seguro de Salud, Trasplante y Accidentes Personales."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Salud, Trasplante y Accidentes</h2>
+            <p class="view-subtitle">Respaldo económico ante imprevistos médicos o personales:</p>
+          </div>
+
+          <div class="option-grid option-grid--stack">
+            <article class="mini-card">
+              <h3>Seguro de Salud</h3>
+              <ul class="check-list check-list--compact">
+                <li>Diagnóstico por enfermedad grave</li>
+                <li>Intervenciones quirúrgicas</li>
+                <li>Prótesis y órtesis</li>
+              </ul>
+            </article>
+            <article class="mini-card">
+              <h3>Seguro de Trasplante</h3>
+              <p>Protección específica y respaldo económico ante necesidades de trasplante.</p>
+            </article>
+            <article class="mini-card">
+              <h3>Accidentes Personales</h3>
+              <ul class="check-list check-list--compact">
+                <li>Muerte accidental</li>
+                <li>Invalidez permanente total o parcial</li>
+                <li>Asistencia médico-farmacéutica</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20Seguro%20de%20Salud%2C%20Trasplante%20y%20Accidentes%20Personales."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2C-3: Aseguradoras -->
+        <section
+          class="view"
+          id="view-seguros-empresas"
+          data-view="seguros-empresas"
+          data-parent="seguros"
+          data-title="Aseguradoras"
+          data-wa-text="Hola, quisiera consultar por las compañías de seguros que respaldan a Solar."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Aseguradoras que nos respaldan</h2>
+            <p class="view-subtitle">Trabajamos junto a compañías de trayectoria:</p>
+          </div>
+
+          <div class="insurer-cards">
+            <div class="insurer-card">
+              <img src="assets/logo-elnorte.jpg" alt="El Norte Seguros" width="200" height="72">
+              <span>El Norte Seguros</span>
+            </div>
+            <div class="insurer-card">
+              <img src="assets/logo-previnca.jpg" alt="Previnca Seguros" width="200" height="72">
+              <span>Previnca Seguros</span>
+            </div>
+            <div class="insurer-card">
+              <img src="assets/logo-beneficio.png" alt="Beneficio S.A." width="200" height="72">
+              <span>Beneficio S.A.</span>
             </div>
           </div>
 
-          <!-- Panel 2: CAP -->
-          <div id="panel-cap" class="tab-panel" role="tabpanel" aria-labelledby="tab-cap" hidden>
-            <div class="panel-head">
-              <div>
-                <h3>CAP — Centro de Atención Personalizada</h3>
-                <p class="panel-lead">Cobertura médica primaria y consultorios externos en Córdoba.</p>
-              </div>
-              <a class="btn btn-primary" href="tel:+543514256447">Llamar a CAP · (0351) 425-6447</a>
-            </div>
-
-            <div class="provider-details-grid">
-              <div class="info-list-card">
-                <h4>Datos de contacto y horarios</h4>
-                <dl class="info-dl">
-                  <dt>Dirección</dt>
-                  <dd>Independencia N° 276, Córdoba (CP 5000)</dd>
-                  <dt>Teléfonos</dt>
-                  <dd>
-                    <a class="inline-tel" href="tel:+543514256447">(0351) 425-6447</a> ·
-                    <a class="inline-tel" href="tel:+543514256088">(0351) 425-6088</a>
-                  </dd>
-                  <dt>Horarios de atención</dt>
-                  <dd>Lunes a Viernes de 09:00 a 18:30 hs</dd>
-                  <dt>Correo electrónico</dt>
-                  <dd><a class="inline-tel" href="mailto:centromedicocap@hotmail.com">centromedicocap@hotmail.com</a></dd>
-                </dl>
-              </div>
-
-              <div class="info-list-card">
-                <h4>Especialidades y servicios</h4>
-                <ul class="pill-list">
-                  <li>Clínica Médica</li>
-                  <li>Pediatría</li>
-                  <li>Ginecología</li>
-                  <li>Cardiología</li>
-                  <li>Oftalmología</li>
-                  <li>Consultorios Externos</li>
-                  <li>Consultorios Odontológicos</li>
-                  <li>Fichas médicas escolares</li>
-                </ul>
-              </div>
-            </div>
+          <div class="notice-box">
+            <p><strong>Supervisión oficial:</strong> Entidades supervisadas por la Superintendencia de Seguros de la Nación (SSN).</p>
           </div>
 
-          <!-- Panel 3: EMI -->
-          <div id="panel-emi" class="tab-panel" role="tabpanel" aria-labelledby="tab-emi" hidden>
-            <div class="panel-head">
-              <div>
-                <h3>EMI — Emergencias Médicas</h3>
-                <p class="panel-lead">Atención médica de urgencia y consultas a domicilio las 24 horas del día.</p>
-              </div>
-              <a class="btn btn-primary" href="tel:08101222364">Llamar a EMI 24 hs · 0810-1222-364</a>
-            </div>
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--whatsapp"
+              href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20las%20compa%C3%B1%C3%ADas%20de%20seguros%20que%20respaldan%20a%20Solar."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+        </section>
 
-            <div class="provider-details-grid">
-              <div class="info-list-card">
-                <h4>Teléfonos y sede</h4>
-                <dl class="info-dl">
-                  <dt>Urgencias 24 hs (0810)</dt>
-                  <dd>
-                    <a class="inline-tel" href="tel:08101222364">0810-1222-364</a> ·
-                    <a class="inline-tel" href="tel:08104444364">0810-4444-364</a>
-                  </dd>
-                  <dt>Teléfonos fijos en Córdoba</dt>
-                  <dd>
-                    <a class="inline-tel" href="tel:+543514290601">(0351) 429-0601</a> ·
-                    <a class="inline-tel" href="tel:+543514149093">(0351) 414-9093</a>
-                  </dd>
-                  <dt>Dirección</dt>
-                  <dd>25 de Mayo 424, Córdoba (CP 5000)</dd>
-                  <dt>Horario</dt>
-                  <dd>Atención las 24 horas del día</dd>
-                </dl>
-              </div>
-
-              <div class="info-list-card">
-                <h4>Prestaciones incluidas</h4>
-                <ul class="pill-list">
-                  <li>Médico a domicilio</li>
-                  <li>Médico Online</li>
-                  <li>Urgencia y Emergencia</li>
-                  <li>Enfermería a domicilio</li>
-                </ul>
-                <div class="provider-cta-row">
-                  <a
-                    class="btn btn-outline-primary"
-                    href="https://play.google.com/store/apps/details?id=app.yo.emi&hl=es_AR"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Descargar app EMI Online (Google Play)
-                  </a>
-                </div>
-              </div>
-            </div>
+        <!-- ============================================
+             RAMA 1D: PAGAR MI CUOTA
+             ============================================ -->
+        <section
+          class="view"
+          id="view-pagos"
+          data-view="pagos"
+          data-parent="inicio"
+          data-title="Pagar cuota"
+          data-wa-text="Hola, necesito ayuda para pagar o acreditar mi cuota en Solar Servicios Sociales."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Pagar mi cuota</h2>
+            <p class="view-subtitle">Simple y rápido desde tu celular:</p>
           </div>
 
-          <!-- Panel 4: Seguros -->
-          <div id="panel-seguros" class="tab-panel" role="tabpanel" aria-labelledby="tab-seguros" hidden>
-            <div class="panel-head">
+          <ol class="step-list step-list--compact">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
               <div>
-                <h3>Seguros Generales y de Vida</h3>
-                <p class="panel-lead">Coberturas con el respaldo de Previnca, El Norte Seguros y Beneficio S.A.</p>
+                <h3>Tené tu DNI a mano</h3>
+                <p>El portal te pedirá el número de documento del titular.</p>
               </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3>Abrí el portal oficial</h3>
+                <p>Se abre en una pestaña nueva para que abones con tranquilidad.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="action-stack action-stack--spaced">
+            <a
+              class="cta-btn cta-btn--magenta"
+              href="https://pagos.solarservicios.com.ar:8091/login/dni"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Ir al Portal de Pagos Online</span>
+            </a>
+          </div>
+
+          <div class="detail-card detail-card--compact">
+            <h3 class="card-section-title">Medios de pago aceptados</h3>
+            <ul class="pill-list">
+              <li>Visa</li>
+              <li>Mastercard</li>
+              <li>Maestro</li>
+              <li>Cabal</li>
+              <li>Naranja X</li>
+              <li>Pago Fácil (con DNI)</li>
+              <li>Pago Mis Cuentas</li>
+              <li>Mercado Pago</li>
+              <li>Transferencia bancaria</li>
+              <li>Macro Click</li>
+              <li>Débito automático</li>
+            </ul>
+          </div>
+
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--soft"
+              href="https://wa.me/543516798911?text=Hola%2C%20necesito%20ayuda%20con%20un%20pago%20de%20mi%20cuota."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Necesito ayuda con un pago (WhatsApp)</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ============================================
+             RAMA 1E: CONTACTO Y SUCURSALES
+             ============================================ -->
+        <section
+          class="view"
+          id="view-contacto"
+          data-view="contacto"
+          data-parent="inicio"
+          data-title="Contacto"
+          data-wa-text="Hola, quisiera comunicarme con atención al afiliado de Solar Servicios Sociales."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Contacto y Sucursales</h2>
+            <p class="view-subtitle">¿Cómo preferís comunicarte?</p>
+          </div>
+
+          <div class="bubble-list">
+            <button type="button" class="bubble-btn" data-goto="contacto-canales">
+              <span class="bubble-icon bubble-icon--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Teléfonos, WhatsApp y Horarios</span>
+                <span class="bubble-desc">Oficina, siniestros 24 hs, correo y redes</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="contacto-ubicacion">
+              <span class="bubble-icon bubble-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Sucursal Córdoba (Cómo llegar)</span>
+                <span class="bubble-desc">Bv. Arturo Illia 160 - Local 1, Córdoba</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="bubble-btn" data-goto="contacto-llamar">
+              <span class="bubble-icon bubble-icon--magenta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="bubble-copy">
+                <span class="bubble-title">Pedir que me llamen</span>
+                <span class="bubble-desc">Dejanos tu nombre y teléfono en 1 paso</span>
+              </span>
+              <span class="bubble-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M9.29 6.71a1 1 0 000 1.41L13.17 12l-3.88 3.88a1 1 0 101.41 1.41l4.59-4.59a1 1 0 000-1.41L10.7 6.7a1 1 0 00-1.41.01z" fill="currentColor"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2E-1: Canales -->
+        <section
+          class="view"
+          id="view-contacto-canales"
+          data-view="contacto-canales"
+          data-parent="contacto"
+          data-title="Teléfonos"
+          data-wa-text="Hola, les escribo desde la web de Solar Servicios Sociales."
+          hidden
+        >
+          <div class="view-intro">
+            <h2 class="view-title" tabindex="-1">Canales directos</h2>
+            <p class="view-subtitle">Tocá cualquier línea para llamar o escribir:</p>
+          </div>
+
+          <div class="channel-list">
+            <a class="channel-row channel-row--urgent" href="tel:08008882400">
+              <span class="channel-row__label">Siniestros 24 hs (Gratis)</span>
+              <span class="channel-row__value">0800-888-2400</span>
+            </a>
+
+            <div class="channel-group">
+              <span class="channel-row__label">Oficina Córdoba · Lun a Vie de 8:00 a 18:00 hs</span>
+              <div class="channel-btns-row">
+                <a class="tel-pill" href="tel:+543516382223">(0351) 638-2223</a>
+                <a class="tel-pill" href="tel:+543514213100">(0351) 421-3100</a>
+                <a class="tel-pill" href="tel:+543514213200">(0351) 421-3200</a>
+              </div>
+            </div>
+
+            <a
+              class="channel-row channel-row--wa"
+              href="https://wa.me/543516798911"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel-row__label">WhatsApp oficial</span>
+              <span class="channel-row__value">351 679-8911</span>
+            </a>
+
+            <a class="channel-row" href="mailto:solar@solarss.com.ar">
+              <span class="channel-row__label">Correo electrónico</span>
+              <span class="channel-row__value">solar@solarss.com.ar</span>
+            </a>
+
+            <div class="social-links-row">
               <a
-                class="btn btn-whatsapp"
-                href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20informaci%C3%B3n%20sobre%20los%20seguros%20de%20Solar."
+                class="cta-btn cta-btn--soft"
+                href="https://www.instagram.com/solar.serviciossociales.sa/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Consultar seguros por WhatsApp
+                <span>Instagram</span>
+              </a>
+              <a
+                class="cta-btn cta-btn--soft"
+                href="https://www.facebook.com/solar.sepelioscba"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Facebook</span>
               </a>
             </div>
+          </div>
+        </section>
 
-            <div class="provider-details-grid">
-              <div class="info-list-card">
-                <h4>Coberturas de Vida y Salud</h4>
-                <ul class="check-list">
-                  <li><strong>Seguro de Vida:</strong> Indemnización por muerte con cobertura mundial.</li>
-                  <li><strong>Diagnóstico por enfermedad grave:</strong> Respaldo económico inmediato.</li>
-                  <li><strong>Intervenciones quirúrgicas:</strong> Cobertura ante cirugías programadas o de urgencia.</li>
-                  <li><strong>Prótesis y órtesis:</strong> Cobertura específica según plan contratado.</li>
-                </ul>
-              </div>
+        <!-- 2E-2: Ubicación -->
+        <section
+          class="view"
+          id="view-contacto-ubicacion"
+          data-view="contacto-ubicacion"
+          data-parent="contacto"
+          data-title="Cómo llegar"
+          data-wa-text="Hola, quisiera consultar el horario o cómo llegar a la sucursal de Bv. Illia 160."
+          hidden
+        >
+          <div class="detail-card">
+            <h2 class="view-title" tabindex="-1">Sucursal Córdoba</h2>
+            <p class="location-address">Bv. Arturo Illia 160 - Local 1<br>CP 5000, Córdoba</p>
+            <p class="location-hours">Atención presencial: Lunes a Viernes de 8:00 a 18:00 hs</p>
 
-              <div class="info-list-card">
-                <h4>Accidentes Personales y Asesoramiento</h4>
-                <ul class="check-list">
-                  <li><strong>Accidente Personal:</strong> Cobertura por muerte accidental, invalidez permanente total o parcial.</li>
-                  <li><strong>Asistencia médica farmacéutica:</strong> Reintegro y respaldo ante accidentes.</li>
-                </ul>
-                <div class="provider-cta-row">
-                  <a class="btn btn-primary" href="tel:+543514213100">Hablar con un asesor · (0351) 421-3100</a>
-                </div>
-              </div>
+            <div class="location-photo">
+              <img
+                src="assets/solar-recepcion.jpg"
+                alt="Recepción de Solar Servicios Sociales en Córdoba"
+                width="767"
+                height="345"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="location-map">
+              <iframe
+                title="Mapa de Solar Servicios Sociales en Bv. Arturo Illia 160, Córdoba"
+                src="https://maps.google.com/maps?q=Bv.%20Arturo%20Illia%20160%2C%20C%C3%B3rdoba%2C%20Argentina&t=m&z=16&output=embed&iwloc=near"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Banda de Pagos Online -->
-    <section id="pagos" class="pay-banner">
-      <div class="container pay-banner__inner">
-        <div class="pay-banner__text">
-          <h2>Acreditación de Pagos Online</h2>
-          <p>Aboná o informá tu cuota desde tu casa de forma rápida. Al ingresar, el portal te pedirá tu número de DNI.</p>
-        </div>
-        <div class="pay-banner__action">
-          <a
-            class="btn btn-accent btn-lg"
-            href="https://pagos.solarservicios.com.ar:8091/login/dni"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ir a Pagar mi cuota
-          </a>
-          <p class="pay-banner__note">Se abre el portal oficial de pagos en una pestaña nueva.</p>
-        </div>
-      </div>
-    </section>
+          <div class="action-stack">
+            <a
+              class="cta-btn cta-btn--primary"
+              href="https://maps.google.com/?q=Bv.+Arturo+Illia+160,+Cordoba,+Argentina"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Abrir en Google Maps</span>
+            </a>
+          </div>
+        </section>
 
-    <!-- Contacto y Ubicación -->
-    <section id="contacto" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Atención clara y personalizada</p>
-          <h2>Contacto y Ubicación</h2>
-          <p class="section-subtitle">Dejanos tu teléfono para que te llamemos o comunicate directamente por el canal que te resulte más cómodo.</p>
-        </div>
+        <!-- 2E-3: Pedir que me llamen -->
+        <section
+          class="view"
+          id="view-contacto-llamar"
+          data-view="contacto-llamar"
+          data-parent="contacto"
+          data-title="Te llamamos"
+          data-wa-text="Hola, prefiero que me llamen para hacer una consulta sobre Solar Servicios Sociales."
+          hidden
+        >
+          <div class="detail-card">
+            <h2 class="view-title" tabindex="-1">Pedir que me llamen</h2>
+            <p class="view-subtitle">Completá estos datos simples y te llamamos en horario de atención.</p>
 
-        <div class="contact-grid">
-          <!-- Formulario simple -->
-          <div class="contact-form-card">
-            <h3>¿Querés que te llamemos?</h3>
-            <p class="contact-form-card__intro">Completá solo tu nombre y teléfono. Un asesor se comunicará con vos en horario de atención.</p>
-
-            <form id="callback-form" novalidate>
+            <form id="callback-form" class="simple-form" novalidate>
               <div class="form-group">
                 <label for="cb-nombre">Nombre y apellido <span class="required-mark">*</span></label>
                 <input id="cb-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej: María Elena Gómez">
@@ -526,184 +1151,67 @@
 
               <div class="form-group">
                 <label for="cb-telefono">Teléfono o celular <span class="required-mark">*</span></label>
-                <input id="cb-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 351 421-3100">
+                <input id="cb-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 351 679-8911">
                 <span class="field-error" id="err-telefono" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
-                <label for="cb-motivo">Motivo de consulta</label>
+                <label for="cb-motivo">Motivo</label>
                 <select id="cb-motivo" name="motivo">
-                  <option value="Planes de Sepelio e Inhumación">Planes de Sepelio e Inhumación</option>
-                  <option value="Atención Médica (CAP / EMI)">Atención Médica (CAP / EMI)</option>
+                  <option value="Sepelios e Inhumación">Sepelios e Inhumación</option>
+                  <option value="Cremación de Mascotas">Cremación de Mascotas</option>
+                  <option value="Salud Médica (CAP / EMI)">Salud Médica (CAP / EMI)</option>
                   <option value="Seguros">Seguros</option>
                   <option value="Pagos y administración">Pagos y administración</option>
                   <option value="Otra consulta">Otra consulta</option>
                 </select>
               </div>
 
-              <div class="form-group">
-                <label for="cb-email">Correo electrónico <span class="optional-mark">(opcional)</span></label>
-                <input id="cb-email" name="email" type="email" autocomplete="email" placeholder="Ej: nombre@correo.com">
-              </div>
-
-              <div class="form-group">
-                <label for="cb-mensaje">Mensaje <span class="optional-mark">(opcional)</span></label>
-                <textarea id="cb-mensaje" name="mensaje" rows="3" placeholder="Contanos brevemente en qué podemos ayudarte..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-lg btn-block">Solicitar que me llamen</button>
+              <button type="submit" class="cta-btn cta-btn--primary">Solicitar que me llamen</button>
 
               <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
             </form>
           </div>
+        </section>
 
-          <!-- Datos unificados + Mapa -->
-          <div class="contact-info-stack">
-            <div class="contact-card">
-              <h3>Canales directos de atención</h3>
-              <dl class="contact-list">
-                <div class="contact-list__item">
-                  <dt>Línea gratuita 24 hs (Siniestros)</dt>
-                  <dd><a class="contact-link-big" href="tel:08008882400">0800-888-2400</a></dd>
-                </div>
-                <div class="contact-list__item">
-                  <dt>Teléfonos de oficina (Lun a Vie 8:00 a 18:00 hs)</dt>
-                  <dd>
-                    <a class="contact-link" href="tel:+543514213100">(0351) 421-3100</a> ·
-                    <a class="contact-link" href="tel:+543514213300">(0351) 421-3300</a>
-                  </dd>
-                </div>
-                <div class="contact-list__item">
-                  <dt>WhatsApp oficial</dt>
-                  <dd>
-                    <a
-                      class="contact-link"
-                      href="https://wa.me/543516798911"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      351 679-8911 (Enviar mensaje)
-                    </a>
-                  </dd>
-                </div>
-                <div class="contact-list__item">
-                  <dt>Correo electrónico</dt>
-                  <dd><a class="contact-link" href="mailto:info@solarservicios.com.ar">info@solarservicios.com.ar</a></dd>
-                </div>
-                <div class="contact-list__item">
-                  <dt>Dirección en Córdoba</dt>
-                  <dd>
-                    <span>Bv. Arturo Illia 164, Córdoba (CP 5000)</span>
-                    <a
-                      class="map-ext-link"
-                      href="https://maps.google.com/?q=Bv.+Arturo+Illia+164,+Cordoba,+Argentina"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Abrir ubicación en Google Maps
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+      </main>
 
-            <div class="map-card">
-              <iframe
-                title="Mapa de ubicación de Solar Servicios Sociales en Bv. Arturo Illia 164, Córdoba"
-                src="https://maps.google.com/maps?q=boulevard%20Arturo%20Illia%20164%2C%20c%C3%B3rdoba%2C%20argentina&t=m&z=16&output=embed&iwloc=near"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      <!-- Barra inferior fija siempre al alcance del pulgar -->
+      <nav class="app-dock" aria-label="Atención inmediata">
+        <a class="dock-btn dock-btn--urgent" href="tel:08008882400">
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" fill="currentColor"/>
+          </svg>
+          <span class="dock-btn__copy">
+            <strong>Contacto Emergencia</strong>
+            <span>0800-888-2400</span>
+          </span>
+        </a>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div class="footer-brand">
-        <div class="footer-logo-plate">
-          <img src="assets/logo-solar.png" alt="Solar Servicios Sociales" width="130" height="96">
-        </div>
-        <p>La oportunidad de estar siempre protegido con una cobertura acorde a su necesidad.</p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Accesos rápidos</h3>
-        <ul class="footer-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#urgencias">Qué hacer en una urgencia</a></li>
-          <li><a href="#servicios">Nuestros Servicios</a></li>
-          <li><a href="#prestadores">Prestadores y Coberturas</a></li>
-          <li><a href="https://pagos.solarservicios.com.ar:8091/login/dni" target="_blank" rel="noopener noreferrer">Pagar mi cuota online</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Redes y documentación</h3>
-        <div class="social-row">
-          <a
-            class="social-btn"
-            href="https://www.instagram.com/solar.serviciossociales.sa/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram de Solar Servicios Sociales"
-          >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z" fill="currentColor"/>
-            </svg>
-          </a>
-          <a
-            class="social-btn"
-            href="https://www.facebook.com/solar.sepelioscba"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook de Solar Servicios Sociales"
-          >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5z" fill="currentColor"/>
-            </svg>
-          </a>
-        </div>
-        <p class="footer-doc-link-wrap">
-          <a class="footer-doc-link" href="presentacion.html">Ver presentación (Antes y Después)</a>
-        </p>
-        <p class="footer-doc-link-wrap">
-          <a class="footer-doc-link" href="propuesta-ux-ui.html">Ver informe UX/UI y plan de trabajo</a>
-        </p>
-      </div>
+        <a
+          id="dock-whatsapp"
+          class="dock-btn dock-btn--wa"
+          href="https://wa.me/543516798911?text=Hola%2C%20quisiera%20consultar%20por%20los%20servicios%20de%20Solar%20Servicios%20Sociales."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.02c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z" fill="currentColor"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
     </div>
 
-    <div class="site-footer__bottom">
-      <div class="container site-footer__bottom-inner">
-        <span>© 2026 Solar Servicios Sociales · Todos los derechos reservados</span>
-        <span>Bv. Arturo Illia 164, Córdoba · <a href="mailto:info@solarservicios.com.ar">info@solarservicios.com.ar</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Controles flotantes no invasivos -->
-  <button type="button" id="back-to-top" class="back-to-top" aria-label="Volver arriba" hidden>
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6 1.41 1.41z" fill="currentColor"/>
-    </svg>
-  </button>
-
-  <a
-    class="floating-wa"
-    href="https://wa.me/543516798911?text=Hola%2C%20necesito%20ayuda%20con%20Solar%20Servicios%20Sociales."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Consultar por WhatsApp al 351 679-8911"
-  >
-    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.02c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z" fill="currentColor"/>
-    </svg>
-    <span class="floating-wa__label">WhatsApp</span>
-  </a>
+    <!-- Barra comparativa discreta en escritorio -->
+    <footer class="desktop-compare-bar" aria-label="Otras vistas de la propuesta">
+      <a href="clasica.html">Versión web clásica</a>
+      <span aria-hidden="true">·</span>
+      <a href="presentacion.html">Presentación 16:9</a>
+      <span aria-hidden="true">·</span>
+      <a href="propuesta-ux-ui.html">Informe UX/UI</a>
+    </footer>
+  </div>
 
   <script src="app.js" defer></script>
 </body>
