@@ -1,14 +1,13 @@
 (() => {
   const WA_BASE = "https://wa.me/543516798911?text=";
-  const STORAGE_KEY_TEXT = "solar_text_lg";
 
   const topbar = document.getElementById("app-topbar");
-  const topbarTitle = document.getElementById("topbar-title");
   const btnBack = document.getElementById("btn-back");
-  const btnHome = document.getElementById("btn-home");
-  const btnTextSize = document.getElementById("btn-text-size");
+  const btnBrandCenter = document.getElementById("btn-brand-center");
   const stage = document.getElementById("app-stage");
   const dockWa = document.getElementById("dock-whatsapp");
+  const welcomeLogo = document.querySelector(".welcome-logo");
+  const welcomeSentinel = welcomeLogo || document.getElementById("welcome-brand-sentinel");
 
   const viewSections = Array.from(document.querySelectorAll("[data-view]"));
   const views = new Map();
@@ -17,38 +16,31 @@
   });
 
   let currentViewId = "inicio";
+  let isDesktopFrame = window.matchMedia("(min-width: 680px)").matches;
+  const desktopQuery = window.matchMedia("(min-width: 680px)");
 
-  function applyTextSize(enabled) {
-    document.documentElement.classList.toggle("text-lg", enabled);
-    if (btnTextSize) {
-      btnTextSize.setAttribute("aria-pressed", String(enabled));
-      btnTextSize.setAttribute(
-        "aria-label",
-        enabled ? "Restaurar tamaño de letra normal" : "Agrandar tamaño de letra"
-      );
-      const label = btnTextSize.querySelector(".text-size-btn__label");
-      if (label) label.textContent = enabled ? "A-" : "A+";
+  function updateHeaderVisibility() {
+    if (!topbar) return;
+    if (currentViewId !== "inicio") {
+      topbar.dataset.mode = "subview";
+      topbar.dataset.visible = "true";
+      return;
     }
-  }
 
-  // Restaurar preferencia de tamaño de texto
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY_TEXT);
-    if (saved === "1") applyTextSize(true);
-  } catch {
-    // Sin acceso a almacenamiento local
-  }
+    topbar.dataset.mode = "home-scrolled";
+    if (!welcomeSentinel) {
+      topbar.dataset.visible = "false";
+      return;
+    }
 
-  if (btnTextSize) {
-    btnTextSize.addEventListener("click", () => {
-      const next = !document.documentElement.classList.contains("text-lg");
-      applyTextSize(next);
-      try {
-        localStorage.setItem(STORAGE_KEY_TEXT, next ? "1" : "0");
-      } catch {
-        // Ignorar si está restringido
-      }
-    });
+    const sentinelRect = welcomeSentinel.getBoundingClientRect();
+    let threshold = 8;
+    if (isDesktopFrame && stage) {
+      threshold = stage.getBoundingClientRect().top + 8;
+    }
+
+    const brandScrolledPast = sentinelRect.bottom <= threshold;
+    topbar.dataset.visible = String(brandScrolledPast);
   }
 
   function updateDockWhatsApp(viewEl) {
@@ -57,6 +49,11 @@
       viewEl.dataset.waText ||
       "Hola, quisiera consultar por los servicios de Solar Servicios Sociales.";
     dockWa.href = `${WA_BASE}${encodeURIComponent(msg)}`;
+  }
+
+  function resetScrollTop() {
+    if (stage) stage.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
 
   function navigateTo(targetId, { pushHash = true, direction = "forward", moveFocus = true } = {}) {
@@ -73,7 +70,6 @@
     });
 
     if (!isSame) {
-      // Reiniciar animación de entrada según dirección
       void nextView.offsetWidth;
       nextView.classList.add(
         direction === "back" ? "is-entering-back" : "is-entering-forward"
@@ -81,20 +77,9 @@
     }
 
     currentViewId = safeId;
-
-    const isHome = safeId === "inicio";
-    if (topbar) {
-      topbar.dataset.home = String(isHome);
-    }
-    if (topbarTitle) {
-      topbarTitle.textContent = nextView.dataset.title || "Solar";
-    }
-
     updateDockWhatsApp(nextView);
-
-    // Llevar scroll al principio tanto en móvil como en marco desktop
-    if (stage) stage.scrollTop = 0;
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    resetScrollTop();
+    updateHeaderVisibility();
 
     if (pushHash) {
       const desiredHash = `#${safeId}`;
@@ -104,7 +89,7 @@
     }
 
     if (moveFocus) {
-      const heading = nextView.querySelector(".view-title");
+      const heading = nextView.querySelector(".welcome-title, .view-title");
       if (heading) {
         heading.focus({ preventScroll: true });
       }
@@ -121,7 +106,7 @@
     }
   });
 
-  // Botón ← Volver
+  // Botón circular ← Volver
   if (btnBack) {
     btnBack.addEventListener("click", () => {
       const current = views.get(currentViewId);
@@ -130,14 +115,42 @@
     });
   }
 
-  // Botón Inicio
-  if (btnHome) {
-    btnHome.addEventListener("click", () => {
-      navigateTo("inicio", { pushHash: true, direction: "back" });
+  // Logo centrado del encabezado: en inicio vuelve arriba; en subvista vuelve al inicio
+  if (btnBrandCenter) {
+    btnBrandCenter.addEventListener("click", () => {
+      if (currentViewId === "inicio") {
+        if (isDesktopFrame && stage) {
+          stage.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else {
+        navigateTo("inicio", { pushHash: true, direction: "back" });
+      }
     });
   }
 
-  // Navegación nativa del navegador / botón Atrás del teléfono
+  // Scroll listeners (móvil usa window, escritorio usa .app-stage)
+  window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
+  if (stage) {
+    stage.addEventListener("scroll", updateHeaderVisibility, { passive: true });
+  }
+  if (desktopQuery.addEventListener) {
+    desktopQuery.addEventListener("change", (e) => {
+      isDesktopFrame = e.matches;
+      updateHeaderVisibility();
+    });
+  }
+
+  // IntersectionObserver como respaldo reactivo al cruzar la marca
+  if ("IntersectionObserver" in window && welcomeSentinel) {
+    const observer = new IntersectionObserver(updateHeaderVisibility, {
+      threshold: [0, 0.1, 1],
+    });
+    observer.observe(welcomeSentinel);
+  }
+
+  // Botón físico Atrás del teléfono / historial del navegador
   window.addEventListener("hashchange", () => {
     const hashId = window.location.hash.replace(/^#/, "") || "inicio";
     if (hashId !== currentViewId) {
@@ -150,7 +163,7 @@
     }
   });
 
-  // Inicializar según hash actual (sin forzar foco inicial)
+  // Inicializar según hash actual
   const initialHash = window.location.hash.replace(/^#/, "");
   const initialView = views.has(initialHash) ? initialHash : "inicio";
   navigateTo(initialView, {
