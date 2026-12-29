@@ -1,7 +1,7 @@
 {
   "$schema": "./content.schema.json",
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-29T12:45:00-03:00",
+  "updatedAt": "2026-12-29T17:43:53.502Z",
   "site": {
     "id": "solar",
     "name": "Solar Servicios Sociales",
@@ -36,19 +36,19 @@
   },
   "seo": {
     "title": "Solar Servicios Sociales | Sepelios, Salud y Seguros en Córdoba",
-    "description": "Solar Servicios Sociales en Córdoba: planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Afiliación directa y siniestros 24 hs al 0800-888-2400.",
+    "description": "Solar Servicios Sociales en Córdoba: planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Afiliación directa y siniestros 24 hs al 0800 333 4444.",
     "canonical": "https://salvatronico.github.io/solar-servicios-propuesta/",
     "themeColor": "#FFFFFF",
     "og": {
       "siteName": "Solar Servicios Sociales",
       "title": "Solar Servicios Sociales | Sepelios, Salud y Seguros en Córdoba",
-      "description": "Acompañamiento las 24 hs en Córdoba. Planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Siniestros 24 hs: 0800-888-2400.",
+      "description": "Acompañamiento las 24 hs en Córdoba. Planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Siniestros 24 hs: 0800 333 4444.",
       "image": "https://salvatronico.github.io/solar-servicios-propuesta/assets/bienvenida-solar.jpg",
       "imageAlt": "Familia acompañada por Solar Servicios Sociales en Córdoba"
     },
     "twitter": {
       "title": "Solar Servicios Sociales | Córdoba",
-      "description": "Planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Siniestros 24 hs: 0800-888-2400.",
+      "description": "Planes individuales, grupales y familiares de sepelios, inhumación, salud y seguros. Siniestros 24 hs: 0800 333 4444.",
       "image": "https://salvatronico.github.io/solar-servicios-propuesta/assets/bienvenida-solar.jpg"
     }
   },
@@ -56,8 +56,8 @@
     "emergency": {
       "dockTitle": "Siniestros 24 hs",
       "channelLabel": "Siniestros 24 hs · Ayuda inmediata (Gratis)",
-      "display": "0800-888-2400",
-      "tel": "08008882400"
+      "display": "0800 333 4444",
+      "tel": "08003334444"
     },
     "whatsapp": {
       "dockLabel": "WhatsApp",
@@ -130,7 +130,7 @@
       "width": 1200,
       "height": 900
     },
-    "title": "¿Cómo te\nayudamos?",
+    "title": "¿Cómo te ayudo?",
     "navAriaLabel": "Servicios principales de Solar Servicios Sociales",
     "items": [
       {
@@ -198,7 +198,7 @@
               "icon": "phone",
               "iconTone": "red",
               "title": "Siniestros · Ayuda inmediata",
-              "desc": "Para afiliados · Llamá gratis 24 hs al 0800-888-2400",
+              "desc": "Para afiliados · Llamá gratis 24 hs al 0800 333 4444",
               "urgent": true
             },
             {
