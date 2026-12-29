@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex, follow">
   <title>Solar Servicios Sociales | Sepelio, Salud y Seguros en Córdoba</title>
   <meta name="description" content="Solar Servicios Sociales en Córdoba: planes de sepelio e inhumación, cobertura médica (CAP y EMI) y seguros familiares. Atención de siniestros las 24 hs al 0800-888-2400.">
@@ -27,7 +29,7 @@
         </a>
 
         <div class="utility-bar__right">
-          <a class="utility-bar__email" href="index.html" style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">
+          <a class="utility-bar__email utility-bar__mobile-link" href="index.html">
             <span>Versión Móvil Guiada →</span>
           </a>
           <a class="utility-bar__email" href="mailto:info@solarservicios.com.ar">
@@ -524,13 +526,13 @@
             <form id="callback-form" novalidate>
               <div class="form-group">
                 <label for="cb-nombre">Nombre y apellido <span class="required-mark">*</span></label>
-                <input id="cb-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej: María Elena Gómez">
+                <input id="cb-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ej: María Elena Gómez">
                 <span class="field-error" id="err-nombre" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
                 <label for="cb-telefono">Teléfono o celular <span class="required-mark">*</span></label>
-                <input id="cb-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 351 421-3100">
+                <input id="cb-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required minlength="6" maxlength="22" placeholder="Ej: 351 421-3100">
                 <span class="field-error" id="err-telefono" aria-live="polite"></span>
               </div>
 
@@ -547,12 +549,17 @@
 
               <div class="form-group">
                 <label for="cb-email">Correo electrónico <span class="optional-mark">(opcional)</span></label>
-                <input id="cb-email" name="email" type="email" autocomplete="email" placeholder="Ej: nombre@correo.com">
+                <input id="cb-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Ej: nombre@correo.com">
               </div>
 
               <div class="form-group">
                 <label for="cb-mensaje">Mensaje <span class="optional-mark">(opcional)</span></label>
-                <textarea id="cb-mensaje" name="mensaje" rows="3" placeholder="Contanos brevemente en qué podemos ayudarte..."></textarea>
+                <textarea id="cb-mensaje" name="mensaje" rows="3" maxlength="500" placeholder="Contanos brevemente en qué podemos ayudarte..."></textarea>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="cb-website">Sitio web</label>
+                <input id="cb-website" name="website" type="text" tabindex="-1" autocomplete="off" maxlength="120">
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg btn-block">Solicitar que me llamen</button>
@@ -617,6 +624,7 @@
                 src="https://maps.google.com/maps?q=boulevard%20Arturo%20Illia%20164%2C%20c%C3%B3rdoba%2C%20argentina&t=m&z=16&output=embed&iwloc=near"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups"
               ></iframe>
             </div>
           </div>
@@ -674,12 +682,6 @@
         </div>
         <p class="footer-doc-link-wrap">
           <a class="footer-doc-link" href="index.html">Ver nueva versión móvil guiada</a>
-        </p>
-        <p class="footer-doc-link-wrap">
-          <a class="footer-doc-link" href="presentacion.html">Ver presentación (Antes y Después)</a>
-        </p>
-        <p class="footer-doc-link-wrap">
-          <a class="footer-doc-link" href="propuesta-ux-ui.html">Ver informe UX/UI y plan de trabajo</a>
         </p>
       </div>
     </div>

@@ -1232,3 +1232,19 @@ a {
     animation-duration: 0.01ms !important;
   }
 }
+
+.utility-bar__mobile-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

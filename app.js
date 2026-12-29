@@ -134,6 +134,22 @@
   const params = new URLSearchParams(window.location.search);
   const isPreviewMode =
     params.get("preview") === "1" || params.get("preview") === "true";
+  const MAX_URL_LENGTH = 512;
+  const MAX_PREVIEW_PAYLOAD_BYTES = 150000;
+  const MAX_PREVIEW_VIEWS = 50;
+  const NAME_ALLOWED_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ' .-]{2,80}$/;
+  const PHONE_ALLOWED_RE = /^[0-9+\-()\s]{6,22}$/;
+  const CTRL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+  const COLOR_SAFE_RE =
+    /^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}(?:\.\d+)?\s*,\s*\d{1,3}(?:\.\d+)?%\s*,\s*\d{1,3}(?:\.\d+)?%(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/;
+  const CB_RL_KEY = "solar_cb_rl_v1";
+  const CB_RL_WINDOW_MS = 10 * 60 * 1000;
+  const CB_RL_MAX_SUBMITS = 3;
+  const CB_RL_COOLDOWNS_MS = [30 * 1000, 120 * 1000, 600 * 1000];
+  const CB_MIN_FILL_MS = 2500;
+  let memoryRlState = { submits: [], violations: 0, blockedUntil: 0 };
+  let lockedAllowedOrigins = null;
+  let verifiedParentOrigin = null;
 
   if (isPreviewMode) {
     document.documentElement.dataset.preview = "true";
@@ -173,6 +189,17 @@
   /* ============================================
      UTILIDADES SEGURAS (DOM SIN innerHTML)
      ============================================ */
+  function isSafeCssColor(rawColor) {
+    if (typeof rawColor !== "string") return false;
+    const trimmed = rawColor.trim();
+    if (!trimmed || trimmed.length > 40) return false;
+    return COLOR_SAFE_RE.test(trimmed);
+  }
+
+  function isLocalHostname(hostname) {
+    return hostname === "localhost" || hostname === "127.0.0.1";
+  }
+
   function isSafeHref(rawUrl, options = {}) {
     const {
       allowRelative = true,
@@ -181,7 +208,8 @@
     } = options;
     if (typeof rawUrl !== "string") return false;
     const trimmed = rawUrl.trim();
-    if (!trimmed) return false;
+    if (!trimmed || trimmed.length > MAX_URL_LENGTH) return false;
+    if (CTRL_CHARS_RE.test(trimmed)) return false;
 
     const lower = trimmed.toLowerCase();
     if (
@@ -210,8 +238,22 @@
       return allowTelMail;
     }
 
-    if (lower.startsWith("http://") || lower.startsWith("https://")) {
-      return true;
+    if (lower.startsWith("https://")) {
+      try {
+        new URL(trimmed);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    if (lower.startsWith("http://")) {
+      try {
+        const parsed = new URL(trimmed);
+        return isLocalHostname(parsed.hostname.toLowerCase());
+      } catch {
+        return false;
+      }
     }
 
     if (lower.startsWith("//")) {
@@ -219,7 +261,9 @@
     }
 
     if (allowRelative) {
-      return !/^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+      if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return false;
+      const segments = trimmed.split(/[?#]/)[0].split("/");
+      return !segments.some((seg) => seg === "..");
     }
 
     return false;
@@ -902,6 +946,10 @@
         iframe.setAttribute("src", safeMapUrl);
         iframe.setAttribute("loading", "lazy");
         iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        iframe.setAttribute(
+          "sandbox",
+          "allow-scripts allow-same-origin allow-popups"
+        );
       }
       iframe.setAttribute("title", interpolate(mapEmbedTitle, content));
       mapWrap.appendChild(iframe);
@@ -935,6 +983,7 @@
     form.id = "callback-form";
     form.className = "simple-form";
     form.setAttribute("novalidate", "");
+    form.dataset.loadedAt = String(Date.now());
 
     // Nombre
     const gNombre = document.createElement("div");
@@ -955,6 +1004,8 @@
     iNombre.type = "text";
     iNombre.autocomplete = "name";
     iNombre.required = true;
+    iNombre.minLength = 2;
+    iNombre.maxLength = 80;
     iNombre.placeholder = fields.namePlaceholder || "";
 
     const eNombre = document.createElement("span");
@@ -986,6 +1037,8 @@
     iTel.setAttribute("inputmode", "tel");
     iTel.autocomplete = "tel";
     iTel.required = true;
+    iTel.minLength = 6;
+    iTel.maxLength = 22;
     iTel.placeholder = fields.phonePlaceholder || "";
 
     const eTel = document.createElement("span");
@@ -1017,6 +1070,23 @@
     gMotivo.appendChild(lMotivo);
     gMotivo.appendChild(sMotivo);
 
+    // Honeypot invisible anti-bots
+    const hpWrap = document.createElement("div");
+    hpWrap.className = "hp-field";
+    hpWrap.setAttribute("aria-hidden", "true");
+    const hpLabel = document.createElement("label");
+    hpLabel.setAttribute("for", "cb-website");
+    hpLabel.textContent = "Sitio web";
+    const hpInput = document.createElement("input");
+    hpInput.id = "cb-website";
+    hpInput.name = "website";
+    hpInput.type = "text";
+    hpInput.tabIndex = -1;
+    hpInput.autocomplete = "off";
+    hpInput.maxLength = 120;
+    hpWrap.appendChild(hpLabel);
+    hpWrap.appendChild(hpInput);
+
     // Submit
     const submitBtn = document.createElement("button");
     submitBtn.type = "submit";
@@ -1036,6 +1106,7 @@
     form.appendChild(gNombre);
     form.appendChild(gTel);
     form.appendChild(gMotivo);
+    form.appendChild(hpWrap);
     form.appendChild(submitBtn);
     form.appendChild(status);
     card.appendChild(form);
@@ -1148,11 +1219,11 @@
     if (!theme || typeof theme !== "object") return;
     Object.entries(THEME_VAR_MAP).forEach(([key, cssVar]) => {
       const value = theme[key];
-      if (typeof value === "string" && value.trim()) {
+      if (isSafeCssColor(value)) {
         rootStyle.setProperty(cssVar, value.trim());
       }
     });
-    if (typeof theme.blueVivid === "string" && theme.blueVivid.trim()) {
+    if (isSafeCssColor(theme.blueVivid)) {
       rootStyle.setProperty("--focus-ring", theme.blueVivid.trim());
     }
   }
@@ -1447,9 +1518,11 @@
   }
 
   function notifyParent(message) {
-    if (!isPreviewMode || window.parent === window) return;
+    if (!isPreviewMode || window.parent === window || !verifiedParentOrigin) {
+      return;
+    }
     try {
-      window.parent.postMessage(message, "*");
+      window.parent.postMessage(message, verifiedParentOrigin);
     } catch {
       // Ignorar errores de mensajería si el host restringe postMessage
     }
@@ -1568,7 +1641,53 @@
     }
   });
 
-  // Formulario delegado "Pedir que me llamen" (funciona en estático, hidratado y preview)
+  /* ============================================
+     ANTI-SPAM Y RATE LIMIT LOCAL (SOLO CLIENTE)
+     Nota: En formularios con backend real se debe
+     repetir la validación y el límite en el servidor.
+     ============================================ */
+  function readRlState() {
+    try {
+      const raw = window.localStorage.getItem(CB_RL_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          Array.isArray(parsed.submits) &&
+          Number.isFinite(parsed.violations) &&
+          Number.isFinite(parsed.blockedUntil)
+        ) {
+          return parsed;
+        }
+      }
+    } catch {
+      // Fallback a memoria si localStorage está bloqueado
+    }
+    return memoryRlState;
+  }
+
+  function writeRlState(state) {
+    memoryRlState = state;
+    try {
+      window.localStorage.setItem(CB_RL_KEY, JSON.stringify(state));
+    } catch {
+      // Ignorar si no hay storage disponible
+    }
+  }
+
+  function normalizeTextInput(raw) {
+    return String(raw || "")
+      .replace(CTRL_CHARS_RE, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  const staticCallbackForm = document.getElementById("callback-form");
+  if (staticCallbackForm && !staticCallbackForm.dataset.loadedAt) {
+    staticCallbackForm.dataset.loadedAt = String(Date.now());
+  }
+
+  // Formulario delegado "Consultas y Reclamos" (funciona en estático, hidratado y preview)
   document.addEventListener("submit", (e) => {
     const form = e.target;
     if (!(form instanceof HTMLFormElement) || form.id !== "callback-form") {
@@ -1579,6 +1698,7 @@
     const nombreInput = form.querySelector("#cb-nombre");
     const telInput = form.querySelector("#cb-telefono");
     const motivoSelect = form.querySelector("#cb-motivo");
+    const hpInput = form.querySelector("#cb-website");
     const errNombre = form.querySelector("#err-nombre");
     const errTel = form.querySelector("#err-telefono");
     const formStatus = form.querySelector("#form-status");
@@ -1587,38 +1707,102 @@
       return;
     }
 
-    let valid = true;
     errNombre.textContent = "";
     errTel.textContent = "";
     formStatus.hidden = true;
 
-    const nombre = nombreInput.value.trim();
-    const tel = telInput.value.trim();
+    // 1) Honeypot invisible anti-bots: descarte silencioso
+    if (hpInput && hpInput.value.trim().length > 0) {
+      form.reset();
+      form.dataset.loadedAt = String(Date.now());
+      return;
+    }
+
+    const now = Date.now();
+    const rlState = readRlState();
+    rlState.submits = rlState.submits.filter(
+      (ts) => Number.isFinite(ts) && now - ts < CB_RL_WINDOW_MS
+    );
+
+    // 2) Cooldown progresivo si hubo demasiados intentos recientes
+    if (now < rlState.blockedUntil) {
+      const waitSecs = Math.max(1, Math.ceil((rlState.blockedUntil - now) / 1000));
+      formStatus.textContent = `Demasiados intentos recientes. Por favor esperá ${waitSecs} segundos antes de volver a enviar.`;
+      formStatus.hidden = false;
+      return;
+    }
+
+    // 3) Tiempo mínimo humano desde que se cargó el formulario
+    const loadedAt = Number(form.dataset.loadedAt || 0);
+    if (loadedAt > 0 && now - loadedAt < CB_MIN_FILL_MS) {
+      formStatus.textContent =
+        "Por favor tomate un instante antes de enviar tu solicitud.";
+      formStatus.hidden = false;
+      return;
+    }
+
+    let valid = true;
+    const nombre = normalizeTextInput(nombreInput.value);
+    const tel = normalizeTextInput(telInput.value);
+    const telDigits = tel.replace(/\D/g, "");
     const fieldsCfg = currentCallbackConfig?.fields || {};
 
-    if (nombre.length < 2) {
+    if (nombre.length < 2 || nombre.length > 80 || !NAME_ALLOWED_RE.test(nombre)) {
       errNombre.textContent =
-        fieldsCfg.nameError || "Por favor escribí tu nombre y apellido.";
+        fieldsCfg.nameError ||
+        "Por favor escribí tu nombre y apellido (solo letras, entre 2 y 80 caracteres).";
       valid = false;
     }
 
-    if (tel.replace(/\D/g, "").length < 6) {
+    if (
+      tel.length > 22 ||
+      !PHONE_ALLOWED_RE.test(tel) ||
+      telDigits.length < 6 ||
+      telDigits.length > 15
+    ) {
       errTel.textContent =
         fieldsCfg.phoneError ||
-        "Por favor escribí un teléfono válido (mínimo 6 números).";
+        "Por favor escribí un teléfono válido (entre 6 y 15 dígitos).";
       valid = false;
+    }
+
+    // 4) Validar motivo contra las opciones permitidas
+    let motivo = "Consulta";
+    if (motivoSelect) {
+      const allowedReasons = Array.from(motivoSelect.options).map((o) => o.value);
+      const selected = normalizeTextInput(motivoSelect.value);
+      if (allowedReasons.includes(selected)) {
+        motivo = selected;
+      } else {
+        formStatus.textContent = "Por favor elegí un motivo válido de la lista.";
+        formStatus.hidden = false;
+        valid = false;
+      }
     }
 
     if (!valid) {
       if (errNombre.textContent) nombreInput.focus();
-      else telInput.focus();
+      else if (errTel.textContent) telInput.focus();
       return;
     }
 
-    const motivo = motivoSelect ? motivoSelect.value : "Consulta";
+    // 5) Registrar envío y aplicar bloqueo progresivo si supera el máximo en 10 min
+    rlState.submits.push(now);
+    if (rlState.submits.length > CB_RL_MAX_SUBMITS) {
+      const idx = Math.min(rlState.violations, CB_RL_COOLDOWNS_MS.length - 1);
+      rlState.blockedUntil = now + CB_RL_COOLDOWNS_MS[idx];
+      rlState.violations += 1;
+      writeRlState(rlState);
+      const waitSecs = Math.ceil(CB_RL_COOLDOWNS_MS[idx] / 1000);
+      formStatus.textContent = `Demasiados intentos recientes. Por favor esperá ${waitSecs} segundos antes de volver a enviar.`;
+      formStatus.hidden = false;
+      return;
+    }
+    writeRlState(rlState);
+
     const template =
       currentCallbackConfig?.successTemplate ||
-      '¡Listo, {{nombre}}! Registramos tu pedido sobre "{{motivo}}" para llamarte al {{telefono}}. (En la versión publicada se enviará directo a recepción.)';
+      '¡Listo, {{nombre}}! Registramos tu pedido sobre "{{motivo}}" para comunicarnos al {{telefono}}. (En la versión publicada se enviará directo a recepción.)';
 
     formStatus.textContent = template
       .replaceAll("{{nombre}}", nombre)
@@ -1626,6 +1810,7 @@
       .replaceAll("{{telefono}}", tel);
     formStatus.hidden = false;
     form.reset();
+    form.dataset.loadedAt = String(Date.now());
   });
 
   // Inicializar inmediatamente con HTML estático (sin bloquear primer pintado)
@@ -1645,7 +1830,7 @@
       const parsed = new URL(origin);
       return (
         parsed.protocol === "http:" &&
-        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+        isLocalHostname(parsed.hostname.toLowerCase())
       );
     } catch {
       return false;
@@ -1653,26 +1838,60 @@
   }
 
   function isOriginAllowed(origin) {
-    if (origin === "null") return true;
-    const configured = currentContent?.site?.preview?.allowedOrigins;
-    if (Array.isArray(configured) && configured.length > 0) {
-      return configured.includes(origin) || isLocalOrigin(origin);
+    if (typeof origin !== "string" || !origin || origin === "null") {
+      return false;
     }
-    if (origin.startsWith("https://")) return true;
-    return isLocalOrigin(origin);
+    if (isLocalOrigin(origin)) {
+      return true;
+    }
+    if (Array.isArray(lockedAllowedOrigins) && lockedAllowedOrigins.length > 0) {
+      return lockedAllowedOrigins.includes(origin);
+    }
+    return false;
+  }
+
+  function getReferrerOrigin() {
+    if (!document.referrer) return null;
+    try {
+      const origin = new URL(document.referrer).origin;
+      return isOriginAllowed(origin) ? origin : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function isValidPreviewPayload(payload) {
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return false;
+    }
+    let serialized = "";
+    try {
+      serialized = JSON.stringify(payload);
+    } catch {
+      return false;
+    }
+    if (serialized.length > MAX_PREVIEW_PAYLOAD_BYTES) {
+      return false;
+    }
+    if (!payload.welcome || typeof payload.welcome !== "object") {
+      return false;
+    }
+    if (!Array.isArray(payload.views) || payload.views.length > MAX_PREVIEW_VIEWS) {
+      return false;
+    }
+    return true;
   }
 
   function sendReadyMessage(targetWindow, origin) {
+    if (!targetWindow || !isOriginAllowed(origin)) return;
     const msg = {
       type: "cms:ready",
       schemaVersion: currentContent?.schemaVersion || "1.0.0",
       siteId: currentContent?.site?.id || "solar",
       currentView: currentViewId,
     };
-    const dest = targetWindow || window.parent;
-    if (!dest || (dest === window && !origin)) return;
     try {
-      dest.postMessage(msg, origin && origin !== "null" ? origin : "*");
+      targetWindow.postMessage(msg, origin);
     } catch {
       // Ignorar si el host bloquea postMessage
     }
@@ -1687,8 +1906,8 @@
       }
 
       const replyTarget = event.source || window.parent;
-      const replyOrigin =
-        event.origin && event.origin !== "null" ? event.origin : "*";
+      const replyOrigin = event.origin;
+      verifiedParentOrigin = replyOrigin;
 
       if (msg.type === "cms:ping") {
         sendReadyMessage(replyTarget, replyOrigin);
@@ -1698,7 +1917,27 @@
       if (msg.type === "cms:update") {
         try {
           const payload = msg.payload || msg.content;
-          applyContent(payload);
+          if (!isValidPreviewPayload(payload)) {
+            throw new Error(
+              "Payload inválido o demasiado grande (máx. 150 KB / 50 vistas)."
+            );
+          }
+          // Evitar que un preview altere la lista blanca de orígenes en memoria
+          const safePayload =
+            payload.site && typeof payload.site === "object"
+              ? {
+                  ...payload,
+                  site: {
+                    ...payload.site,
+                    preview: {
+                      allowedOrigins: Array.isArray(lockedAllowedOrigins)
+                        ? [...lockedAllowedOrigins]
+                        : [],
+                    },
+                  },
+                }
+              : payload;
+          applyContent(safePayload);
           replyTarget?.postMessage(
             { type: "cms:ack", ok: true, currentView: currentViewId },
             replyOrigin
@@ -1751,12 +1990,25 @@
       });
       if (!response.ok) return;
       const json = await response.json();
+      if (lockedAllowedOrigins === null) {
+        const rawOrigins = json?.site?.preview?.allowedOrigins;
+        lockedAllowedOrigins = Array.isArray(rawOrigins)
+          ? rawOrigins.filter(
+              (o) => typeof o === "string" && o.startsWith("https://")
+            )
+          : [];
+      }
       applyContent(json);
     } catch {
+      if (lockedAllowedOrigins === null) lockedAllowedOrigins = [];
       // Fallback silencioso: se conserva el HTML estático intacto
     } finally {
       if (isPreviewMode && window.parent !== window) {
-        sendReadyMessage(window.parent, "*");
+        const refOrigin = verifiedParentOrigin || getReferrerOrigin();
+        if (refOrigin) {
+          verifiedParentOrigin = refOrigin;
+          sendReadyMessage(window.parent, refOrigin);
+        }
       }
     }
   }

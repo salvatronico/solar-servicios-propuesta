@@ -1,12 +1,11 @@
-# Solar Servicios Sociales — Propuesta de Renovación Web (UX/UI)
+# Solar Servicios Sociales — Web App Móvil Guiada
 
-Prototipo funcional, presentación visual (Antes y Después) e informe de diagnóstico para **Solar Servicios Sociales** (Córdoba, Argentina), diseñado con foco en legibilidad, accesibilidad y simplicidad para **personas mayores** y atención de urgencias las 24 horas.
+Web app mobile-first y minimalista para **Solar Servicios Sociales** (Córdoba, Argentina), pensada especialmente para **personas mayores**, optimizada para SEO local y preparada para editarse desde `gestor-web-app` vía GitHub API.
 
 ## Vistas incluidas
 
-- **`index.html`** — Prototipo de la nueva web de Solar Servicios Sociales (barra fija 0800-888-2400, botón *Pagar mi cuota*, guía de urgencias 1-2-3, tarjetas de servicios, pestañas de prestadores y formulario simplificado).
-- **`presentacion.html`** — Presentación visual panorámica 16:9 con comparativa real *Antes y Después* (PC y celular), pensada para compartir y navegar con flechas, botones o deslizando desde el celular.
-- **`propuesta-ux-ui.html`** — Informe escrito con comparativa detallada, plan de trabajo en 4 etapas y botón para guardar como PDF.
+- **`index.html`** — Web app móvil guiada (bienvenida fotográfica, navegación paso a paso, dock fijo de Siniestros 24 hs `0800-888-2400` y WhatsApp, afiliación, sepelios, salud, seguros, pagos y contacto).
+- **`clasica.html`** — Copia de la versión web clásica (`noindex, follow`) conservada para comparación.
 
 ## Cómo probar en local
 
@@ -18,9 +17,16 @@ node server.mjs
 
 Luego abrir en el navegador:
 
-- Prototipo web: `http://127.0.0.1:4173/`
-- Presentación 16:9: `http://127.0.0.1:4173/presentacion.html`
-- Informe imprimible: `http://127.0.0.1:4173/propuesta-ux-ui.html`
+- Web móvil guiada: `http://127.0.0.1:4173/`
+- Versión web clásica: `http://127.0.0.1:4173/clasica.html`
+
+## Auditoría de seguridad local
+
+Ejecutá este chequeo antes de cada `git push` (valida CSP, `Referrer-Policy`, `target="_blank"`, `<iframe>` sandbox, `http://` inseguros, secretos filtrados, `postMessage`, límites de formularios, `content.schema.json` y referencias rotas):
+
+```bash
+node scripts/security-audit.mjs
+```
 
 ## Contenido editable (`data/content.json`) y reutilización
 
@@ -45,7 +51,7 @@ Mensajes soportados vía `postMessage`:
   - `{ type: "cms:ack", ok, currentView?, error? }` — Confirmación o error al procesar `cms:update` / `cms:navigate`.
 - **Editora → Web:**
   - `{ type: "cms:ping" }` — Solicita `cms:ready`.
-  - `{ type: "cms:update", payload }` — Re-renderiza en vivo el JSON completo sin recargar la página ni perder la vista actual.
+  - `{ type: "cms:update", payload }` — Re-renderiza en vivo el JSON completo (máx. 150 KB) sin recargar la página ni perder la vista actual.
   - `{ type: "cms:navigate", viewId }` — Abre directamente la pantalla indicada sin modificar el historial.
 
-> En producción (sin `?preview=1`), el listener de `postMessage` no se registra. Para restringir orígenes en producción, definir `site.preview.allowedOrigins` en `data/content.json`.
+> En producción (sin `?preview=1`), el listener de `postMessage` no se registra. Con `?preview=1`, **solo** se aceptan orígenes explícitamente declarados en `site.preview.allowedOrigins` de `data/content.json` (y `http://localhost` / `http://127.0.0.1` en desarrollo); `origin === "null"` y orígenes `https://` arbitrarios se rechazan siempre.
