@@ -1,0 +1,831 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://salvatronico.github.io/solar-servicios-propuesta/data/content.schema.json",
+  "title": "Contenido editable — Web App de Servicios Sociales",
+  "description": "Esquema estándar y reutilizable para administrar desde una app editora (vía GitHub API) el contenido de Solar Servicios Sociales, Punilla, CAP y Boulevard sin modificar el diseño base.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "site",
+    "seo",
+    "contact",
+    "welcome",
+    "views"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Ruta relativa o URL al esquema JSON."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Versión semántica del esquema (ej. 1.0.0)."
+    },
+    "updatedAt": {
+      "type": "string",
+      "description": "Fecha/hora ISO 8601 opcional de la última edición guardada por la app editora."
+    },
+    "site": {
+      "$ref": "#/$defs/site"
+    },
+    "seo": {
+      "$ref": "#/$defs/seo"
+    },
+    "contact": {
+      "$ref": "#/$defs/contact"
+    },
+    "welcome": {
+      "$ref": "#/$defs/welcome"
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Listado ordenado de todas las subvistas navegables del árbol de la app.",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    }
+  },
+  "$defs": {
+    "imageAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "description": "Referencia a una imagen local o URL https.",
+      "properties": {
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ruta relativa (ej. assets/logo-solar.png) o URL https."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Texto alternativo accesible para lectores de pantalla y SEO."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "iconName": {
+      "type": "string",
+      "description": "Nombre de ícono SVG del catálogo cerrado seguro.",
+      "enum": [
+        "heart",
+        "medical-cross",
+        "shield-check",
+        "credit-card",
+        "map-pin",
+        "phone",
+        "home",
+        "leaf",
+        "paw",
+        "pulse",
+        "tag",
+        "message"
+      ]
+    },
+    "iconTone": {
+      "type": "string",
+      "description": "Tono visual del contenedor del ícono.",
+      "enum": [
+        "blue-deep",
+        "blue-sky",
+        "blue-brand",
+        "blue-vivid",
+        "neutral",
+        "red"
+      ]
+    },
+    "chip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "description": "Etiqueta corta tipo cápsula (.status-chip).",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["default", "urgent", "blue"],
+          "default": "default"
+        }
+      }
+    },
+    "bubbleItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon", "iconTone", "title"],
+      "description": "Botón burbuja de navegación (.bubble-btn). Puede apuntar a una vista interna (goto) o a un enlace externo/tel/mailto (href).",
+      "properties": {
+        "goto": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "ID de vista interna a abrir."
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1,
+          "description": "URL alternativa si el botón abre un enlace directo en lugar de una vista interna."
+        },
+        "external": {
+          "type": "boolean",
+          "default": false,
+          "description": "Si es true junto con href, abre en nueva pestaña con rel='noopener noreferrer'."
+        },
+        "icon": {
+          "$ref": "#/$defs/iconName"
+        },
+        "iconTone": {
+          "$ref": "#/$defs/iconTone"
+        },
+        "badge": {
+          "type": "string",
+          "description": "Etiqueta opcional sobre el título (ej. 'Nuevo servicio')."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desc": {
+          "type": "string"
+        },
+        "urgent": {
+          "type": "boolean",
+          "default": false,
+          "description": "Aplica el estilo destacado de urgencia (.bubble-btn--urgent)."
+        }
+      }
+    },
+    "actionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "style", "label"],
+      "description": "Botón CTA en el bloque inferior (.action-stack) de una subvista.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["whatsapp", "emergency", "tel", "url", "goto"],
+          "description": "Comportamiento del botón."
+        },
+        "style": {
+          "type": "string",
+          "enum": ["primary", "urgent", "whatsapp", "soft"],
+          "description": "Variante visual del botón (.cta-btn--*)."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Texto del botón. Soporta variables como {{contact.emergency.display}}."
+        },
+        "message": {
+          "type": "string",
+          "description": "Mensaje prearmado para kind='whatsapp'."
+        },
+        "number": {
+          "type": "string",
+          "description": "Número WhatsApp opcional (solo dígitos, con código de país). Si se omite usa contact.whatsapp.number."
+        },
+        "tel": {
+          "type": "string",
+          "description": "Número de teléfono para kind='tel' (ej. +543514256447)."
+        },
+        "href": {
+          "type": "string",
+          "description": "URL destino para kind='url'."
+        },
+        "useContactMap": {
+          "type": "boolean",
+          "default": false,
+          "description": "Si es true en kind='url', toma automáticamente contact.location.mapExternalUrl."
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "ID de vista interna destino para kind='goto'."
+        },
+        "external": {
+          "type": "boolean",
+          "description": "Fuerza abrir en nueva pestaña (por defecto true en whatsapp y url)."
+        }
+      }
+    },
+    "themeTokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sobrescritura opcional de variables CSS para adaptar el mismo template a Punilla, CAP o Boulevard sin tocar styles.css.",
+      "properties": {
+        "bgPure": { "type": "string" },
+        "bgCanvas": { "type": "string" },
+        "bgSoft": { "type": "string" },
+        "blueDeep": { "type": "string" },
+        "blueBrand": { "type": "string" },
+        "blueVivid": { "type": "string" },
+        "blueSky": { "type": "string" },
+        "blueMist": { "type": "string" },
+        "urgentRed": { "type": "string" },
+        "urgentRedHover": { "type": "string" },
+        "waGreen": { "type": "string" },
+        "waGreenHover": { "type": "string" }
+      }
+    },
+    "linkItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "href"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "href": { "type": "string", "minLength": 1 },
+        "external": { "type": "boolean", "default": false }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "lang", "logo", "topbar", "footer"],
+      "description": "Identidad institucional y configuración general de la app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Identificador único del sitio (ej. solar, punilla, cap, boulevard)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre completo de la empresa."
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Nombre corto opcional para mensajes o plantillas."
+        },
+        "lang": {
+          "type": "string",
+          "default": "es-AR",
+          "description": "Código BCP-47 del idioma (ej. es-AR)."
+        },
+        "logo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "alt"],
+          "properties": {
+            "src": { "type": "string", "minLength": 1 },
+            "alt": { "type": "string" },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 },
+            "topbarWidth": { "type": "integer", "minimum": 1 },
+            "topbarHeight": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "topbar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["backAriaLabel", "brandAriaLabel"],
+          "properties": {
+            "backAriaLabel": { "type": "string", "minLength": 1 },
+            "brandAriaLabel": { "type": "string", "minLength": 1 }
+          }
+        },
+        "theme": {
+          "$ref": "#/$defs/themeTokens"
+        },
+        "footer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hubTrust"],
+          "properties": {
+            "hubTrust": {
+              "type": "string",
+              "description": "Línea discreta al pie del inicio (ciudad, dirección, 24 hs)."
+            },
+            "hubCompareLink": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["visible", "label", "href"],
+              "properties": {
+                "visible": { "type": "boolean" },
+                "label": { "type": "string" },
+                "href": { "type": "string" }
+              }
+            },
+            "desktopLinks": {
+              "type": "array",
+              "description": "Enlaces mostrados debajo del marco en pantallas de escritorio.",
+              "items": {
+                "$ref": "#/$defs/linkItem"
+              }
+            }
+          }
+        },
+        "preview": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Configuración de seguridad para el modo ?preview=1.",
+          "properties": {
+            "allowedOrigins": {
+              "type": "array",
+              "description": "Orígenes permitidos para mensajes postMessage (ej. ['https://editor.midominio.com']). Si se omite, se aceptan orígenes https y localhost/127.0.0.1.",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description"],
+      "description": "Metadatos SEO sincronizados en runtime. El HTML estático conserva los valores base para rastreadores.",
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "canonical": { "type": "string" },
+        "themeColor": { "type": "string" },
+        "og": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "siteName": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "image": { "type": "string" },
+            "imageAlt": { "type": "string" }
+          }
+        },
+        "twitter": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "image": { "type": "string" }
+          }
+        }
+      }
+    },
+    "phoneEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "tel"],
+      "properties": {
+        "display": { "type": "string", "minLength": 1 },
+        "tel": { "type": "string", "minLength": 1 }
+      }
+    },
+    "socialEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "url"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emergency", "whatsapp", "office", "location", "socials", "dock"],
+      "description": "Fuente única de verdad de contacto. Al editar un teléfono o WhatsApp aquí, se actualiza en cascada en el dock, canales, pasos y botones.",
+      "properties": {
+        "emergency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dockTitle", "channelLabel", "display", "tel"],
+          "properties": {
+            "dockTitle": { "type": "string", "minLength": 1 },
+            "channelLabel": { "type": "string", "minLength": 1 },
+            "display": { "type": "string", "minLength": 1 },
+            "tel": { "type": "string", "minLength": 1 }
+          }
+        },
+        "whatsapp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dockLabel", "channelLabel", "number", "display", "defaultMessage"],
+          "properties": {
+            "dockLabel": { "type": "string", "minLength": 1 },
+            "channelLabel": { "type": "string", "minLength": 1 },
+            "number": {
+              "type": "string",
+              "pattern": "^\\d{8,15}$",
+              "description": "Número internacional solo con dígitos (sin +, espacios ni guiones)."
+            },
+            "display": { "type": "string", "minLength": 1 },
+            "defaultMessage": { "type": "string" }
+          }
+        },
+        "office": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "hours", "phones", "emailLabel", "email"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "hours": { "type": "string", "minLength": 1 },
+            "hoursShort": { "type": "string" },
+            "phones": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/phoneEntry" }
+            },
+            "emailLabel": { "type": "string", "minLength": 1 },
+            "email": { "type": "string", "minLength": 1 }
+          }
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branchName",
+            "street",
+            "cityLine",
+            "photo",
+            "mapEmbedUrl",
+            "mapEmbedTitle",
+            "mapExternalUrl",
+            "mapButtonLabel"
+          ],
+          "properties": {
+            "branchName": { "type": "string", "minLength": 1 },
+            "street": { "type": "string", "minLength": 1 },
+            "cityLine": { "type": "string", "minLength": 1 },
+            "shortAddress": { "type": "string" },
+            "photo": { "$ref": "#/$defs/imageAsset" },
+            "mapEmbedUrl": { "type": "string", "minLength": 1 },
+            "mapEmbedTitle": { "type": "string", "minLength": 1 },
+            "mapExternalUrl": { "type": "string", "minLength": 1 },
+            "mapButtonLabel": { "type": "string", "minLength": 1 }
+          }
+        },
+        "socials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/socialEntry" }
+        },
+        "dock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ariaLabel"],
+          "properties": {
+            "ariaLabel": { "type": "string", "minLength": 1 },
+            "showEmergency": { "type": "boolean", "default": true },
+            "showWhatsapp": { "type": "boolean", "default": true }
+          }
+        }
+      }
+    },
+    "welcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["navTitle", "waText", "photo", "title", "navAriaLabel", "items"],
+      "description": "Pantalla 0 (Bienvenida + Hub minimalista).",
+      "properties": {
+        "navTitle": { "type": "string", "minLength": 1 },
+        "waText": { "type": "string" },
+        "photo": { "$ref": "#/$defs/imageAsset" },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Titular principal. Usar \\n para salto de línea."
+        },
+        "navAriaLabel": { "type": "string", "minLength": 1 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bubbleItem" }
+        }
+      }
+    },
+    "introBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title"],
+      "properties": {
+        "type": { "const": "intro" },
+        "chip": { "$ref": "#/$defs/chip" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" }
+      }
+    },
+    "bubblesBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "bubbles" },
+        "ariaLabel": { "type": "string" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bubbleItem" }
+        }
+      }
+    },
+    "stepsBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "steps" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "text"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Soporta **negrita** y variables como {{contact.emergency.display}}."
+              }
+            }
+          }
+        }
+      }
+    },
+    "detailCardBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title"],
+      "properties": {
+        "type": { "const": "detailCard" },
+        "logo": { "$ref": "#/$defs/imageAsset" },
+        "chip": { "$ref": "#/$defs/chip" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "quote": { "type": "string" },
+        "body": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "highlightStat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "value"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "value": { "type": "string", "minLength": 1 }
+          }
+        },
+        "pillList": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["items"],
+          "properties": {
+            "ariaLabel": { "type": "string" },
+            "items": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["text"],
+                    "properties": {
+                      "text": { "type": "string", "minLength": 1 },
+                      "strong": { "type": "boolean", "default": false }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "checkList": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "notice": { "type": "string" },
+        "infoList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "value": { "type": "string", "minLength": 1 },
+              "href": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "cardsBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "items"],
+      "properties": {
+        "type": { "const": "cards" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title"],
+            "properties": {
+              "title": { "type": "string", "minLength": 1 },
+              "text": { "type": "string" },
+              "checkList": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "insurersNoteBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "logos", "caption"],
+      "properties": {
+        "type": { "const": "insurersNote" },
+        "ariaLabel": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "logos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/imageAsset" }
+        },
+        "caption": { "type": "string", "minLength": 1 }
+      }
+    },
+    "channelsBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "description": "Listado de canales directos. Con useContact: true toma los datos de contact.",
+      "properties": {
+        "type": { "const": "channels" },
+        "useContact": { "type": "boolean", "default": true },
+        "emergency": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "channelLabel": { "type": "string" },
+            "display": { "type": "string" },
+            "tel": { "type": "string" }
+          }
+        },
+        "office": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": { "type": "string" },
+            "phones": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/phoneEntry" }
+            }
+          }
+        },
+        "whatsapp": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "channelLabel": { "type": "string" },
+            "display": { "type": "string" },
+            "number": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        },
+        "email": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "emailLabel": { "type": "string" },
+            "email": { "type": "string" }
+          }
+        },
+        "socials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/socialEntry" }
+        }
+      }
+    },
+    "locationCardBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "description": "Tarjeta de sucursal con foto y mapa embebido. Con useContactLocation: true usa contact.location y permite overrides por sucursal.",
+      "properties": {
+        "type": { "const": "locationCard" },
+        "useContactLocation": { "type": "boolean", "default": true },
+        "title": { "type": "string" },
+        "street": { "type": "string" },
+        "cityLine": { "type": "string" },
+        "hours": { "type": "string" },
+        "photo": { "$ref": "#/$defs/imageAsset" },
+        "mapEmbedUrl": { "type": "string" },
+        "mapEmbedTitle": { "type": "string" }
+      }
+    },
+    "callbackFormBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "fields", "submitLabel", "successTemplate"],
+      "properties": {
+        "type": { "const": "callbackForm" },
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nameLabel",
+            "namePlaceholder",
+            "nameError",
+            "phoneLabel",
+            "phonePlaceholder",
+            "phoneError",
+            "reasonLabel",
+            "reasons"
+          ],
+          "properties": {
+            "nameLabel": { "type": "string", "minLength": 1 },
+            "namePlaceholder": { "type": "string" },
+            "nameError": { "type": "string", "minLength": 1 },
+            "phoneLabel": { "type": "string", "minLength": 1 },
+            "phonePlaceholder": { "type": "string" },
+            "phoneError": { "type": "string", "minLength": 1 },
+            "reasonLabel": { "type": "string", "minLength": 1 },
+            "reasons": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "submitLabel": { "type": "string", "minLength": 1 },
+        "successTemplate": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Soporta {{nombre}}, {{motivo}} y {{telefono}}."
+        }
+      }
+    },
+    "block": {
+      "oneOf": [
+        { "$ref": "#/$defs/introBlock" },
+        { "$ref": "#/$defs/bubblesBlock" },
+        { "$ref": "#/$defs/stepsBlock" },
+        { "$ref": "#/$defs/detailCardBlock" },
+        { "$ref": "#/$defs/cardsBlock" },
+        { "$ref": "#/$defs/insurersNoteBlock" },
+        { "$ref": "#/$defs/channelsBlock" },
+        { "$ref": "#/$defs/locationCardBlock" },
+        { "$ref": "#/$defs/callbackFormBlock" }
+      ]
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "parent", "navTitle", "blocks"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "ID único de la vista (usado en #hash y data-goto)."
+        },
+        "parent": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]*$",
+          "description": "ID de la vista padre a la que vuelve el botón Atrás (ej. 'inicio')."
+        },
+        "navTitle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Etiqueta corta para referencia y barra de navegación."
+        },
+        "waText": {
+          "type": "string",
+          "description": "Mensaje prearmado de WhatsApp para el dock flotante cuando esta vista está activa."
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/block" }
+        },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/actionItem" }
+        }
+      }
+    }
+  }
+}

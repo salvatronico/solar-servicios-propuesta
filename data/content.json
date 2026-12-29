@@ -1,0 +1,892 @@
+{
+  "$schema": "./content.schema.json",
+  "schemaVersion": "1.0.0",
+  "site": {
+    "id": "solar",
+    "name": "Solar Servicios Sociales",
+    "shortName": "Solar",
+    "lang": "es-AR",
+    "logo": {
+      "src": "assets/logo-solar.png",
+      "alt": "Solar Servicios Sociales",
+      "width": 112,
+      "height": 83,
+      "topbarWidth": 90,
+      "topbarHeight": 66
+    },
+    "topbar": {
+      "backAriaLabel": "Volver a la pantalla anterior",
+      "brandAriaLabel": "Solar Servicios Sociales, ir al inicio"
+    },
+    "footer": {
+      "hubTrust": "Córdoba · Bv. Arturo Illia 160 · Atención de siniestros 24 hs",
+      "hubCompareLink": {
+        "visible": true,
+        "label": "Comparar con versión web clásica",
+        "href": "clasica.html"
+      },
+      "desktopLinks": [
+        {
+          "label": "Versión web clásica",
+          "href": "clasica.html"
+        },
+        {
+          "label": "Presentación 16:9",
+          "href": "presentacion.html"
+        },
+        {
+          "label": "Informe UX/UI",
+          "href": "propuesta-ux-ui.html"
+        }
+      ]
+    }
+  },
+  "seo": {
+    "title": "Solar Servicios Sociales | Sepelios, Salud y Seguros en Córdoba",
+    "description": "Solar Servicios Sociales en Córdoba: sepelios, inhumación, cremación de mascotas, salud médica (CAP y EMI) y seguros familiares. Urgencias 24 hs al 0800-888-2400.",
+    "canonical": "https://salvatronico.github.io/solar-servicios-propuesta/",
+    "themeColor": "#FFFFFF",
+    "og": {
+      "siteName": "Solar Servicios Sociales",
+      "title": "Solar Servicios Sociales | Sepelios, Salud y Seguros en Córdoba",
+      "description": "Acompañamiento cercano las 24 hs en Córdoba. Sepelios, inhumación, salud médica CAP y EMI, seguros familiares y pago online con tu DNI.",
+      "image": "https://salvatronico.github.io/solar-servicios-propuesta/assets/bienvenida-solar.jpg",
+      "imageAlt": "Familia acompañada por Solar Servicios Sociales en Córdoba"
+    },
+    "twitter": {
+      "title": "Solar Servicios Sociales | Córdoba",
+      "description": "Sepelios, inhumación, cremación de mascotas, salud médica CAP y EMI y seguros. Línea gratuita 24 hs: 0800-888-2400.",
+      "image": "https://salvatronico.github.io/solar-servicios-propuesta/assets/bienvenida-solar.jpg"
+    }
+  },
+  "contact": {
+    "emergency": {
+      "dockTitle": "Contacto Emergencia",
+      "channelLabel": "Siniestros 24 hs (Gratis)",
+      "display": "0800-888-2400",
+      "tel": "08008882400"
+    },
+    "whatsapp": {
+      "dockLabel": "WhatsApp",
+      "channelLabel": "WhatsApp oficial",
+      "number": "543516798911",
+      "display": "351 679-8911",
+      "defaultMessage": "Hola, quisiera consultar por los servicios de Solar Servicios Sociales."
+    },
+    "office": {
+      "label": "Oficina Córdoba · Lun a Vie de 8:00 a 18:00 hs",
+      "hours": "Atención presencial: Lunes a Viernes de 8:00 a 18:00 hs",
+      "hoursShort": "Lun a Vie de 8:00 a 18:00 hs",
+      "phones": [
+        {
+          "display": "(0351) 638-2223",
+          "tel": "+543516382223"
+        },
+        {
+          "display": "(0351) 421-3100",
+          "tel": "+543514213100"
+        },
+        {
+          "display": "(0351) 421-3200",
+          "tel": "+543514213200"
+        }
+      ],
+      "emailLabel": "Correo electrónico",
+      "email": "solar@solarss.com.ar"
+    },
+    "location": {
+      "branchName": "Sucursal Córdoba",
+      "street": "Bv. Arturo Illia 160 - Local 1",
+      "cityLine": "CP 5000, Córdoba",
+      "shortAddress": "Bv. Arturo Illia 160",
+      "photo": {
+        "src": "assets/solar-recepcion.jpg",
+        "alt": "Recepción de Solar Servicios Sociales en Córdoba",
+        "width": 767,
+        "height": 345
+      },
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Bv.%20Arturo%20Illia%20160%2C%20C%C3%B3rdoba%2C%20Argentina&t=m&z=16&output=embed&iwloc=near",
+      "mapEmbedTitle": "Mapa de Solar Servicios Sociales en Bv. Arturo Illia 160, Córdoba",
+      "mapExternalUrl": "https://maps.google.com/?q=Bv.+Arturo+Illia+160,+Cordoba,+Argentina",
+      "mapButtonLabel": "Abrir en Google Maps"
+    },
+    "socials": [
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/solar.serviciossociales.sa/"
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/solar.sepelioscba"
+      }
+    ],
+    "dock": {
+      "ariaLabel": "Atención inmediata",
+      "showEmergency": true,
+      "showWhatsapp": true
+    }
+  },
+  "welcome": {
+    "navTitle": "Solar Servicios Sociales",
+    "waText": "Hola, quisiera consultar por los servicios de Solar Servicios Sociales.",
+    "photo": {
+      "src": "assets/bienvenida-solar.jpg",
+      "alt": "Familia acompañada por Solar Servicios Sociales en Córdoba",
+      "width": 1200,
+      "height": 900
+    },
+    "title": "¿Cómo te\nayudamos?",
+    "navAriaLabel": "Servicios principales de Solar Servicios Sociales",
+    "items": [
+      {
+        "goto": "sepelio",
+        "icon": "heart",
+        "iconTone": "blue-deep",
+        "title": "Sepelios e Inhumación",
+        "desc": "Urgencias 24 hs, salas, cremación y mascotas"
+      },
+      {
+        "goto": "salud",
+        "icon": "medical-cross",
+        "iconTone": "blue-sky",
+        "title": "Salud Médica",
+        "desc": "Consultorios CAP, urgencias EMI y convenios"
+      },
+      {
+        "goto": "seguros",
+        "icon": "shield-check",
+        "iconTone": "blue-brand",
+        "title": "Seguros",
+        "desc": "Vida, salud, trasplante y accidentes personales"
+      },
+      {
+        "goto": "pagos",
+        "icon": "credit-card",
+        "iconTone": "blue-vivid",
+        "title": "Pagar mi cuota",
+        "desc": "Ingresá al portal online con tu DNI"
+      },
+      {
+        "goto": "contacto",
+        "icon": "map-pin",
+        "iconTone": "neutral",
+        "title": "Contacto y Sucursales",
+        "desc": "Bv. Illia 160, teléfonos, horarios o que te llamen"
+      }
+    ]
+  },
+  "views": [
+    {
+      "id": "sepelio",
+      "parent": "inicio",
+      "navTitle": "Sepelios",
+      "waText": "Hola, quisiera consultar por los planes de Sepelios e Inhumación de Solar.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Sepelios e Inhumación",
+          "subtitle": "Elegí qué necesitás consultar."
+        },
+        {
+          "type": "bubbles",
+          "items": [
+            {
+              "goto": "sepelio-urgencia",
+              "icon": "phone",
+              "iconTone": "red",
+              "title": "Tengo una urgencia ahora",
+              "desc": "Guía rápida 1-2-3 y línea gratuita 24 hs",
+              "urgent": true
+            },
+            {
+              "goto": "sepelio-velatorio",
+              "icon": "home",
+              "iconTone": "blue-deep",
+              "title": "Servicio de Sepelio",
+              "desc": "Salas velatorias, ataúd, carroza y trámites"
+            },
+            {
+              "goto": "sepelio-inhumacion",
+              "icon": "leaf",
+              "iconTone": "blue-sky",
+              "title": "Inhumación y Cremación",
+              "desc": "Cementerio privado, parcela parque o nicho"
+            },
+            {
+              "goto": "sepelio-mascotas",
+              "icon": "paw",
+              "iconTone": "blue-vivid",
+              "badge": "Nuevo servicio",
+              "title": "Cremación de Mascotas",
+              "desc": "Ellos también son parte de la Familia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sepelio-urgencia",
+      "parent": "sepelio",
+      "navTitle": "Urgencia 24 hs",
+      "waText": "Hola, necesito asistencia urgente con Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "chip": {
+            "text": "Atención de Siniestros · 24 hs",
+            "tone": "urgent"
+          },
+          "title": "¿Necesitás asistencia ahora?",
+          "subtitle": "Seguí estos 3 pasos simples. Te acompañamos en todo momento."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Llamá gratis las 24 hs",
+              "text": "Comunicate sin cargo al **{{contact.emergency.display}}** en cualquier momento del día o la noche."
+            },
+            {
+              "title": "Tené a mano el DNI del titular",
+              "text": "Con el número verificamos tu cobertura al instante, sin papeles ni demoras."
+            },
+            {
+              "title": "Nos ocupamos de coordinar todo",
+              "text": "Te guiamos por teléfono y organizamos el servicio con respeto y calidez."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "emergency",
+          "style": "urgent",
+          "label": "Contacto Emergencia · {{contact.emergency.display}}"
+        }
+      ]
+    },
+    {
+      "id": "sepelio-velatorio",
+      "parent": "sepelio",
+      "navTitle": "Sepelio",
+      "waText": "Hola, quisiera consultar por el Servicio de Sepelio y Salas Velatorias.",
+      "blocks": [
+        {
+          "type": "detailCard",
+          "logo": {
+            "src": "assets/logo-boulevard.png",
+            "alt": "Boulevard Sepelios",
+            "width": 180,
+            "height": 65
+          },
+          "chip": {
+            "text": "Planes Familiares, Grupales e Individuales",
+            "tone": "default"
+          },
+          "title": "Salas Velatorias y Sepelio",
+          "subtitle": "Acompañamos tu despedida con el respeto y calidez de siempre.",
+          "checkList": [
+            "Ataúd Bóveda",
+            "Capilla ardiente",
+            "Carroza Fúnebre",
+            "Auto de acompañamiento",
+            "Trámite en Registro Civil",
+            "Anuncio en diario local"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar planes por WhatsApp",
+          "message": "Hola, quisiera consultar por el Servicio de Sepelio y Salas Velatorias."
+        },
+        {
+          "kind": "emergency",
+          "style": "soft",
+          "label": "Llamar 24 hs · {{contact.emergency.display}}"
+        }
+      ]
+    },
+    {
+      "id": "sepelio-inhumacion",
+      "parent": "sepelio",
+      "navTitle": "Inhumación",
+      "waText": "Hola, quisiera información sobre Inhumación, parcela, nicho o cremación.",
+      "blocks": [
+        {
+          "type": "intro",
+          "chip": {
+            "text": "Planes Familiares, Grupales e Individuales",
+            "tone": "default"
+          },
+          "title": "Inhumación y Cremación",
+          "subtitle": "Opciones disponibles según tu plan."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Cremación",
+              "text": "En cementerio privado."
+            },
+            {
+              "title": "Parcela otorgada por la empresa",
+              "text": "En cementerio parque."
+            },
+            {
+              "title": "Parcela propia",
+              "text": "Con cobertura de gastos de apertura y cierre."
+            },
+            {
+              "title": "Nicho en cofradía particular",
+              "text": "Pago por un año calendario."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar por WhatsApp",
+          "message": "Hola, quisiera información sobre Inhumación, parcela, nicho o cremación."
+        }
+      ]
+    },
+    {
+      "id": "sepelio-mascotas",
+      "parent": "sepelio",
+      "navTitle": "Mascotas",
+      "waText": "Hola, quisiera consultar por los planes de Cremación de Mascotas.",
+      "blocks": [
+        {
+          "type": "detailCard",
+          "chip": {
+            "text": "Nuevo servicio",
+            "tone": "blue"
+          },
+          "title": "Cremación de Mascotas",
+          "quote": "“Ellos también son parte de la Familia.”",
+          "body": "Acompañamos tu despedida con el respeto y calidez de siempre. Escribinos y te contamos los planes y opciones disponibles para cuidar a tu compañero en ese momento difícil."
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar planes por WhatsApp",
+          "message": "Hola, quisiera consultar por los planes de Cremación de Mascotas."
+        }
+      ]
+    },
+    {
+      "id": "salud",
+      "parent": "inicio",
+      "navTitle": "Salud Médica",
+      "waText": "Hola, quisiera consultar por la cobertura de Salud Médica (CAP / EMI / Convenios).",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Salud Médica",
+          "subtitle": "¿Qué atención o beneficio buscás?"
+        },
+        {
+          "type": "bubbles",
+          "items": [
+            {
+              "goto": "salud-cap",
+              "icon": "medical-cross",
+              "iconTone": "blue-sky",
+              "title": "CAP — Consultorios Médicos",
+              "desc": "Especialidades, odontología y fichas escolares"
+            },
+            {
+              "goto": "salud-emi",
+              "icon": "pulse",
+              "iconTone": "red",
+              "title": "EMI — Emergencias 24 hs",
+              "desc": "Urgencias médicas y médico a domicilio",
+              "urgent": true
+            },
+            {
+              "goto": "salud-convenios",
+              "icon": "tag",
+              "iconTone": "blue-brand",
+              "title": "Convenios y Descuentos",
+              "desc": "Farmacias, ópticas, laboratorios y jurídicos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salud-cap",
+      "parent": "salud",
+      "navTitle": "CAP",
+      "waText": "Hola, quisiera consultar por turnos o especialidades médicas en CAP.",
+      "blocks": [
+        {
+          "type": "detailCard",
+          "logo": {
+            "src": "assets/logo-cap.png",
+            "alt": "CAP Centro de Atención Personalizada",
+            "width": 160,
+            "height": 62
+          },
+          "title": "CAP — Consultorios Médicos",
+          "subtitle": "Centro de Atención Personalizada en Córdoba.",
+          "pillList": {
+            "ariaLabel": "Especialidades y servicios CAP",
+            "items": [
+              "Clínica Médica",
+              "Pediatría",
+              "Ginecología",
+              "Cardiología",
+              "Oftalmología",
+              "Consultorios Odontológicos",
+              "Fichas Médicas Escolares",
+              {
+                "text": "EMMAC Digital",
+                "strong": true
+              }
+            ]
+          },
+          "infoList": [
+            {
+              "label": "Dirección",
+              "value": "Independencia 276, Córdoba"
+            },
+            {
+              "label": "Horario",
+              "value": "Lun a Vie de 9:00 a 18:30 hs"
+            },
+            {
+              "label": "Correo",
+              "value": "centromedicocap@hotmail.com",
+              "href": "mailto:centromedicocap@hotmail.com"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "tel",
+          "style": "primary",
+          "tel": "+543514256447",
+          "label": "Llamar a CAP · (0351) 425-6447"
+        },
+        {
+          "kind": "tel",
+          "style": "soft",
+          "tel": "+543514256088",
+          "label": "Línea alternativa · (0351) 425-6088"
+        }
+      ]
+    },
+    {
+      "id": "salud-emi",
+      "parent": "salud",
+      "navTitle": "EMI 24 hs",
+      "waText": "Hola, quisiera consultar sobre el servicio de emergencias médicas EMI.",
+      "blocks": [
+        {
+          "type": "detailCard",
+          "logo": {
+            "src": "assets/logo-emi.png",
+            "alt": "EMI Emergencias Médicas",
+            "width": 160,
+            "height": 62
+          },
+          "chip": {
+            "text": "24 hs",
+            "tone": "urgent"
+          },
+          "title": "EMI — Emergencias Médicas",
+          "subtitle": "Urgencias y consultas a domicilio las 24 horas.",
+          "pillList": {
+            "ariaLabel": "Prestaciones EMI",
+            "items": [
+              "Urgencias Médicas 24 hs",
+              "Médico a Domicilio",
+              "Médico Online",
+              "Enfermería a domicilio"
+            ]
+          },
+          "notice": "Servicio programado dentro del ejido municipal. Abona coseguro al médico en efectivo o transferencia.",
+          "infoList": [
+            {
+              "label": "Dirección",
+              "value": "25 de Mayo 424, Córdoba"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "tel",
+          "style": "urgent",
+          "tel": "08104444364",
+          "label": "Llamar a EMI 24 hs · 0810-444-4364"
+        },
+        {
+          "kind": "tel",
+          "style": "soft",
+          "tel": "08101222364",
+          "label": "Línea alternativa · 0810-1222-364"
+        },
+        {
+          "kind": "url",
+          "style": "soft",
+          "href": "https://play.google.com/store/apps/details?id=app.yo.emi&hl=es_AR",
+          "label": "Descargar App EMI Online (Google Play)",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "salud-convenios",
+      "parent": "salud",
+      "navTitle": "Convenios",
+      "waText": "Hola, quisiera consultar por los convenios y descuentos especiales para afiliados.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Convenios para Afiliados",
+          "subtitle": "Descuentos y beneficios especiales en Córdoba."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Farmacias",
+              "text": "Farmacias RED y Red VIG Farma."
+            },
+            {
+              "title": "Ópticas",
+              "text": "Óptica Garlati y Óptica Clarylent."
+            },
+            {
+              "title": "Estudios y Salud",
+              "text": "Laboratorios y Diagnóstico por Imágenes."
+            },
+            {
+              "title": "Gremios",
+              "text": "Alianza estratégica con Gremios."
+            },
+            {
+              "title": "Servicios Jurídicos",
+              "text": "Grupo VAG — Dra. Analía E. García (Abogada)."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar convenios por WhatsApp",
+          "message": "Hola, quisiera consultar por los convenios y descuentos especiales para afiliados."
+        }
+      ]
+    },
+    {
+      "id": "seguros",
+      "parent": "inicio",
+      "navTitle": "Seguros",
+      "waText": "Hola, quisiera información sobre los seguros de Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Seguros",
+          "subtitle": "Elegí la cobertura que querés conocer."
+        },
+        {
+          "type": "bubbles",
+          "items": [
+            {
+              "goto": "seguros-vida",
+              "icon": "shield-check",
+              "iconTone": "blue-brand",
+              "title": "Seguro de Vida",
+              "desc": "Vida Total y Especial · Hasta 64 años sin límite"
+            },
+            {
+              "goto": "seguros-salud",
+              "icon": "heart",
+              "iconTone": "blue-sky",
+              "title": "Salud, Trasplante y Accidentes",
+              "desc": "Enfermedad grave, cirugías y accidentes personales"
+            }
+          ]
+        },
+        {
+          "type": "insurersNote",
+          "ariaLabel": "Aseguradoras que nos respaldan",
+          "title": "Aseguradoras que nos respaldan",
+          "logos": [
+            {
+              "src": "assets/logo-elnorte.jpg",
+              "alt": "El Norte Seguros",
+              "width": 120,
+              "height": 44
+            },
+            {
+              "src": "assets/logo-previnca.jpg",
+              "alt": "Previnca Seguros",
+              "width": 120,
+              "height": 44
+            },
+            {
+              "src": "assets/logo-beneficio.png",
+              "alt": "Beneficio S.A.",
+              "width": 120,
+              "height": 44
+            }
+          ],
+          "caption": "Entidades supervisadas por la Superintendencia de Seguros de la Nación (SSN)."
+        }
+      ]
+    },
+    {
+      "id": "seguros-vida",
+      "parent": "seguros",
+      "navTitle": "Vida",
+      "waText": "Hola, quisiera consultar por el Seguro de Vida Total y Especial.",
+      "blocks": [
+        {
+          "type": "detailCard",
+          "chip": {
+            "text": "Planes individuales y familiares",
+            "tone": "default"
+          },
+          "title": "Seguro de Vida",
+          "subtitle": "Seguro de Vida Total y Seguro de Vida Especial con cobertura mundial.",
+          "highlightStat": {
+            "label": "Capital asegurado",
+            "value": "Desde $2.000.000 hasta $8.000.000"
+          },
+          "checkList": [
+            "Ingreso para personas hasta 64 años",
+            "Sin límite de permanencia",
+            "Cobertura mundial para vos y tu familia",
+            "Planes individuales y familiares a medida"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar por WhatsApp",
+          "message": "Hola, quisiera consultar por el Seguro de Vida Total y Especial."
+        },
+        {
+          "kind": "tel",
+          "style": "primary",
+          "tel": "+543514213100",
+          "label": "Llamar a oficina · (0351) 421-3100"
+        }
+      ]
+    },
+    {
+      "id": "seguros-salud",
+      "parent": "seguros",
+      "navTitle": "Salud y Acc.",
+      "waText": "Hola, quisiera consultar por Seguro de Salud, Trasplante y Accidentes Personales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Salud, Trasplante y Accidentes",
+          "subtitle": "Respaldo económico ante imprevistos médicos o personales."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Seguro de Salud",
+              "checkList": [
+                "Diagnóstico por enfermedad grave",
+                "Intervenciones quirúrgicas",
+                "Prótesis y órtesis"
+              ]
+            },
+            {
+              "title": "Seguro de Trasplante",
+              "text": "Protección específica y respaldo económico ante necesidades de trasplante."
+            },
+            {
+              "title": "Accidentes Personales",
+              "checkList": [
+                "Muerte accidental",
+                "Invalidez permanente total o parcial",
+                "Asistencia médico-farmacéutica"
+              ]
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "whatsapp",
+          "style": "whatsapp",
+          "label": "Consultar por WhatsApp",
+          "message": "Hola, quisiera consultar por Seguro de Salud, Trasplante y Accidentes Personales."
+        }
+      ]
+    },
+    {
+      "id": "pagos",
+      "parent": "inicio",
+      "navTitle": "Pagar cuota",
+      "waText": "Hola, necesito ayuda para pagar o acreditar mi cuota en Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Pagar mi cuota",
+          "subtitle": "Simple y rápido desde tu celular."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tené tu DNI a mano",
+              "text": "El portal te pedirá el número de documento del titular."
+            },
+            {
+              "title": "Abrí el portal oficial",
+              "text": "Se abre en una pestaña nueva para que abones con tranquilidad."
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "kind": "url",
+          "style": "primary",
+          "href": "https://pagos.solarservicios.com.ar:8091/login/dni",
+          "label": "Ir al Portal de Pagos Online",
+          "external": true
+        },
+        {
+          "kind": "whatsapp",
+          "style": "soft",
+          "label": "Necesito ayuda con un pago (WhatsApp)",
+          "message": "Hola, necesito ayuda con un pago de mi cuota."
+        }
+      ]
+    },
+    {
+      "id": "contacto",
+      "parent": "inicio",
+      "navTitle": "Contacto",
+      "waText": "Hola, quisiera comunicarme con atención al afiliado de Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Contacto y Sucursales",
+          "subtitle": "¿Cómo preferís comunicarte?"
+        },
+        {
+          "type": "bubbles",
+          "items": [
+            {
+              "goto": "contacto-canales",
+              "icon": "phone",
+              "iconTone": "blue-deep",
+              "title": "Teléfonos, WhatsApp y Horarios",
+              "desc": "Oficina, siniestros 24 hs, correo y redes"
+            },
+            {
+              "goto": "contacto-ubicacion",
+              "icon": "map-pin",
+              "iconTone": "blue-sky",
+              "title": "Sucursal Córdoba (Cómo llegar)",
+              "desc": "Bv. Arturo Illia 160 - Local 1, Córdoba"
+            },
+            {
+              "goto": "contacto-llamar",
+              "icon": "message",
+              "iconTone": "blue-brand",
+              "title": "Pedir que me llamen",
+              "desc": "Dejanos tu nombre y teléfono en 1 paso"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacto-canales",
+      "parent": "contacto",
+      "navTitle": "Teléfonos",
+      "waText": "Hola, les escribo desde la web de Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "intro",
+          "title": "Canales directos",
+          "subtitle": "Tocá cualquier línea para llamar o escribir."
+        },
+        {
+          "type": "channels",
+          "useContact": true
+        }
+      ]
+    },
+    {
+      "id": "contacto-ubicacion",
+      "parent": "contacto",
+      "navTitle": "Cómo llegar",
+      "waText": "Hola, quisiera consultar el horario o cómo llegar a la sucursal de Bv. Illia 160.",
+      "blocks": [
+        {
+          "type": "locationCard",
+          "useContactLocation": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "url",
+          "style": "primary",
+          "useContactMap": true,
+          "label": "Abrir en Google Maps",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "contacto-llamar",
+      "parent": "contacto",
+      "navTitle": "Te llamamos",
+      "waText": "Hola, prefiero que me llamen para hacer una consulta sobre Solar Servicios Sociales.",
+      "blocks": [
+        {
+          "type": "callbackForm",
+          "title": "Pedir que me llamen",
+          "subtitle": "Completá estos datos simples y te llamamos en horario de atención.",
+          "fields": {
+            "nameLabel": "Nombre y apellido",
+            "namePlaceholder": "Ej: María Elena Gómez",
+            "nameError": "Por favor escribí tu nombre y apellido.",
+            "phoneLabel": "Teléfono o celular",
+            "phonePlaceholder": "Ej: 351 679-8911",
+            "phoneError": "Por favor escribí un teléfono válido (mínimo 6 números).",
+            "reasonLabel": "Motivo",
+            "reasons": [
+              "Sepelios e Inhumación",
+              "Cremación de Mascotas",
+              "Salud Médica (CAP / EMI)",
+              "Seguros",
+              "Pagos y administración",
+              "Otra consulta"
+            ]
+          },
+          "submitLabel": "Solicitar que me llamen",
+          "successTemplate": "¡Listo, {{nombre}}! Registramos tu pedido sobre \"{{motivo}}\" para llamarte al {{telefono}}. (En la versión publicada se enviará directo a recepción.)"
+        }
+      ]
+    }
+  ]
+}

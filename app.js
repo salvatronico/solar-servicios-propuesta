@@ -1,24 +1,1413 @@
 (() => {
-  const WA_BASE = "https://wa.me/543516798911?text=";
+  const CONTENT_URL = "data/content.json";
+  const DEFAULT_WA_NUMBER = "543516798911";
+  const DEFAULT_WA_TEXT =
+    "Hola, quisiera consultar por los servicios de Solar Servicios Sociales.";
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const ICON_SPECS = {
+    heart: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M12 21s-7-4.43-9.33-8.48C.94 9.5 2.67 5.5 6.5 5.5c2.04 0 3.74 1.15 5.5 3.1 1.76-1.95 3.46-3.1 5.5-3.1 3.83 0 5.56 4 3.83 7.02C19 16.57 12 21 12 21z",
+        },
+      },
+    ],
+    "medical-cross": [
+      { tag: "path", attrs: { d: "M12 5v14M5 12h14" } },
+      { tag: "rect", attrs: { x: "3", y: "3", width: "18", height: "18", rx: "5" } },
+    ],
+    "shield-check": [
+      {
+        tag: "path",
+        attrs: {
+          d: "M12 3l8 3.5v5.5c0 4.65-3.15 7.9-8 9-4.85-1.1-8-4.35-8-9V6.5L12 3z",
+        },
+      },
+      { tag: "path", attrs: { d: "M9 12l2 2 4-4" } },
+    ],
+    "credit-card": [
+      { tag: "rect", attrs: { x: "3", y: "5", width: "18", height: "14", rx: "3" } },
+      { tag: "path", attrs: { d: "M3 10h18" } },
+      { tag: "path", attrs: { d: "M7 15h4" } },
+    ],
+    "map-pin": [
+      {
+        tag: "path",
+        attrs: {
+          d: "M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z",
+        },
+      },
+      { tag: "circle", attrs: { cx: "12", cy: "10", r: "2.5" } },
+    ],
+    phone: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M22 16.92v3a2 2 0 01-2.18 2 19.86 19.86 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.86 19.86 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z",
+        },
+      },
+    ],
+    home: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1v-9.5z",
+        },
+      },
+      { tag: "path", attrs: { d: "M9 21v-7h6v7" } },
+    ],
+    leaf: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z",
+        },
+      },
+      {
+        tag: "path",
+        attrs: {
+          d: "M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12",
+        },
+      },
+    ],
+    paw: [
+      { tag: "circle", attrs: { cx: "6.5", cy: "9.5", r: "1.5" } },
+      { tag: "circle", attrs: { cx: "10.5", cy: "6", r: "1.5" } },
+      { tag: "circle", attrs: { cx: "14.5", cy: "6", r: "1.5" } },
+      { tag: "circle", attrs: { cx: "18", cy: "9.5", r: "1.5" } },
+      {
+        tag: "path",
+        attrs: {
+          d: "M12 12c-2.5 0-5 2-5 4.2 0 1.6 1.3 2.8 2.8 2.8.8 0 1.5-.3 2.2-.3s1.4.3 2.2.3c1.5 0 2.8-1.2 2.8-2.8 0-2.2-2.5-4.2-5-4.2z",
+        },
+      },
+    ],
+    pulse: [{ tag: "path", attrs: { d: "M22 12h-4l-3 9L9 3l-3 9H2" } }],
+    tag: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z",
+        },
+      },
+      { tag: "circle", attrs: { cx: "7", cy: "7", r: "1.25" } },
+    ],
+    message: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z",
+        },
+      },
+    ],
+    "chevron-right": [{ tag: "path", attrs: { d: "M9 18l6-6-6-6" } }],
+  };
+
+  const VALID_ICON_TONES = new Set([
+    "blue-deep",
+    "blue-sky",
+    "blue-brand",
+    "blue-vivid",
+    "neutral",
+    "red",
+  ]);
+  const VALID_CHIP_TONES = new Set(["default", "urgent", "blue"]);
+  const VALID_CTA_STYLES = new Set(["primary", "urgent", "whatsapp", "soft"]);
+
+  const THEME_VAR_MAP = {
+    bgPure: "--bg-pure",
+    bgCanvas: "--bg-canvas",
+    bgSoft: "--bg-soft",
+    blueDeep: "--blue-deep",
+    blueBrand: "--blue-brand",
+    blueVivid: "--blue-vivid",
+    blueSky: "--blue-sky",
+    blueMist: "--blue-mist",
+    urgentRed: "--urgent-red",
+    urgentRedHover: "--urgent-red-hover",
+    waGreen: "--wa-green",
+    waGreenHover: "--wa-green-hover",
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const isPreviewMode =
+    params.get("preview") === "1" || params.get("preview") === "true";
+
+  if (isPreviewMode) {
+    document.documentElement.dataset.preview = "true";
+  }
 
   const topbar = document.getElementById("app-topbar");
   const btnBack = document.getElementById("btn-back");
   const btnBrandCenter = document.getElementById("btn-brand-center");
   const stage = document.getElementById("app-stage");
+  const dockNav = document.querySelector(".app-dock");
+  const dockEmergency = document.querySelector(".app-dock .dock-btn--urgent");
   const dockWa = document.getElementById("dock-whatsapp");
+  const desktopCompareBar = document.querySelector(".desktop-compare-bar");
+  const homeSection = document.getElementById("view-inicio");
   const welcomeLogo = document.querySelector(".welcome-logo");
-  const welcomeSentinel = welcomeLogo || document.getElementById("welcome-brand-sentinel");
+  const welcomeSentinel =
+    welcomeLogo || document.getElementById("welcome-brand-sentinel");
 
-  const viewSections = Array.from(document.querySelectorAll("[data-view]"));
   const views = new Map();
-  viewSections.forEach((section) => {
-    views.set(section.dataset.view, section);
-  });
-
+  let currentContent = null;
+  let currentWaNumber = DEFAULT_WA_NUMBER;
+  let currentWaDefaultText = DEFAULT_WA_TEXT;
+  let currentCallbackConfig = null;
   let currentViewId = "inicio";
   let isDesktopFrame = window.matchMedia("(min-width: 680px)").matches;
   const desktopQuery = window.matchMedia("(min-width: 680px)");
 
+  function indexViews() {
+    views.clear();
+    document.querySelectorAll("[data-view]").forEach((section) => {
+      views.set(section.dataset.view, section);
+    });
+  }
+
+  indexViews();
+
+  /* ============================================
+     UTILIDADES SEGURAS (DOM SIN innerHTML)
+     ============================================ */
+  function isSafeHref(rawUrl, options = {}) {
+    const {
+      allowRelative = true,
+      allowTelMail = true,
+      onlyGoogleMapsEmbed = false,
+    } = options;
+    if (typeof rawUrl !== "string") return false;
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return false;
+
+    const lower = trimmed.toLowerCase();
+    if (
+      lower.startsWith("javascript:") ||
+      lower.startsWith("data:") ||
+      lower.startsWith("vbscript:")
+    ) {
+      return false;
+    }
+
+    if (onlyGoogleMapsEmbed) {
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== "https:") return false;
+        const host = parsed.hostname.toLowerCase();
+        return (
+          host === "maps.google.com" ||
+          (host === "www.google.com" && parsed.pathname.startsWith("/maps"))
+        );
+      } catch {
+        return false;
+      }
+    }
+
+    if (lower.startsWith("tel:") || lower.startsWith("mailto:")) {
+      return allowTelMail;
+    }
+
+    if (lower.startsWith("http://") || lower.startsWith("https://")) {
+      return true;
+    }
+
+    if (lower.startsWith("//")) {
+      return false;
+    }
+
+    if (allowRelative) {
+      return !/^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+    }
+
+    return false;
+  }
+
+  function sanitizeUrl(rawUrl, fallback = "", options = {}) {
+    return isSafeHref(rawUrl, options) ? rawUrl.trim() : fallback;
+  }
+
+  function sanitizePhoneHref(rawTel) {
+    if (typeof rawTel !== "string") return "";
+    const cleaned = rawTel.replace(/[^\d+]/g, "");
+    return cleaned ? `tel:${cleaned}` : "";
+  }
+
+  function sanitizeWaNumber(rawNum) {
+    if (typeof rawNum !== "string") return DEFAULT_WA_NUMBER;
+    const digits = rawNum.replace(/\D/g, "");
+    return digits.length >= 8 ? digits : DEFAULT_WA_NUMBER;
+  }
+
+  function buildWaUrl(number, message) {
+    const cleanNum = sanitizeWaNumber(number || currentWaNumber);
+    const base = `https://wa.me/${cleanNum}`;
+    if (typeof message === "string" && message.trim().length > 0) {
+      return `${base}?text=${encodeURIComponent(message)}`;
+    }
+    return base;
+  }
+
+  function getByPath(obj, dotPath) {
+    return dotPath.split(".").reduce((acc, key) => {
+      if (acc && typeof acc === "object" && key in acc) return acc[key];
+      return undefined;
+    }, obj);
+  }
+
+  function interpolate(rawText, content) {
+    if (typeof rawText !== "string") return "";
+    if (!content) return rawText;
+    return rawText.replace(/\{\{([\w.]+)\}\}/g, (match, tokenPath) => {
+      const value = getByPath(content, tokenPath);
+      return value !== undefined && value !== null ? String(value) : match;
+    });
+  }
+
+  function appendBoldSegments(parent, text) {
+    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        const strong = document.createElement("strong");
+        strong.textContent = part.slice(2, -2);
+        parent.appendChild(strong);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function setFormattedText(el, rawText, content, { allowBold = false } = {}) {
+    if (!el) return;
+    el.textContent = "";
+    const resolved = interpolate(rawText, content);
+    const lines = resolved.split(/\r?\n/);
+    lines.forEach((line, idx) => {
+      if (idx > 0) {
+        el.appendChild(document.createElement("br"));
+      }
+      if (allowBold) {
+        appendBoldSegments(el, line);
+      } else {
+        el.appendChild(document.createTextNode(line));
+      }
+    });
+  }
+
+  function createSvgIcon(iconName, { strokeWidth = "1.75" } = {}) {
+    const spec = ICON_SPECS[iconName] || ICON_SPECS.heart;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", strokeWidth);
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("focusable", "false");
+
+    spec.forEach((nodeDef) => {
+      const child = document.createElementNS(SVG_NS, nodeDef.tag);
+      Object.entries(nodeDef.attrs).forEach(([k, v]) => {
+        child.setAttribute(k, v);
+      });
+      svg.appendChild(child);
+    });
+
+    return svg;
+  }
+
+  function setImgIfChanged(img, asset, defaults = {}) {
+    if (!img || !asset || typeof asset !== "object") return;
+    const safeSrc = sanitizeUrl(asset.src, "", {
+      allowRelative: true,
+      allowTelMail: false,
+    });
+    if (safeSrc && img.getAttribute("src") !== safeSrc) {
+      img.setAttribute("src", safeSrc);
+    }
+    if (typeof asset.alt === "string") {
+      img.setAttribute("alt", asset.alt);
+    }
+    const width = defaults.width ?? asset.width;
+    const height = defaults.height ?? asset.height;
+    if (width) img.setAttribute("width", String(width));
+    if (height) img.setAttribute("height", String(height));
+  }
+
+  function createImageElement(asset, { className = "", lazy = false } = {}) {
+    const img = document.createElement("img");
+    if (className) img.className = className;
+    if (lazy) img.setAttribute("loading", "lazy");
+    setImgIfChanged(img, asset);
+    return img;
+  }
+
+  function setMetaContent(selector, value) {
+    if (typeof value !== "string" || !value.trim()) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("content", value);
+  }
+
+  function setLinkHref(selector, value) {
+    const safe = sanitizeUrl(value, "", {
+      allowRelative: false,
+      allowTelMail: false,
+    });
+    if (!safe) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("href", safe);
+  }
+
+  function clearChildren(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  /* ============================================
+     RENDER DE COMPONENTES Y BLOQUES
+     ============================================ */
+  function createChipElement(chip, content) {
+    const span = document.createElement("span");
+    const tone = VALID_CHIP_TONES.has(chip.tone) ? chip.tone : "default";
+    span.className =
+      tone === "default" ? "status-chip" : `status-chip status-chip--${tone}`;
+    span.textContent = interpolate(chip.text, content);
+    return span;
+  }
+
+  function createBubbleElement(item, content) {
+    const isLink = !item.goto && typeof item.href === "string" && item.href.trim();
+    const el = document.createElement(isLink ? "a" : "button");
+    el.className = item.urgent ? "bubble-btn bubble-btn--urgent" : "bubble-btn";
+
+    if (isLink) {
+      const safeHref = sanitizeUrl(item.href, "#");
+      el.setAttribute("href", safeHref);
+      if (item.external) {
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      }
+    } else {
+      el.setAttribute("type", "button");
+      if (item.goto) {
+        el.setAttribute("data-goto", item.goto);
+      }
+    }
+
+    const iconTone = VALID_ICON_TONES.has(item.iconTone)
+      ? item.iconTone
+      : "blue-deep";
+    const iconWrap = document.createElement("span");
+    iconWrap.className = `bubble-icon bubble-icon--${iconTone}`;
+    iconWrap.setAttribute("aria-hidden", "true");
+    iconWrap.appendChild(createSvgIcon(item.icon, { strokeWidth: "1.75" }));
+
+    const copy = document.createElement("span");
+    copy.className = "bubble-copy";
+
+    if (item.badge) {
+      const badge = document.createElement("span");
+      badge.className = "bubble-badge";
+      badge.textContent = interpolate(item.badge, content);
+      copy.appendChild(badge);
+    }
+
+    const title = document.createElement("span");
+    title.className = "bubble-title";
+    title.textContent = interpolate(item.title, content);
+    copy.appendChild(title);
+
+    if (item.desc) {
+      const desc = document.createElement("span");
+      desc.className = "bubble-desc";
+      desc.textContent = interpolate(item.desc, content);
+      copy.appendChild(desc);
+    }
+
+    const arrow = document.createElement("span");
+    arrow.className = "bubble-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.appendChild(createSvgIcon("chevron-right", { strokeWidth: "2" }));
+
+    el.appendChild(iconWrap);
+    el.appendChild(copy);
+    el.appendChild(arrow);
+    return el;
+  }
+
+  function renderIntroBlock(block, content) {
+    const wrap = document.createElement("div");
+    wrap.className = "view-intro";
+
+    if (block.chip && block.chip.text) {
+      wrap.appendChild(createChipElement(block.chip, content));
+    }
+
+    const heading = document.createElement("h2");
+    heading.className = "view-title";
+    heading.setAttribute("tabindex", "-1");
+    setFormattedText(heading, block.title, content);
+    wrap.appendChild(heading);
+
+    if (block.subtitle) {
+      const sub = document.createElement("p");
+      sub.className = "view-subtitle";
+      setFormattedText(sub, block.subtitle, content);
+      wrap.appendChild(sub);
+    }
+
+    return wrap;
+  }
+
+  function renderBubblesBlock(block, content) {
+    const list = document.createElement("div");
+    list.className = "bubble-list";
+    if (block.ariaLabel) {
+      list.setAttribute("role", "navigation");
+      list.setAttribute("aria-label", interpolate(block.ariaLabel, content));
+    }
+    (block.items || []).forEach((item) => {
+      list.appendChild(createBubbleElement(item, content));
+    });
+    return list;
+  }
+
+  function renderStepsBlock(block, content) {
+    const list = document.createElement("ol");
+    list.className = "step-list";
+
+    (block.items || []).forEach((step, idx) => {
+      const li = document.createElement("li");
+      li.className = "step-item";
+
+      const num = document.createElement("span");
+      num.className = "step-num";
+      num.setAttribute("aria-hidden", "true");
+      num.textContent = String(idx + 1);
+
+      const copy = document.createElement("div");
+      const h3 = document.createElement("h3");
+      h3.textContent = interpolate(step.title, content);
+      const p = document.createElement("p");
+      setFormattedText(p, step.text, content, { allowBold: true });
+
+      copy.appendChild(h3);
+      copy.appendChild(p);
+      li.appendChild(num);
+      li.appendChild(copy);
+      list.appendChild(li);
+    });
+
+    return list;
+  }
+
+  function renderDetailCardBlock(block, content) {
+    const card = document.createElement("div");
+    card.className = "detail-card";
+
+    if (block.logo && block.logo.src) {
+      const logoRow = document.createElement("div");
+      logoRow.className = "detail-logo-row";
+      logoRow.appendChild(
+        createImageElement(block.logo, { className: "partner-logo", lazy: true })
+      );
+      if (block.chip && block.chip.text) {
+        logoRow.appendChild(createChipElement(block.chip, content));
+      }
+      card.appendChild(logoRow);
+    } else if (block.chip && block.chip.text) {
+      card.appendChild(createChipElement(block.chip, content));
+    }
+
+    const heading = document.createElement("h2");
+    heading.className = "view-title";
+    heading.setAttribute("tabindex", "-1");
+    setFormattedText(heading, block.title, content);
+    card.appendChild(heading);
+
+    if (block.subtitle) {
+      const sub = document.createElement("p");
+      sub.className = "view-subtitle";
+      setFormattedText(sub, block.subtitle, content);
+      card.appendChild(sub);
+    }
+
+    if (block.quote) {
+      const quote = document.createElement("p");
+      quote.className = "quote-highlight";
+      setFormattedText(quote, block.quote, content);
+      card.appendChild(quote);
+    }
+
+    if (block.body) {
+      const paragraphs = Array.isArray(block.body) ? block.body : [block.body];
+      paragraphs.forEach((text) => {
+        if (!text) return;
+        const p = document.createElement("p");
+        p.className = "card-body-text";
+        setFormattedText(p, text, content, { allowBold: true });
+        card.appendChild(p);
+      });
+    }
+
+    if (block.highlightStat && (block.highlightStat.label || block.highlightStat.value)) {
+      const stat = document.createElement("div");
+      stat.className = "highlight-stat";
+
+      const label = document.createElement("span");
+      label.className = "highlight-stat__label";
+      label.textContent = interpolate(block.highlightStat.label, content);
+
+      const value = document.createElement("span");
+      value.className = "highlight-stat__value";
+      value.textContent = interpolate(block.highlightStat.value, content);
+
+      stat.appendChild(label);
+      stat.appendChild(value);
+      card.appendChild(stat);
+    }
+
+    if (block.pillList && Array.isArray(block.pillList.items)) {
+      const ul = document.createElement("ul");
+      ul.className = "pill-list";
+      if (block.pillList.ariaLabel) {
+        ul.setAttribute(
+          "aria-label",
+          interpolate(block.pillList.ariaLabel, content)
+        );
+      }
+      block.pillList.items.forEach((item) => {
+        const li = document.createElement("li");
+        if (item && typeof item === "object") {
+          const text = interpolate(item.text, content);
+          if (item.strong) {
+            const strong = document.createElement("strong");
+            strong.textContent = text;
+            li.appendChild(strong);
+          } else {
+            li.textContent = text;
+          }
+        } else {
+          li.textContent = interpolate(String(item), content);
+        }
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+
+    if (Array.isArray(block.checkList) && block.checkList.length > 0) {
+      const ul = document.createElement("ul");
+      ul.className = "check-list";
+      block.checkList.forEach((item) => {
+        const li = document.createElement("li");
+        setFormattedText(li, item, content, { allowBold: true });
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+
+    if (block.notice) {
+      const notice = document.createElement("div");
+      notice.className = "notice-box";
+      const p = document.createElement("p");
+      setFormattedText(p, block.notice, content, { allowBold: true });
+      notice.appendChild(p);
+      card.appendChild(notice);
+    }
+
+    if (Array.isArray(block.infoList) && block.infoList.length > 0) {
+      const dl = document.createElement("dl");
+      dl.className = "info-dl";
+      block.infoList.forEach((row) => {
+        const dt = document.createElement("dt");
+        dt.textContent = interpolate(row.label, content);
+        const dd = document.createElement("dd");
+        const valText = interpolate(row.value, content);
+        if (row.href && isSafeHref(row.href)) {
+          const a = document.createElement("a");
+          a.className = "inline-link";
+          a.setAttribute("href", row.href.trim());
+          a.textContent = valText;
+          dd.appendChild(a);
+        } else {
+          dd.textContent = valText;
+        }
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      card.appendChild(dl);
+    }
+
+    return card;
+  }
+
+  function renderCardsBlock(block, content) {
+    const grid = document.createElement("div");
+    grid.className = "option-grid";
+
+    (block.items || []).forEach((item) => {
+      const article = document.createElement("article");
+      article.className = "mini-card";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = interpolate(item.title, content);
+      article.appendChild(h3);
+
+      if (item.text) {
+        const p = document.createElement("p");
+        setFormattedText(p, item.text, content, { allowBold: true });
+        article.appendChild(p);
+      }
+
+      if (Array.isArray(item.checkList) && item.checkList.length > 0) {
+        const ul = document.createElement("ul");
+        ul.className = "check-list check-list--compact";
+        item.checkList.forEach((liText) => {
+          const li = document.createElement("li");
+          setFormattedText(li, liText, content, { allowBold: true });
+          ul.appendChild(li);
+        });
+        article.appendChild(ul);
+      }
+
+      grid.appendChild(article);
+    });
+
+    return grid;
+  }
+
+  function renderInsurersNoteBlock(block, content) {
+    const aside = document.createElement("aside");
+    aside.className = "insurers-note";
+    if (block.ariaLabel) {
+      aside.setAttribute("aria-label", interpolate(block.ariaLabel, content));
+    }
+
+    const title = document.createElement("p");
+    title.className = "insurers-note__title";
+    title.textContent = interpolate(block.title, content);
+    aside.appendChild(title);
+
+    const logosWrap = document.createElement("div");
+    logosWrap.className = "insurers-note__logos";
+    (block.logos || []).forEach((logo) => {
+      logosWrap.appendChild(createImageElement(logo, { lazy: true }));
+    });
+    aside.appendChild(logosWrap);
+
+    const caption = document.createElement("p");
+    caption.className = "insurers-note__caption";
+    setFormattedText(caption, block.caption, content);
+    aside.appendChild(caption);
+
+    return aside;
+  }
+
+  function renderChannelsBlock(block, content) {
+    const useContact = block.useContact !== false;
+    const c = content.contact || {};
+    const emergency = useContact ? { ...c.emergency, ...block.emergency } : block.emergency;
+    const office = useContact ? { ...c.office, ...block.office } : block.office;
+    const whatsapp = useContact ? { ...c.whatsapp, ...block.whatsapp } : block.whatsapp;
+    const emailData = useContact
+      ? { emailLabel: c.office?.emailLabel, email: c.office?.email, ...block.email }
+      : block.email;
+    const socials = block.socials || (useContact ? c.socials : []);
+
+    const wrap = document.createElement("div");
+    wrap.className = "channel-list";
+
+    if (emergency && emergency.display) {
+      const a = document.createElement("a");
+      a.className = "channel-row channel-row--urgent";
+      const href = sanitizePhoneHref(emergency.tel || emergency.display);
+      if (href) a.setAttribute("href", href);
+
+      const label = document.createElement("span");
+      label.className = "channel-row__label";
+      label.textContent = interpolate(
+        emergency.channelLabel || "Urgencias 24 hs",
+        content
+      );
+
+      const value = document.createElement("span");
+      value.className = "channel-row__value";
+      value.textContent = emergency.display;
+
+      a.appendChild(label);
+      a.appendChild(value);
+      wrap.appendChild(a);
+    }
+
+    if (office && Array.isArray(office.phones) && office.phones.length > 0) {
+      const group = document.createElement("div");
+      group.className = "channel-group";
+
+      const label = document.createElement("span");
+      label.className = "channel-row__label";
+      label.textContent = interpolate(office.label || "Oficina", content);
+
+      const row = document.createElement("div");
+      row.className = "channel-btns-row";
+
+      office.phones.forEach((phone) => {
+        const pill = document.createElement("a");
+        pill.className = "tel-pill";
+        const href = sanitizePhoneHref(phone.tel || phone.display);
+        if (href) pill.setAttribute("href", href);
+        pill.textContent = phone.display;
+        row.appendChild(pill);
+      });
+
+      group.appendChild(label);
+      group.appendChild(row);
+      wrap.appendChild(group);
+    }
+
+    if (whatsapp && whatsapp.number) {
+      const a = document.createElement("a");
+      a.className = "channel-row channel-row--wa";
+      a.setAttribute("href", buildWaUrl(whatsapp.number, whatsapp.message));
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+
+      const label = document.createElement("span");
+      label.className = "channel-row__label";
+      label.textContent = interpolate(
+        whatsapp.channelLabel || "WhatsApp oficial",
+        content
+      );
+
+      const value = document.createElement("span");
+      value.className = "channel-row__value";
+      value.textContent = whatsapp.display || whatsapp.number;
+
+      a.appendChild(label);
+      a.appendChild(value);
+      wrap.appendChild(a);
+    }
+
+    if (emailData && emailData.email) {
+      const a = document.createElement("a");
+      a.className = "channel-row";
+      a.setAttribute("href", `mailto:${emailData.email.trim()}`);
+
+      const label = document.createElement("span");
+      label.className = "channel-row__label";
+      label.textContent = interpolate(
+        emailData.emailLabel || "Correo electrónico",
+        content
+      );
+
+      const value = document.createElement("span");
+      value.className = "channel-row__value";
+      value.textContent = emailData.email;
+
+      a.appendChild(label);
+      a.appendChild(value);
+      wrap.appendChild(a);
+    }
+
+    if (Array.isArray(socials) && socials.length > 0) {
+      const row = document.createElement("div");
+      row.className = "social-links-row";
+      socials.forEach((social) => {
+        const safeUrl = sanitizeUrl(social.url, "", {
+          allowRelative: false,
+          allowTelMail: false,
+        });
+        if (!safeUrl) return;
+        const a = document.createElement("a");
+        a.className = "cta-btn cta-btn--soft";
+        a.setAttribute("href", safeUrl);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+
+        const span = document.createElement("span");
+        span.textContent = social.label;
+        a.appendChild(span);
+        row.appendChild(a);
+      });
+      if (row.childNodes.length > 0) {
+        wrap.appendChild(row);
+      }
+    }
+
+    return wrap;
+  }
+
+  function renderLocationCardBlock(block, content, iframeCache) {
+    const useLoc = block.useContactLocation !== false;
+    const loc = content.contact?.location || {};
+    const office = content.contact?.office || {};
+
+    const titleText = block.title || (useLoc ? loc.branchName : "");
+    const streetText = block.street || (useLoc ? loc.street : "");
+    const cityText = block.cityLine || (useLoc ? loc.cityLine : "");
+    const hoursText = block.hours || (useLoc ? office.hours : "");
+    const photo = block.photo || (useLoc ? loc.photo : null);
+    const mapEmbedUrl = block.mapEmbedUrl || (useLoc ? loc.mapEmbedUrl : "");
+    const mapEmbedTitle =
+      block.mapEmbedTitle || (useLoc ? loc.mapEmbedTitle : "Mapa");
+
+    const card = document.createElement("div");
+    card.className = "detail-card";
+
+    const heading = document.createElement("h2");
+    heading.className = "view-title";
+    heading.setAttribute("tabindex", "-1");
+    heading.textContent = interpolate(titleText, content);
+    card.appendChild(heading);
+
+    if (streetText || cityText) {
+      const addr = document.createElement("p");
+      addr.className = "location-address";
+      const combined = [streetText, cityText].filter(Boolean).join("\n");
+      setFormattedText(addr, combined, content);
+      card.appendChild(addr);
+    }
+
+    if (hoursText) {
+      const hours = document.createElement("p");
+      hours.className = "location-hours";
+      hours.textContent = interpolate(hoursText, content);
+      card.appendChild(hours);
+    }
+
+    if (photo && photo.src) {
+      const photoWrap = document.createElement("div");
+      photoWrap.className = "location-photo";
+      photoWrap.appendChild(createImageElement(photo, { lazy: true }));
+      card.appendChild(photoWrap);
+    }
+
+    const safeMapUrl = sanitizeUrl(mapEmbedUrl, "", {
+      allowRelative: false,
+      allowTelMail: false,
+      onlyGoogleMapsEmbed: true,
+    });
+    if (safeMapUrl) {
+      const mapWrap = document.createElement("div");
+      mapWrap.className = "location-map";
+
+      let iframe = iframeCache.get(safeMapUrl);
+      if (iframe) {
+        iframeCache.delete(safeMapUrl);
+      } else {
+        iframe = document.createElement("iframe");
+        iframe.setAttribute("src", safeMapUrl);
+        iframe.setAttribute("loading", "lazy");
+        iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      }
+      iframe.setAttribute("title", interpolate(mapEmbedTitle, content));
+      mapWrap.appendChild(iframe);
+      card.appendChild(mapWrap);
+    }
+
+    return card;
+  }
+
+  function renderCallbackFormBlock(block, content) {
+    currentCallbackConfig = block;
+
+    const card = document.createElement("div");
+    card.className = "detail-card";
+
+    const heading = document.createElement("h2");
+    heading.className = "view-title";
+    heading.setAttribute("tabindex", "-1");
+    heading.textContent = interpolate(block.title, content);
+    card.appendChild(heading);
+
+    if (block.subtitle) {
+      const sub = document.createElement("p");
+      sub.className = "view-subtitle";
+      sub.textContent = interpolate(block.subtitle, content);
+      card.appendChild(sub);
+    }
+
+    const fields = block.fields || {};
+    const form = document.createElement("form");
+    form.id = "callback-form";
+    form.className = "simple-form";
+    form.setAttribute("novalidate", "");
+
+    // Nombre
+    const gNombre = document.createElement("div");
+    gNombre.className = "form-group";
+    const lNombre = document.createElement("label");
+    lNombre.setAttribute("for", "cb-nombre");
+    lNombre.appendChild(
+      document.createTextNode(`${interpolate(fields.nameLabel || "Nombre y apellido", content)} `)
+    );
+    const req1 = document.createElement("span");
+    req1.className = "required-mark";
+    req1.textContent = "*";
+    lNombre.appendChild(req1);
+
+    const iNombre = document.createElement("input");
+    iNombre.id = "cb-nombre";
+    iNombre.name = "nombre";
+    iNombre.type = "text";
+    iNombre.autocomplete = "name";
+    iNombre.required = true;
+    iNombre.placeholder = fields.namePlaceholder || "";
+
+    const eNombre = document.createElement("span");
+    eNombre.className = "field-error";
+    eNombre.id = "err-nombre";
+    eNombre.setAttribute("aria-live", "polite");
+
+    gNombre.appendChild(lNombre);
+    gNombre.appendChild(iNombre);
+    gNombre.appendChild(eNombre);
+
+    // Teléfono
+    const gTel = document.createElement("div");
+    gTel.className = "form-group";
+    const lTel = document.createElement("label");
+    lTel.setAttribute("for", "cb-telefono");
+    lTel.appendChild(
+      document.createTextNode(`${interpolate(fields.phoneLabel || "Teléfono o celular", content)} `)
+    );
+    const req2 = document.createElement("span");
+    req2.className = "required-mark";
+    req2.textContent = "*";
+    lTel.appendChild(req2);
+
+    const iTel = document.createElement("input");
+    iTel.id = "cb-telefono";
+    iTel.name = "telefono";
+    iTel.type = "tel";
+    iTel.setAttribute("inputmode", "tel");
+    iTel.autocomplete = "tel";
+    iTel.required = true;
+    iTel.placeholder = fields.phonePlaceholder || "";
+
+    const eTel = document.createElement("span");
+    eTel.className = "field-error";
+    eTel.id = "err-telefono";
+    eTel.setAttribute("aria-live", "polite");
+
+    gTel.appendChild(lTel);
+    gTel.appendChild(iTel);
+    gTel.appendChild(eTel);
+
+    // Motivo
+    const gMotivo = document.createElement("div");
+    gMotivo.className = "form-group";
+    const lMotivo = document.createElement("label");
+    lMotivo.setAttribute("for", "cb-motivo");
+    lMotivo.textContent = interpolate(fields.reasonLabel || "Motivo", content);
+
+    const sMotivo = document.createElement("select");
+    sMotivo.id = "cb-motivo";
+    sMotivo.name = "motivo";
+    (fields.reasons || ["Consulta"]).forEach((reason) => {
+      const opt = document.createElement("option");
+      opt.value = reason;
+      opt.textContent = reason;
+      sMotivo.appendChild(opt);
+    });
+
+    gMotivo.appendChild(lMotivo);
+    gMotivo.appendChild(sMotivo);
+
+    // Submit
+    const submitBtn = document.createElement("button");
+    submitBtn.type = "submit";
+    submitBtn.className = "cta-btn cta-btn--primary";
+    submitBtn.textContent = interpolate(
+      block.submitLabel || "Solicitar que me llamen",
+      content
+    );
+
+    const status = document.createElement("div");
+    status.id = "form-status";
+    status.className = "form-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    status.hidden = true;
+
+    form.appendChild(gNombre);
+    form.appendChild(gTel);
+    form.appendChild(gMotivo);
+    form.appendChild(submitBtn);
+    form.appendChild(status);
+    card.appendChild(form);
+
+    return card;
+  }
+
+  function renderActionStack(actions, content) {
+    if (!Array.isArray(actions) || actions.length === 0) return null;
+    const stack = document.createElement("div");
+    stack.className = "action-stack";
+
+    actions.forEach((action) => {
+      const style = VALID_CTA_STYLES.has(action.style) ? action.style : "primary";
+      const labelText = interpolate(action.label, content);
+
+      if (action.kind === "goto") {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cta-btn cta-btn--${style}`;
+        if (action.target) btn.setAttribute("data-goto", action.target);
+        const span = document.createElement("span");
+        span.textContent = labelText;
+        btn.appendChild(span);
+        stack.appendChild(btn);
+        return;
+      }
+
+      let href = "";
+      let openNewTab = Boolean(action.external);
+
+      if (action.kind === "whatsapp") {
+        const number = action.number || content.contact?.whatsapp?.number;
+        const msg =
+          action.message !== undefined
+            ? interpolate(action.message, content)
+            : "";
+        href = buildWaUrl(number, msg);
+        openNewTab = action.external !== false;
+      } else if (action.kind === "emergency") {
+        const em = content.contact?.emergency || {};
+        href = sanitizePhoneHref(em.tel || em.display);
+      } else if (action.kind === "tel") {
+        href = sanitizePhoneHref(action.tel);
+      } else if (action.kind === "url") {
+        const rawHref = action.useContactMap
+          ? content.contact?.location?.mapExternalUrl
+          : action.href;
+        href = sanitizeUrl(rawHref, "", {
+          allowRelative: true,
+          allowTelMail: true,
+        });
+        openNewTab = action.external !== false;
+      }
+
+      if (!href) return;
+      const a = document.createElement("a");
+      a.className = `cta-btn cta-btn--${style}`;
+      a.setAttribute("href", href);
+      if (openNewTab) {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+      }
+
+      const span = document.createElement("span");
+      span.textContent = labelText;
+      a.appendChild(span);
+      stack.appendChild(a);
+    });
+
+    return stack.childNodes.length > 0 ? stack : null;
+  }
+
+  function renderBlock(block, content, iframeCache) {
+    if (!block || typeof block !== "object") return null;
+    switch (block.type) {
+      case "intro":
+        return renderIntroBlock(block, content);
+      case "bubbles":
+        return renderBubblesBlock(block, content);
+      case "steps":
+        return renderStepsBlock(block, content);
+      case "detailCard":
+        return renderDetailCardBlock(block, content);
+      case "cards":
+        return renderCardsBlock(block, content);
+      case "insurersNote":
+        return renderInsurersNoteBlock(block, content);
+      case "channels":
+        return renderChannelsBlock(block, content);
+      case "locationCard":
+        return renderLocationCardBlock(block, content, iframeCache);
+      case "callbackForm":
+        return renderCallbackFormBlock(block, content);
+      default:
+        return null;
+    }
+  }
+
+  /* ============================================
+     HIDRATACIÓN DE TODO EL DOCUMENTO
+     ============================================ */
+  function applyTheme(theme) {
+    const rootStyle = document.documentElement.style;
+    Object.values(THEME_VAR_MAP).forEach((cssVar) => {
+      rootStyle.removeProperty(cssVar);
+    });
+    rootStyle.removeProperty("--focus-ring");
+
+    if (!theme || typeof theme !== "object") return;
+    Object.entries(THEME_VAR_MAP).forEach(([key, cssVar]) => {
+      const value = theme[key];
+      if (typeof value === "string" && value.trim()) {
+        rootStyle.setProperty(cssVar, value.trim());
+      }
+    });
+    if (typeof theme.blueVivid === "string" && theme.blueVivid.trim()) {
+      rootStyle.setProperty("--focus-ring", theme.blueVivid.trim());
+    }
+  }
+
+  function applySeo(seo) {
+    if (!seo || typeof seo !== "object") return;
+    if (typeof seo.title === "string" && seo.title.trim()) {
+      document.title = seo.title;
+    }
+    setMetaContent('meta[name="description"]', seo.description);
+    setMetaContent('meta[name="theme-color"]', seo.themeColor);
+    if (seo.canonical) {
+      setLinkHref('link[rel="canonical"]', seo.canonical);
+      setMetaContent('meta[property="og:url"]', seo.canonical);
+    }
+    if (seo.og && typeof seo.og === "object") {
+      setMetaContent('meta[property="og:site_name"]', seo.og.siteName);
+      setMetaContent('meta[property="og:title"]', seo.og.title);
+      setMetaContent('meta[property="og:description"]', seo.og.description);
+      setMetaContent('meta[property="og:image"]', seo.og.image);
+      setMetaContent('meta[property="og:image:alt"]', seo.og.imageAlt);
+    }
+    if (seo.twitter && typeof seo.twitter === "object") {
+      setMetaContent('meta[name="twitter:title"]', seo.twitter.title);
+      setMetaContent('meta[name="twitter:description"]', seo.twitter.description);
+      setMetaContent('meta[name="twitter:image"]', seo.twitter.image);
+    }
+  }
+
+  function applyContent(data) {
+    if (!data || typeof data !== "object") {
+      throw new Error("El contenido debe ser un objeto JSON válido.");
+    }
+    if (!data.welcome || !Array.isArray(data.views)) {
+      throw new Error("Faltan las secciones requeridas 'welcome' o 'views'.");
+    }
+
+    currentContent = data;
+    currentCallbackConfig = null;
+
+    const site = data.site || {};
+    const contact = data.contact || {};
+    const welcome = data.welcome || {};
+
+    if (site.lang) {
+      document.documentElement.setAttribute("lang", site.lang);
+    }
+    applyTheme(site.theme);
+    applySeo(data.seo);
+
+    // Topbar
+    if (btnBack && site.topbar?.backAriaLabel) {
+      btnBack.setAttribute("aria-label", site.topbar.backAriaLabel);
+    }
+    if (btnBrandCenter) {
+      if (site.topbar?.brandAriaLabel) {
+        btnBrandCenter.setAttribute("aria-label", site.topbar.brandAriaLabel);
+      }
+      const topbarLogo = btnBrandCenter.querySelector("img");
+      if (topbarLogo && site.logo) {
+        setImgIfChanged(topbarLogo, site.logo, {
+          width: site.logo.topbarWidth || site.logo.width,
+          height: site.logo.topbarHeight || site.logo.height,
+        });
+      }
+    }
+
+    // Contact / Dock
+    currentWaNumber = sanitizeWaNumber(
+      contact.whatsapp?.number || DEFAULT_WA_NUMBER
+    );
+    currentWaDefaultText =
+      contact.whatsapp?.defaultMessage || welcome.waText || DEFAULT_WA_TEXT;
+
+    if (dockNav && contact.dock?.ariaLabel) {
+      dockNav.setAttribute("aria-label", contact.dock.ariaLabel);
+    }
+
+    if (dockEmergency) {
+      const showEmergency = contact.dock?.showEmergency !== false;
+      dockEmergency.hidden = !showEmergency;
+      const em = contact.emergency;
+      if (em) {
+        const telHref = sanitizePhoneHref(em.tel || em.display);
+        if (telHref) dockEmergency.setAttribute("href", telHref);
+        const strongEl = dockEmergency.querySelector(".dock-btn__copy strong");
+        const spanEl = dockEmergency.querySelector(".dock-btn__copy span");
+        if (strongEl && em.dockTitle) strongEl.textContent = em.dockTitle;
+        if (spanEl && em.display) spanEl.textContent = em.display;
+      }
+    }
+
+    if (dockWa) {
+      const showWa = contact.dock?.showWhatsapp !== false;
+      dockWa.hidden = !showWa;
+      const labelSpan = dockWa.querySelector("span");
+      if (labelSpan && contact.whatsapp?.dockLabel) {
+        labelSpan.textContent = contact.whatsapp.dockLabel;
+      }
+    }
+
+    // Barra comparativa de escritorio
+    if (desktopCompareBar) {
+      const links = site.footer?.desktopLinks;
+      if (Array.isArray(links) && links.length > 0) {
+        clearChildren(desktopCompareBar);
+        links.forEach((link, idx) => {
+          const safeHref = sanitizeUrl(link.href, "");
+          if (!safeHref) return;
+          if (desktopCompareBar.childNodes.length > 0 && idx > 0) {
+            const sep = document.createElement("span");
+            sep.setAttribute("aria-hidden", "true");
+            sep.textContent = "·";
+            desktopCompareBar.appendChild(sep);
+          }
+          const a = document.createElement("a");
+          a.setAttribute("href", safeHref);
+          if (link.external) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener noreferrer");
+          }
+          a.textContent = link.label;
+          desktopCompareBar.appendChild(a);
+        });
+        desktopCompareBar.hidden = desktopCompareBar.childNodes.length === 0;
+      } else if (Array.isArray(links)) {
+        clearChildren(desktopCompareBar);
+        desktopCompareBar.hidden = true;
+      }
+    }
+
+    // Vista inicio (in-place para preservar sentinel e IntersectionObserver)
+    if (homeSection) {
+      if (welcome.navTitle) homeSection.dataset.title = welcome.navTitle;
+      if (typeof welcome.waText === "string") {
+        homeSection.dataset.waText = interpolate(welcome.waText, data);
+      }
+
+      const heroImg = homeSection.querySelector(".welcome-photo");
+      if (heroImg && welcome.photo) {
+        setImgIfChanged(heroImg, welcome.photo);
+      }
+
+      const heroLogo = homeSection.querySelector(".welcome-logo");
+      if (heroLogo && site.logo) {
+        setImgIfChanged(heroLogo, site.logo);
+      }
+
+      const heroTitle = homeSection.querySelector(".welcome-title");
+      if (heroTitle && welcome.title) {
+        setFormattedText(heroTitle, welcome.title, data);
+      }
+
+      const homeBubbleList = homeSection.querySelector(".home-options .bubble-list");
+      if (homeBubbleList && Array.isArray(welcome.items)) {
+        if (welcome.navAriaLabel) {
+          homeBubbleList.setAttribute(
+            "aria-label",
+            interpolate(welcome.navAriaLabel, data)
+          );
+        }
+        clearChildren(homeBubbleList);
+        welcome.items.forEach((item) => {
+          homeBubbleList.appendChild(createBubbleElement(item, data));
+        });
+      }
+
+      const hubFooter = homeSection.querySelector(".hub-footer");
+      if (hubFooter && site.footer) {
+        let trustEl = hubFooter.querySelector(".hub-trust");
+        if (site.footer.hubTrust) {
+          if (!trustEl) {
+            trustEl = document.createElement("p");
+            trustEl.className = "hub-trust";
+            hubFooter.appendChild(trustEl);
+          }
+          trustEl.textContent = interpolate(site.footer.hubTrust, data);
+        }
+
+        const compareCfg = site.footer.hubCompareLink;
+        let compareEl = hubFooter.querySelector(".hub-compare-link");
+        if (compareCfg && compareCfg.visible !== false && compareCfg.label) {
+          const safeHref = sanitizeUrl(compareCfg.href, "");
+          if (safeHref) {
+            if (!compareEl) {
+              compareEl = document.createElement("a");
+              compareEl.className = "hub-compare-link";
+              hubFooter.appendChild(compareEl);
+            }
+            compareEl.setAttribute("href", safeHref);
+            compareEl.textContent = compareCfg.label;
+            compareEl.hidden = false;
+          }
+        } else if (compareEl) {
+          compareEl.hidden = true;
+        }
+      }
+    }
+
+    // Subvistas: cachear iframes de mapa para evitar recargas en preview en vivo
+    if (stage) {
+      const iframeCache = new Map();
+      stage.querySelectorAll(".location-map iframe").forEach((iframe) => {
+        const src = iframe.getAttribute("src");
+        if (src && !iframeCache.has(src)) {
+          iframeCache.set(src, iframe);
+        }
+      });
+
+      stage.querySelectorAll("section.view--sub").forEach((section) => {
+        section.remove();
+      });
+
+      data.views.forEach((viewDef) => {
+        if (!viewDef || !viewDef.id || viewDef.id === "inicio") return;
+        const section = document.createElement("section");
+        section.className = "view view--sub";
+        section.id = `view-${viewDef.id}`;
+        section.dataset.view = viewDef.id;
+        section.dataset.parent = viewDef.parent || "inicio";
+        section.dataset.title = viewDef.navTitle || viewDef.id;
+        if (typeof viewDef.waText === "string") {
+          section.dataset.waText = interpolate(viewDef.waText, data);
+        }
+        section.hidden = true;
+
+        (viewDef.blocks || []).forEach((block) => {
+          const node = renderBlock(block, data, iframeCache);
+          if (node) section.appendChild(node);
+        });
+
+        const actionStack = renderActionStack(viewDef.actions, data);
+        if (actionStack) section.appendChild(actionStack);
+
+        stage.appendChild(section);
+      });
+    }
+
+    indexViews();
+
+    // Mantener la vista actual sin reiniciar scroll ni animaciones
+    const safeViewId = views.has(currentViewId) ? currentViewId : "inicio";
+    currentViewId = safeViewId;
+    views.forEach((section, id) => {
+      section.hidden = id !== safeViewId;
+      section.classList.remove("is-entering-forward", "is-entering-back");
+    });
+
+    updateDockWhatsApp(views.get(safeViewId));
+    updateHeaderVisibility();
+  }
+
+  /* ============================================
+     NAVEGACIÓN Y ENCABEZADO DINÁMICO
+     ============================================ */
   function updateHeaderVisibility() {
     if (!topbar) return;
     if (currentViewId !== "inicio") {
@@ -44,19 +1433,32 @@
   }
 
   function updateDockWhatsApp(viewEl) {
-    if (!dockWa || !viewEl) return;
-    const msg =
-      viewEl.dataset.waText ||
-      "Hola, quisiera consultar por los servicios de Solar Servicios Sociales.";
-    dockWa.href = `${WA_BASE}${encodeURIComponent(msg)}`;
+    if (!dockWa) return;
+    const msg = viewEl?.dataset.waText || currentWaDefaultText;
+    dockWa.href = buildWaUrl(currentWaNumber, msg);
   }
 
   function resetScrollTop() {
     if (stage) stage.scrollTop = 0;
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    window.scrollTo({
+      top: 0,
+      behavior: "instant" in window ? "instant" : "auto",
+    });
   }
 
-  function navigateTo(targetId, { pushHash = true, direction = "forward", moveFocus = true } = {}) {
+  function notifyParent(message) {
+    if (!isPreviewMode || window.parent === window) return;
+    try {
+      window.parent.postMessage(message, "*");
+    } catch {
+      // Ignorar errores de mensajería si el host restringe postMessage
+    }
+  }
+
+  function navigateTo(
+    targetId,
+    { pushHash = true, direction = "forward", moveFocus = true } = {}
+  ) {
     const safeId = views.has(targetId) ? targetId : "inicio";
     const nextView = views.get(safeId);
     if (!nextView) return;
@@ -94,9 +1496,13 @@
         heading.focus({ preventScroll: true });
       }
     }
+
+    if (!isSame) {
+      notifyParent({ type: "cms:view-changed", viewId: safeId });
+    }
   }
 
-  // Botones burbuja con data-goto
+  // Botones burbuja / CTA con data-goto
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-goto]");
     if (!trigger) return;
@@ -115,7 +1521,7 @@
     });
   }
 
-  // Logo centrado del encabezado: en inicio vuelve arriba; en subvista vuelve al inicio
+  // Logo centrado del encabezado
   if (btnBrandCenter) {
     btnBrandCenter.addEventListener("click", () => {
       if (currentViewId === "inicio") {
@@ -130,7 +1536,7 @@
     });
   }
 
-  // Scroll listeners (móvil usa window, escritorio usa .app-stage)
+  // Scroll listeners
   window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
   if (stage) {
     stage.addEventListener("scroll", updateHeaderVisibility, { passive: true });
@@ -142,7 +1548,6 @@
     });
   }
 
-  // IntersectionObserver como respaldo reactivo al cruzar la marca
   if ("IntersectionObserver" in window && welcomeSentinel) {
     const observer = new IntersectionObserver(updateHeaderVisibility, {
       threshold: [0, 0.1, 1],
@@ -163,7 +1568,67 @@
     }
   });
 
-  // Inicializar según hash actual
+  // Formulario delegado "Pedir que me llamen" (funciona en estático, hidratado y preview)
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || form.id !== "callback-form") {
+      return;
+    }
+
+    e.preventDefault();
+    const nombreInput = form.querySelector("#cb-nombre");
+    const telInput = form.querySelector("#cb-telefono");
+    const motivoSelect = form.querySelector("#cb-motivo");
+    const errNombre = form.querySelector("#err-nombre");
+    const errTel = form.querySelector("#err-telefono");
+    const formStatus = form.querySelector("#form-status");
+
+    if (!nombreInput || !telInput || !errNombre || !errTel || !formStatus) {
+      return;
+    }
+
+    let valid = true;
+    errNombre.textContent = "";
+    errTel.textContent = "";
+    formStatus.hidden = true;
+
+    const nombre = nombreInput.value.trim();
+    const tel = telInput.value.trim();
+    const fieldsCfg = currentCallbackConfig?.fields || {};
+
+    if (nombre.length < 2) {
+      errNombre.textContent =
+        fieldsCfg.nameError || "Por favor escribí tu nombre y apellido.";
+      valid = false;
+    }
+
+    if (tel.replace(/\D/g, "").length < 6) {
+      errTel.textContent =
+        fieldsCfg.phoneError ||
+        "Por favor escribí un teléfono válido (mínimo 6 números).";
+      valid = false;
+    }
+
+    if (!valid) {
+      if (errNombre.textContent) nombreInput.focus();
+      else telInput.focus();
+      return;
+    }
+
+    const motivo = motivoSelect ? motivoSelect.value : "Consulta";
+    const template =
+      currentCallbackConfig?.successTemplate ||
+      '¡Listo, {{nombre}}! Registramos tu pedido sobre "{{motivo}}" para llamarte al {{telefono}}. (En la versión publicada se enviará directo a recepción.)';
+
+    formStatus.textContent = template
+      .replaceAll("{{nombre}}", nombre)
+      .replaceAll("{{motivo}}", motivo)
+      .replaceAll("{{telefono}}", tel);
+    formStatus.hidden = false;
+    form.reset();
+  });
+
+  // Inicializar inmediatamente con HTML estático (sin bloquear primer pintado)
   const initialHash = window.location.hash.replace(/^#/, "");
   const initialView = views.has(initialHash) ? initialHash : "inicio";
   navigateTo(initialView, {
@@ -172,46 +1637,129 @@
     moveFocus: false,
   });
 
-  // Formulario simple "Pedir que me llamen"
-  const form = document.getElementById("callback-form");
-  const nombreInput = document.getElementById("cb-nombre");
-  const telInput = document.getElementById("cb-telefono");
-  const motivoSelect = document.getElementById("cb-motivo");
-  const errNombre = document.getElementById("err-nombre");
-  const errTel = document.getElementById("err-telefono");
-  const formStatus = document.getElementById("form-status");
+  /* ============================================
+     MODO PREVIEW EN VIVO (?preview=1)
+     ============================================ */
+  function isLocalOrigin(origin) {
+    try {
+      const parsed = new URL(origin);
+      return (
+        parsed.protocol === "http:" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+      );
+    } catch {
+      return false;
+    }
+  }
 
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let valid = true;
-      errNombre.textContent = "";
-      errTel.textContent = "";
-      formStatus.hidden = true;
+  function isOriginAllowed(origin) {
+    if (origin === "null") return true;
+    const configured = currentContent?.site?.preview?.allowedOrigins;
+    if (Array.isArray(configured) && configured.length > 0) {
+      return configured.includes(origin) || isLocalOrigin(origin);
+    }
+    if (origin.startsWith("https://")) return true;
+    return isLocalOrigin(origin);
+  }
 
-      const nombre = nombreInput.value.trim();
-      const tel = telInput.value.trim();
+  function sendReadyMessage(targetWindow, origin) {
+    const msg = {
+      type: "cms:ready",
+      schemaVersion: currentContent?.schemaVersion || "1.0.0",
+      siteId: currentContent?.site?.id || "solar",
+      currentView: currentViewId,
+    };
+    const dest = targetWindow || window.parent;
+    if (!dest || (dest === window && !origin)) return;
+    try {
+      dest.postMessage(msg, origin && origin !== "null" ? origin : "*");
+    } catch {
+      // Ignorar si el host bloquea postMessage
+    }
+  }
 
-      if (nombre.length < 2) {
-        errNombre.textContent = "Por favor escribí tu nombre y apellido.";
-        valid = false;
-      }
-
-      if (tel.replace(/\D/g, "").length < 6) {
-        errTel.textContent = "Por favor escribí un teléfono válido (mínimo 6 números).";
-        valid = false;
-      }
-
-      if (!valid) {
-        if (errNombre.textContent) nombreInput.focus();
-        else telInput.focus();
+  if (isPreviewMode) {
+    window.addEventListener("message", (event) => {
+      if (!isOriginAllowed(event.origin)) return;
+      const msg = event.data;
+      if (!msg || typeof msg !== "object" || typeof msg.type !== "string") {
         return;
       }
 
-      const motivo = motivoSelect ? motivoSelect.value : "Consulta";
-      formStatus.textContent = `¡Listo, ${nombre}! Registramos tu pedido sobre "${motivo}" para llamarte al ${tel}. (En la versión publicada se enviará directo a recepción.)`;
-      formStatus.hidden = false;
-      form.reset();
+      const replyTarget = event.source || window.parent;
+      const replyOrigin =
+        event.origin && event.origin !== "null" ? event.origin : "*";
+
+      if (msg.type === "cms:ping") {
+        sendReadyMessage(replyTarget, replyOrigin);
+        return;
+      }
+
+      if (msg.type === "cms:update") {
+        try {
+          const payload = msg.payload || msg.content;
+          applyContent(payload);
+          replyTarget?.postMessage(
+            { type: "cms:ack", ok: true, currentView: currentViewId },
+            replyOrigin
+          );
+        } catch (err) {
+          replyTarget?.postMessage(
+            {
+              type: "cms:ack",
+              ok: false,
+              error: err instanceof Error ? err.message : String(err),
+            },
+            replyOrigin
+          );
+        }
+        return;
+      }
+
+      if (msg.type === "cms:navigate") {
+        if (typeof msg.viewId === "string" && views.has(msg.viewId)) {
+          navigateTo(msg.viewId, {
+            pushHash: false,
+            direction: "forward",
+            moveFocus: false,
+          });
+          replyTarget?.postMessage(
+            { type: "cms:ack", ok: true, currentView: currentViewId },
+            replyOrigin
+          );
+        } else {
+          replyTarget?.postMessage(
+            {
+              type: "cms:ack",
+              ok: false,
+              error: `Vista no encontrada: ${String(msg.viewId)}`,
+            },
+            replyOrigin
+          );
+        }
+      }
     });
   }
+
+  /* ============================================
+     CARGA INICIAL DESDE data/content.json
+     ============================================ */
+  async function loadContent() {
+    try {
+      const response = await fetch(CONTENT_URL, {
+        cache: isPreviewMode ? "no-store" : "no-cache",
+      });
+      if (!response.ok) return;
+      const json = await response.json();
+      applyContent(json);
+    } catch {
+      // Fallback silencioso: se conserva el HTML estático intacto
+    } finally {
+      if (isPreviewMode && window.parent !== window) {
+        sendReadyMessage(window.parent, "*");
+      }
+    }
+  }
+
+  loadContent();
 })();
