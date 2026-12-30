@@ -1,7 +1,7 @@
 {
   "$schema": "./content.schema.json",
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-30T04:46:02.754Z",
+  "updatedAt": "2026-12-30T06:01:47.254Z",
   "site": {
     "id": "solar",
     "name": "Solar Servicios Sociales",
@@ -226,6 +226,20 @@
         "summary": "Sepelio e inhumación (parcela, nicho o cremación; suma gastos en parcela propia) y atención en centro médico con coseguro.",
         "ctaLabel": "Más información",
         "whatsappMessage": "Hola, quiero más información sobre la promoción Plan Grupal para 5 personas (desde $11.800 por mes)."
+      },
+      {
+        "id": "plan-sepelio-inhumacion-individual",
+        "active": true,
+        "title": "Plan Sepelio e Inhumación",
+        "category": "Individual",
+        "peopleCount": 1,
+        "peopleLabel": "1 persona · Hasta 45 años",
+        "pricePrefix": "desde",
+        "price": "$4.300",
+        "pricePeriod": "por mes",
+        "summary": "Sepelio e inhumación con opción a elegir cremación, parcela o nicho. Suma gastos en parcela propia. Planes de pagos mensuales.",
+        "ctaLabel": "Más información",
+        "whatsappMessage": "Hola, quiero más información sobre la promoción Plan Sepelio e Inhumación individual hasta 45 años (desde $4.300 por mes)."
       }
     ]
   },
