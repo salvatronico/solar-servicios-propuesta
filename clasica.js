@@ -129,6 +129,7 @@
   const formStatus = document.getElementById("form-status");
 
   const NAME_ALLOWED_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ' .-]{2,80}$/;
+  const HAS_TWO_LETTERS_RE = /[A-Za-zÀ-ÖØ-öø-ÿ].*[A-Za-zÀ-ÖØ-öø-ÿ]/;
   const PHONE_ALLOWED_RE = /^[0-9+\-()\s]{6,22}$/;
   const EMAIL_SIMPLE_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const CTRL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
@@ -218,7 +219,12 @@
       const email = emailInput ? cleanText(emailInput.value) : "";
       const mensaje = mensajeInput ? cleanText(mensajeInput.value) : "";
 
-      if (nombre.length < 2 || nombre.length > 80 || !NAME_ALLOWED_RE.test(nombre)) {
+      if (
+        nombre.length < 2 ||
+        nombre.length > 80 ||
+        !NAME_ALLOWED_RE.test(nombre) ||
+        !HAS_TWO_LETTERS_RE.test(nombre)
+      ) {
         errNombre.textContent =
           "Por favor escribí tu nombre y apellido (solo letras, entre 2 y 80 caracteres).";
         valid = false;

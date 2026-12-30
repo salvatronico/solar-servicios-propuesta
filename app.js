@@ -159,8 +159,13 @@
   const MAX_PREVIEW_PAYLOAD_BYTES = 150000;
   const MAX_PREVIEW_VIEWS = 50;
   const NAME_ALLOWED_RE = /^[A-Za-zÀ-ÖØ-öø-ÿ' .-]{2,80}$/;
+  const HAS_TWO_LETTERS_RE = /[A-Za-zÀ-ÖØ-öø-ÿ].*[A-Za-zÀ-ÖØ-öø-ÿ]/;
   const PHONE_ALLOWED_RE = /^[0-9+\-()\s]{6,22}$/;
+  const SAFE_ID_RE = /^[a-z0-9-]{1,64}$/;
+  const EMAIL_SAFE_RE =
+    /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}$/;
   const CTRL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+  const HAS_CTRL_CHARS_RE = /[\u0000-\u001F\u007F]/;
   const COLOR_SAFE_RE =
     /^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}(?:\.\d+)?\s*,\s*\d{1,3}(?:\.\d+)?%\s*,\s*\d{1,3}(?:\.\d+)?%(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/;
   const CB_RL_KEY = "solar_cb_rl_v1";
@@ -237,6 +242,18 @@
     return hostname === "localhost" || hostname === "127.0.0.1";
   }
 
+  function isSafeId(val) {
+    return typeof val === "string" && SAFE_ID_RE.test(val.trim());
+  }
+
+  function isSafeEmail(val) {
+    if (typeof val !== "string") return false;
+    const trimmed = val.trim();
+    if (!trimmed || trimmed.length > 120) return false;
+    if (HAS_CTRL_CHARS_RE.test(trimmed)) return false;
+    return EMAIL_SAFE_RE.test(trimmed);
+  }
+
   function isSafeHref(rawUrl, options = {}) {
     const {
       allowRelative = true,
@@ -246,7 +263,7 @@
     if (typeof rawUrl !== "string") return false;
     const trimmed = rawUrl.trim();
     if (!trimmed || trimmed.length > MAX_URL_LENGTH) return false;
-    if (CTRL_CHARS_RE.test(trimmed)) return false;
+    if (HAS_CTRL_CHARS_RE.test(trimmed)) return false;
 
     const lower = trimmed.toLowerCase();
     if (
@@ -313,7 +330,8 @@
   function sanitizePhoneHref(rawTel) {
     if (typeof rawTel !== "string") return "";
     const cleaned = rawTel.replace(/[^\d+]/g, "");
-    return cleaned ? `tel:${cleaned}` : "";
+    const digits = cleaned.replace(/\D/g, "");
+    return digits.length >= 6 && digits.length <= 20 ? `tel:${cleaned}` : "";
   }
 
   function sanitizeWaNumber(rawNum) {
@@ -333,7 +351,20 @@
 
   function getByPath(obj, dotPath) {
     return dotPath.split(".").reduce((acc, key) => {
-      if (acc && typeof acc === "object" && key in acc) return acc[key];
+      if (
+        key === "__proto__" ||
+        key === "constructor" ||
+        key === "prototype"
+      ) {
+        return undefined;
+      }
+      if (
+        acc &&
+        typeof acc === "object" &&
+        Object.prototype.hasOwnProperty.call(acc, key)
+      ) {
+        return acc[key];
+      }
       return undefined;
     }, obj);
   }
@@ -513,12 +544,12 @@
       }
     } else {
       el.setAttribute("type", "button");
-      if (typeof item.openPromoId === "string" && item.openPromoId.trim()) {
+      if (isSafeId(item.openPromoId)) {
         el.setAttribute("data-open-promo-id", item.openPromoId.trim());
       } else if (item.openPromotions) {
         el.setAttribute("data-open-promotions", "true");
-      } else if (item.goto) {
-        el.setAttribute("data-goto", item.goto);
+      } else if (isSafeId(item.goto)) {
+        el.setAttribute("data-goto", item.goto.trim());
       }
     }
 
@@ -933,10 +964,11 @@
       wrap.appendChild(a);
     }
 
-    if (emailData && emailData.email) {
+    if (emailData && isSafeEmail(emailData.email)) {
+      const safeEmail = emailData.email.trim();
       const a = document.createElement("a");
       a.className = "channel-row";
-      a.setAttribute("href", `mailto:${emailData.email.trim()}`);
+      a.setAttribute("href", `mailto:${safeEmail}`);
 
       const label = document.createElement("span");
       label.className = "channel-row__label";
@@ -947,7 +979,7 @@
 
       const value = document.createElement("span");
       value.className = "channel-row__value";
-      value.textContent = emailData.email;
+      value.textContent = safeEmail;
 
       a.appendChild(label);
       a.appendChild(value);
@@ -1225,7 +1257,9 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `cta-btn cta-btn--${style}`;
-        if (action.target) btn.setAttribute("data-goto", action.target);
+        if (isSafeId(action.target)) {
+          btn.setAttribute("data-goto", action.target.trim());
+        }
         const span = document.createElement("span");
         span.textContent = labelText;
         btn.appendChild(span);
@@ -1536,13 +1570,16 @@
       });
 
       data.views.forEach((viewDef) => {
-        if (!viewDef || !viewDef.id || viewDef.id === "inicio") return;
+        if (!viewDef || !isSafeId(viewDef.id) || viewDef.id === "inicio") return;
+        const viewId = viewDef.id.trim();
         const section = document.createElement("section");
         section.className = "view view--sub";
-        section.id = `view-${viewDef.id}`;
-        section.dataset.view = viewDef.id;
-        section.dataset.parent = viewDef.parent || "inicio";
-        section.dataset.title = viewDef.navTitle || viewDef.id;
+        section.id = `view-${viewId}`;
+        section.dataset.view = viewId;
+        section.dataset.parent = isSafeId(viewDef.parent)
+          ? viewDef.parent.trim()
+          : "inicio";
+        section.dataset.title = viewDef.navTitle || viewId;
         if (typeof viewDef.waText === "string") {
           section.dataset.waText = interpolate(viewDef.waText, data);
         }
@@ -1647,7 +1684,9 @@
     items.forEach((promo) => {
       const card = document.createElement("article");
       card.className = "promo-card";
-      if (promo.id) card.setAttribute("data-promo-id", promo.id);
+      if (isSafeId(promo.id)) {
+        card.setAttribute("data-promo-id", promo.id.trim());
+      }
 
       const meta = document.createElement("div");
       meta.className = "promo-card__meta";
@@ -2113,7 +2152,12 @@
     const telDigits = tel.replace(/\D/g, "");
     const fieldsCfg = currentCallbackConfig?.fields || {};
 
-    if (nombre.length < 2 || nombre.length > 80 || !NAME_ALLOWED_RE.test(nombre)) {
+    if (
+      nombre.length < 2 ||
+      nombre.length > 80 ||
+      !NAME_ALLOWED_RE.test(nombre) ||
+      !HAS_TWO_LETTERS_RE.test(nombre)
+    ) {
       errNombre.textContent =
         fieldsCfg.nameError ||
         "Por favor escribí tu nombre y apellido (solo letras, entre 2 y 80 caracteres).";
@@ -2245,6 +2289,24 @@
     if (!Array.isArray(payload.views) || payload.views.length > MAX_PREVIEW_VIEWS) {
       return false;
     }
+    if (
+      Array.isArray(payload.welcome.items) &&
+      payload.welcome.items.length > 30
+    ) {
+      return false;
+    }
+    if (
+      payload.promotions &&
+      Array.isArray(payload.promotions.items) &&
+      payload.promotions.items.length > 30
+    ) {
+      return false;
+    }
+    for (const v of payload.views) {
+      if (!v || typeof v !== "object") return false;
+      if (Array.isArray(v.blocks) && v.blocks.length > 30) return false;
+      if (Array.isArray(v.actions) && v.actions.length > 12) return false;
+    }
     return true;
   }
 
@@ -2325,6 +2387,7 @@
 
   if (isPreviewMode) {
     window.addEventListener("message", (event) => {
+      if (window.parent === window || event.source !== window.parent) return;
       if (!isOriginAllowed(event.origin)) return;
       const msg = event.data;
       if (!msg || typeof msg !== "object" || typeof msg.type !== "string") {
@@ -2392,10 +2455,7 @@
       }
 
       if (msg.type === "cms:open-promotions") {
-        const promoId =
-          typeof msg.promoId === "string" && /^[a-z0-9-]+$/.test(msg.promoId)
-            ? msg.promoId
-            : null;
+        const promoId = isSafeId(msg.promoId) ? msg.promoId.trim() : null;
         openPromotionsModal(promoId);
         replyTarget?.postMessage(
           { type: "cms:ack", ok: true, currentView: currentViewId },

@@ -33,7 +33,7 @@ function setSecurityHeaders(res, isPreviewRequest) {
       "script-src 'self'",
       "style-src 'self' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: https:",
+      "img-src 'self' https:",
       "frame-src https://maps.google.com https://www.google.com",
       "connect-src 'self'",
       "object-src 'none'",
@@ -44,17 +44,25 @@ function setSecurityHeaders(res, isPreviewRequest) {
   );
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   res.setHeader(
     "Permissions-Policy",
     "camera=(), microphone=(), geolocation=(), payment=()"
   );
   if (!isPreviewRequest) {
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   }
 }
 
 const server = http.createServer((req, res) => {
   const rawUrl = req.url || "/";
+  if (rawUrl.length > 2048) {
+    setSecurityHeaders(res, false);
+    res.writeHead(414, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("URI Too Long");
+    return;
+  }
   const [rawPath, rawQuery = ""] = rawUrl.split("?");
   const queryParams = new URLSearchParams(rawQuery);
   const isPreview =
@@ -68,6 +76,16 @@ const server = http.createServer((req, res) => {
       Allow: "GET, HEAD",
     });
     res.end("Method Not Allowed");
+    return;
+  }
+
+  if (
+    rawPath.includes("\\") ||
+    /%2e|%2f|%5c/i.test(rawPath) ||
+    /[\u0000-\u001F\u007F]/.test(rawPath)
+  ) {
+    res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Bad Request");
     return;
   }
 
@@ -112,10 +130,17 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, {
+    const isContentJson = rel.replace(/\\/g, "/") === "data/content.json";
+    const headers = {
       "Content-Type": MIME[ext] || "application/octet-stream",
       "Content-Length": stats.size,
-    });
+    };
+    if (isContentJson) {
+      headers["Cache-Control"] = "no-store";
+    } else if (ext === ".html" || ext === ".js" || ext === ".css") {
+      headers["Cache-Control"] = "no-cache";
+    }
+    res.writeHead(200, headers);
 
     if (req.method === "HEAD") {
       res.end();

@@ -2,4 +2,8 @@
 Thumbs.db
 *.log
 *.tmp
+*.bak
+*.orig
+.env
+.env.*
 node_modules/

@@ -150,6 +150,17 @@ for (const file of htmlFiles) {
     !/frame-ancestors/i.test(csp);
   record(`CSP estricta en ${file}`, cspOk, cspOk ? "" : "CSP faltante o insegura en <meta>");
 
+  const cspDirectivesOk =
+    /object-src\s+'none'/i.test(csp) &&
+    /base-uri\s+'self'/i.test(csp) &&
+    /form-action\s+'self'/i.test(csp) &&
+    !/img-src[^;]*\bdata:/i.test(csp);
+  record(
+    `Directivas CSP endurecidas en ${file}`,
+    cspDirectivesOk,
+    cspDirectivesOk ? "" : "Falta object-src/base-uri/form-action o img-src permite data:"
+  );
+
   const refOk = /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin"/i.test(html);
   record(`Referrer-Policy en ${file}`, refOk, refOk ? "" : "Falta meta referrer");
 
@@ -229,6 +240,17 @@ if (exists("app.js")) {
     !allowsNull && !allowsAnyHttps && !hasWildcardPost,
     `allowsNull=${allowsNull}, allowsAnyHttps=${allowsAnyHttps}, wildcard=${hasWildcardPost}`
   );
+
+  const hasParentCheck = /event\.source\s*!==\s*window\.parent/.test(appJs);
+  const hasOwnProp = /Object\.prototype\.hasOwnProperty\.call/.test(appJs);
+  const hasSafeId = /SAFE_ID_RE/.test(appJs);
+  const hasEmailRe = /EMAIL_SAFE_RE/.test(appJs);
+  const hasNonGlobalCtrl = /const\s+HAS_CTRL_CHARS_RE\s*=\s*\/\[[^\]]+\]\/;/.test(appJs);
+  record(
+    "Controles cliente endurecidos en app.js",
+    hasParentCheck && hasOwnProp && hasSafeId && hasEmailRe && hasNonGlobalCtrl,
+    `parent=${hasParentCheck}, hasOwn=${hasOwnProp}, safeId=${hasSafeId}, email=${hasEmailRe}, ctrl=${hasNonGlobalCtrl}`
+  );
 }
 
 // 6. Sin secretos/tokens filtrados en el repo
@@ -274,8 +296,31 @@ if (exists("server.mjs")) {
     /path\.relative/.test(srv) &&
     /startsWith\("\."\)/.test(srv) &&
     /405/.test(srv) &&
-    /X-Content-Type-Options/.test(srv);
-  record("Hardening de server.mjs", srvOk, srvOk ? "" : "Faltan controles CWE-22/dotfiles/405/headers");
+    /X-Content-Type-Options/.test(srv) &&
+    /127\.0\.0\.1/.test(srv) &&
+    /414/.test(srv) &&
+    /Cross-Origin-Resource-Policy/.test(srv) &&
+    /%2e/.test(srv) &&
+    /includes\("\\\\"\)/.test(srv);
+  record("Hardening de server.mjs", srvOk, srvOk ? "" : "Faltan controles CWE-22/dotfiles/405/414/CORP/%2e/headers");
+}
+
+// 9. Sin archivos huérfanos en assets/
+if (exists("assets")) {
+  const activeRefs = ["index.html", "clasica.html", "styles.css", "clasica.css", "app.js", "clasica.js", "data/content.json"]
+    .filter(exists)
+    .map((f) => read(f))
+    .join("\n");
+  const assetFiles = walkFiles(path.join(ROOT, "assets"));
+  const orphans = assetFiles.filter((rel) => {
+    const posix = rel.replace(/\\/g, "/");
+    return !activeRefs.includes(posix);
+  });
+  record(
+    "Sin archivos huérfanos en assets/",
+    orphans.length === 0,
+    orphans.length ? orphans.join(", ") : `${assetFiles.length} en uso`
+  );
 }
 
 validateContentSchema();
