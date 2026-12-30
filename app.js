@@ -102,6 +102,26 @@
         },
       },
     ],
+    users: [
+      { tag: "circle", attrs: { cx: "9", cy: "8", r: "3" } },
+      { tag: "path", attrs: { d: "M3 19a6 6 0 0112 0" } },
+      { tag: "circle", attrs: { cx: "17", cy: "9", r: "2.5" } },
+      { tag: "path", attrs: { d: "M16 19a5 5 0 015-4.9" } },
+    ],
+    sparkles: [
+      {
+        tag: "path",
+        attrs: {
+          d: "M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z",
+        },
+      },
+      {
+        tag: "path",
+        attrs: {
+          d: "M19 16l.8 2 .8.8-.8.8-.8 2-.8-2-.8-.8.8-.8.8-2z",
+        },
+      },
+    ],
     "chevron-right": [{ tag: "path", attrs: { d: "M9 18l6-6-6-6" } }],
   };
 
@@ -113,6 +133,7 @@
     "neutral",
     "red",
   ]);
+  const VALID_BADGE_TONES = new Set(["blue", "green", "urgent", "neutral"]);
   const VALID_CHIP_TONES = new Set(["default", "urgent", "blue"]);
   const VALID_CTA_STYLES = new Set(["primary", "urgent", "whatsapp", "soft"]);
 
@@ -162,6 +183,12 @@
   const dockNav = document.querySelector(".app-dock");
   const dockEmergency = document.querySelector(".app-dock .dock-btn--urgent");
   const dockWa = document.getElementById("dock-whatsapp");
+  const dockPromotions = document.getElementById("dock-promotions");
+  const promoBackdrop = document.getElementById("promo-modal-backdrop");
+  const promoCloseBtn = document.getElementById("promo-modal-close");
+  const promoTitleEl = document.getElementById("promo-modal-title");
+  const promoSubtitleEl = document.querySelector(".promo-modal__subtitle");
+  const promoListEl = document.getElementById("promo-modal-list");
   const desktopCompareBar = document.querySelector(".desktop-compare-bar");
   const homeSection = document.getElementById("view-inicio");
   const welcomeLogo = document.querySelector(".welcome-logo");
@@ -170,6 +197,8 @@
 
   const views = new Map();
   let currentContent = null;
+  let currentPromotions = [];
+  let lastPromoTrigger = null;
   let currentWaNumber = DEFAULT_WA_NUMBER;
   let currentWaDefaultText = DEFAULT_WA_TEXT;
   let currentCallbackConfig = null;
@@ -423,8 +452,47 @@
     return span;
   }
 
+  function createPeopleIcon(count) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    const shapes =
+      Number(count) > 1
+        ? [
+            { tag: "circle", attrs: { cx: "9", cy: "8", r: "3" } },
+            { tag: "path", attrs: { d: "M3 19a6 6 0 0112 0" } },
+            { tag: "circle", attrs: { cx: "17", cy: "9", r: "2.5" } },
+            { tag: "path", attrs: { d: "M16 19a5 5 0 015-4.9" } },
+          ]
+        : [
+            { tag: "circle", attrs: { cx: "12", cy: "8", r: "3.5" } },
+            { tag: "path", attrs: { d: "M5 20a7 7 0 0114 0" } },
+          ];
+
+    shapes.forEach((def) => {
+      const node = document.createElementNS(SVG_NS, def.tag);
+      Object.entries(def.attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      svg.appendChild(node);
+    });
+    return svg;
+  }
+
   function createBubbleElement(item, content) {
-    const isLink = !item.goto && typeof item.href === "string" && item.href.trim();
+    const opensPromo =
+      Boolean(item.openPromotions) ||
+      (typeof item.openPromoId === "string" && item.openPromoId.trim().length > 0);
+    const isLink =
+      !opensPromo &&
+      !item.goto &&
+      typeof item.href === "string" &&
+      item.href.trim();
     const el = document.createElement(isLink ? "a" : "button");
     el.className = item.urgent ? "bubble-btn bubble-btn--urgent" : "bubble-btn";
 
@@ -437,7 +505,11 @@
       }
     } else {
       el.setAttribute("type", "button");
-      if (item.goto) {
+      if (typeof item.openPromoId === "string" && item.openPromoId.trim()) {
+        el.setAttribute("data-open-promo-id", item.openPromoId.trim());
+      } else if (item.openPromotions) {
+        el.setAttribute("data-open-promotions", "true");
+      } else if (item.goto) {
         el.setAttribute("data-goto", item.goto);
       }
     }
@@ -453,7 +525,25 @@
     const copy = document.createElement("span");
     copy.className = "bubble-copy";
 
-    if (item.badge) {
+    if (Array.isArray(item.badges) && item.badges.length > 0) {
+      const badgesWrap = document.createElement("span");
+      badgesWrap.className = "bubble-badges";
+      item.badges.forEach((badgeDef) => {
+        if (!badgeDef || typeof badgeDef.text !== "string" || !badgeDef.text.trim()) {
+          return;
+        }
+        const tone = VALID_BADGE_TONES.has(badgeDef.tone)
+          ? badgeDef.tone
+          : "blue";
+        const badge = document.createElement("span");
+        badge.className = `bubble-badge bubble-badge--${tone}`;
+        badge.textContent = interpolate(badgeDef.text, content);
+        badgesWrap.appendChild(badge);
+      });
+      if (badgesWrap.childNodes.length > 0) {
+        copy.appendChild(badgesWrap);
+      }
+    } else if (item.badge) {
       const badge = document.createElement("span");
       badge.className = "bubble-badge";
       badge.textContent = interpolate(item.badge, content);
@@ -1448,6 +1538,8 @@
         if (typeof viewDef.waText === "string") {
           section.dataset.waText = interpolate(viewDef.waText, data);
         }
+        section.dataset.dockMode =
+          viewDef.dockMode === "promotions" ? "promotions" : "default";
         section.hidden = true;
 
         (viewDef.blocks || []).forEach((block) => {
@@ -1472,8 +1564,224 @@
       section.classList.remove("is-entering-forward", "is-entering-back");
     });
 
+    renderPromotionsModal(data);
     updateDockWhatsApp(views.get(safeViewId));
+    updateDockMode(views.get(safeViewId), { animate: false });
     updateHeaderVisibility();
+  }
+
+  /* ============================================
+     PROMOCIONES (BOTÓN ANCHO COMPLETO + MODAL)
+     ============================================ */
+  function getActivePromotions(content) {
+    const cfg = content?.promotions;
+    if (!cfg || cfg.enabled === false || !Array.isArray(cfg.items)) {
+      return [];
+    }
+    return cfg.items.filter((item) => item && item.active !== false);
+  }
+
+  function renderPromotionsModal(content) {
+    const cfg = content?.promotions || {};
+    const items = getActivePromotions(content);
+    currentPromotions = items;
+
+    if (dockPromotions) {
+      const labelEl = dockPromotions.querySelector(".dock-promo-label");
+      const countEl = dockPromotions.querySelector(".dock-promo-count");
+      if (labelEl) {
+        labelEl.textContent = interpolate(cfg.buttonLabel || "Promociones", content);
+      }
+      if (countEl) {
+        countEl.textContent = String(items.length);
+        countEl.hidden = items.length === 0;
+      }
+    }
+
+    if (promoTitleEl) {
+      promoTitleEl.textContent = interpolate(
+        cfg.modalTitle || "Promociones activas",
+        content
+      );
+    }
+    if (promoSubtitleEl) {
+      promoSubtitleEl.textContent = interpolate(
+        cfg.modalSubtitle || "Elegí un plan y consultá por WhatsApp con un asesor.",
+        content
+      );
+    }
+
+    if (!promoListEl) return;
+    clearChildren(promoListEl);
+
+    if (items.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "promo-card__summary";
+      empty.textContent = "No hay promociones activas en este momento.";
+      promoListEl.appendChild(empty);
+      return;
+    }
+
+    const defaultCta = cfg.defaultCtaLabel || "Más información";
+    const categoryClassMap = {
+      Individual: "promo-cat--individual",
+      Grupal: "promo-cat--grupal",
+      Familiar: "promo-cat--familiar",
+    };
+
+    items.forEach((promo) => {
+      const card = document.createElement("article");
+      card.className = "promo-card";
+      if (promo.id) card.setAttribute("data-promo-id", promo.id);
+
+      const meta = document.createElement("div");
+      meta.className = "promo-card__meta";
+
+      const cat = document.createElement("span");
+      const catKey =
+        promo.category in categoryClassMap ? promo.category : "Individual";
+      cat.className = `promo-cat ${categoryClassMap[catKey]}`;
+      cat.textContent = catKey;
+
+      const people = document.createElement("span");
+      people.className = "promo-people";
+      people.appendChild(createPeopleIcon(promo.peopleCount));
+      const peopleText = document.createElement("span");
+      const fallbackPeople =
+        Number(promo.peopleCount) === 1
+          ? "1 persona"
+          : `${Number(promo.peopleCount) || 1} personas`;
+      peopleText.textContent = interpolate(
+        promo.peopleLabel || fallbackPeople,
+        content
+      );
+      people.appendChild(peopleText);
+
+      meta.appendChild(cat);
+      meta.appendChild(people);
+
+      const title = document.createElement("h3");
+      title.className = "promo-card__title";
+      title.textContent = interpolate(promo.title, content);
+
+      const summary = document.createElement("p");
+      summary.className = "promo-card__summary";
+      summary.textContent = interpolate(promo.summary, content);
+
+      const footer = document.createElement("div");
+      footer.className = "promo-card__footer";
+
+      const priceWrap = document.createElement("div");
+      priceWrap.className = "promo-price";
+      if (promo.pricePrefix) {
+        const prefix = document.createElement("span");
+        prefix.className = "promo-price__prefix";
+        prefix.textContent = interpolate(promo.pricePrefix, content);
+        priceWrap.appendChild(prefix);
+      }
+      const amount = document.createElement("strong");
+      amount.className = "promo-price__amount";
+      amount.textContent = interpolate(promo.price, content);
+      priceWrap.appendChild(amount);
+      if (promo.pricePeriod) {
+        const period = document.createElement("span");
+        period.className = "promo-price__period";
+        period.textContent = interpolate(promo.pricePeriod, content);
+        priceWrap.appendChild(period);
+      }
+
+      const waMessage = promo.whatsappMessage
+        ? interpolate(promo.whatsappMessage, content)
+        : `Hola, quiero más información sobre la promoción ${promo.title}.`;
+      const cta = document.createElement("a");
+      cta.className = "promo-card__cta";
+      cta.setAttribute("href", buildWaUrl(currentWaNumber, waMessage));
+      cta.setAttribute("target", "_blank");
+      cta.setAttribute("rel", "noopener noreferrer");
+      cta.textContent = interpolate(promo.ctaLabel || defaultCta, content);
+
+      footer.appendChild(priceWrap);
+      footer.appendChild(cta);
+
+      card.appendChild(meta);
+      card.appendChild(title);
+      card.appendChild(summary);
+      card.appendChild(footer);
+      promoListEl.appendChild(card);
+    });
+  }
+
+  function updateDockMode(viewEl, { animate = false } = {}) {
+    if (!dockNav) return;
+    const requestedPromo = viewEl?.dataset.dockMode === "promotions";
+    const hasPromos =
+      currentPromotions.length > 0 ||
+      Boolean(promoListEl && promoListEl.querySelector(".promo-card"));
+    const usePromoDock = Boolean(requestedPromo && dockPromotions && hasPromos);
+    const prevMode = dockNav.dataset.mode || "default";
+    dockNav.dataset.mode = usePromoDock ? "promotions" : "default";
+
+    if (usePromoDock) {
+      if (dockEmergency) dockEmergency.hidden = true;
+      if (dockWa) dockWa.hidden = true;
+      dockPromotions.hidden = false;
+      if (animate || prevMode !== "promotions") {
+        dockPromotions.classList.remove("is-entering");
+        void dockPromotions.offsetWidth;
+        dockPromotions.classList.add("is-entering");
+      }
+    } else {
+      const dockCfg = currentContent?.contact?.dock;
+      if (dockEmergency) {
+        dockEmergency.hidden = dockCfg?.showEmergency === false;
+      }
+      if (dockWa) {
+        dockWa.hidden = dockCfg?.showWhatsapp === false;
+      }
+      if (dockPromotions) {
+        dockPromotions.hidden = true;
+        dockPromotions.classList.remove("is-entering");
+      }
+    }
+  }
+
+  function openPromotionsModal(highlightPromoId = null, triggerEl = null) {
+    if (!promoBackdrop) return;
+    lastPromoTrigger = triggerEl || document.activeElement;
+    promoBackdrop.hidden = false;
+
+    let targetCard = null;
+    if (promoListEl) {
+      promoListEl.querySelectorAll(".promo-card").forEach((card) => {
+        const match =
+          typeof highlightPromoId === "string" &&
+          highlightPromoId.length > 0 &&
+          card.getAttribute("data-promo-id") === highlightPromoId;
+        card.classList.toggle("promo-card--featured", match);
+        if (match) targetCard = card;
+      });
+    }
+
+    if (promoCloseBtn) {
+      promoCloseBtn.focus({ preventScroll: true });
+    }
+    if (targetCard && typeof targetCard.scrollIntoView === "function") {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function closePromotionsModal({ restoreFocus = true } = {}) {
+    if (!promoBackdrop || promoBackdrop.hidden) return;
+    promoBackdrop.hidden = true;
+    if (promoListEl) {
+      promoListEl.querySelectorAll(".promo-card--featured").forEach((c) => {
+        c.classList.remove("promo-card--featured");
+      });
+    }
+    if (restoreFocus && lastPromoTrigger && typeof lastPromoTrigger.focus === "function") {
+      lastPromoTrigger.focus({ preventScroll: true });
+    }
+    lastPromoTrigger = null;
   }
 
   /* ============================================
@@ -1552,7 +1860,9 @@
     }
 
     currentViewId = safeId;
+    closePromotionsModal({ restoreFocus: false });
     updateDockWhatsApp(nextView);
+    updateDockMode(nextView, { animate: !isSame });
     resetScrollTop();
     updateHeaderVisibility();
 
@@ -1575,13 +1885,54 @@
     }
   }
 
-  // Botones burbuja / CTA con data-goto
+  // Botones burbuja / CTA con data-goto o disparadores de Promociones
   document.addEventListener("click", (e) => {
+    const promoIdTrigger = e.target.closest("[data-open-promo-id]");
+    if (promoIdTrigger) {
+      openPromotionsModal(
+        promoIdTrigger.getAttribute("data-open-promo-id"),
+        promoIdTrigger
+      );
+      return;
+    }
+
+    const promoTrigger = e.target.closest("[data-open-promotions]");
+    if (promoTrigger) {
+      openPromotionsModal(null, promoTrigger);
+      return;
+    }
+
     const trigger = e.target.closest("[data-goto]");
     if (!trigger) return;
     const target = trigger.getAttribute("data-goto");
     if (target) {
       navigateTo(target, { pushHash: true, direction: "forward" });
+    }
+  });
+
+  if (dockPromotions) {
+    dockPromotions.addEventListener("click", () => {
+      openPromotionsModal(null, dockPromotions);
+    });
+  }
+
+  if (promoCloseBtn) {
+    promoCloseBtn.addEventListener("click", () => {
+      closePromotionsModal();
+    });
+  }
+
+  if (promoBackdrop) {
+    promoBackdrop.addEventListener("click", (e) => {
+      if (e.target === promoBackdrop) {
+        closePromotionsModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && promoBackdrop && !promoBackdrop.hidden) {
+      closePromotionsModal();
     }
   });
 
@@ -1976,6 +2327,28 @@
             replyOrigin
           );
         }
+        return;
+      }
+
+      if (msg.type === "cms:open-promotions") {
+        const promoId =
+          typeof msg.promoId === "string" && /^[a-z0-9-]+$/.test(msg.promoId)
+            ? msg.promoId
+            : null;
+        openPromotionsModal(promoId);
+        replyTarget?.postMessage(
+          { type: "cms:ack", ok: true, currentView: currentViewId },
+          replyOrigin
+        );
+        return;
+      }
+
+      if (msg.type === "cms:close-promotions") {
+        closePromotionsModal({ restoreFocus: false });
+        replyTarget?.postMessage(
+          { type: "cms:ack", ok: true, currentView: currentViewId },
+          replyOrigin
+        );
       }
     });
   }

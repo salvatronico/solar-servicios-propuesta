@@ -1,7 +1,7 @@
 {
   "$schema": "./content.schema.json",
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-29T12:45:00-03:00",
+  "schemaVersion": "1.1.0",
+  "updatedAt": "2026-12-30T00:55:00-03:00",
   "site": {
     "id": "solar",
     "name": "Solar Servicios Sociales",
@@ -141,6 +141,30 @@
         "desc": "Siniestros 24 hs, contratar ya, salas y cremación"
       },
       {
+        "goto": "afiliarme",
+        "icon": "message",
+        "iconTone": "blue-vivid",
+        "badges": [
+          {
+            "text": "Planes a medida",
+            "tone": "blue"
+          },
+          {
+            "text": "Promociones activas",
+            "tone": "green"
+          }
+        ],
+        "title": "Afiliarme",
+        "desc": "Planes individuales, grupales y familiares con un asesor"
+      },
+      {
+        "goto": "pagos",
+        "icon": "credit-card",
+        "iconTone": "blue-brand",
+        "title": "Pagar mi cuota",
+        "desc": "Ingresá al portal online con tu DNI"
+      },
+      {
         "goto": "salud",
         "icon": "medical-cross",
         "iconTone": "blue-sky",
@@ -155,26 +179,48 @@
         "desc": "Vida, salud, trasplante, accidentes y cotización"
       },
       {
-        "goto": "afiliarme",
-        "icon": "message",
-        "iconTone": "blue-vivid",
-        "badge": "Planes a medida",
-        "title": "Afiliarme",
-        "desc": "Planes individuales, grupales y familiares con un asesor"
-      },
-      {
-        "goto": "pagos",
-        "icon": "credit-card",
-        "iconTone": "blue-brand",
-        "title": "Pagar mi cuota",
-        "desc": "Ingresá al portal online con tu DNI"
-      },
-      {
         "goto": "contacto",
         "icon": "map-pin",
         "iconTone": "neutral",
         "title": "Contacto y Consultas",
         "desc": "Consultas, reclamos, teléfonos y oficina en Córdoba"
+      }
+    ]
+  },
+  "promotions": {
+    "enabled": true,
+    "buttonLabel": "Promociones",
+    "modalTitle": "Promociones activas",
+    "modalSubtitle": "Elegí un plan y consultá por WhatsApp con un asesor.",
+    "defaultCtaLabel": "Más información",
+    "items": [
+      {
+        "id": "plan-seguro-de-vida",
+        "active": true,
+        "title": "Plan Seguro de Vida",
+        "category": "Individual",
+        "peopleCount": 1,
+        "peopleLabel": "1 persona · Hasta 64 años",
+        "pricePrefix": "desde",
+        "price": "$7.400",
+        "pricePeriod": "por mes",
+        "summary": "Capital asegurado de $2.000.000. Ingreso hasta 64 años, sin límite de permanencia.",
+        "ctaLabel": "Más información",
+        "whatsappMessage": "Hola, quiero más información sobre la promoción Plan Seguro de Vida (desde $7.400 por mes)."
+      },
+      {
+        "id": "plan-grupal-5",
+        "active": true,
+        "title": "Plan Grupal",
+        "category": "Grupal",
+        "peopleCount": 5,
+        "peopleLabel": "5 personas · Hasta 60 años",
+        "pricePrefix": "desde",
+        "price": "$11.800",
+        "pricePeriod": "por mes",
+        "summary": "Sepelio e inhumación (parcela, nicho o cremación; suma gastos en parcela propia) y atención en centro médico con coseguro.",
+        "ctaLabel": "Más información",
+        "whatsappMessage": "Hola, quiero más información sobre la promoción Plan Grupal para 5 personas (desde $11.800 por mes)."
       }
     ]
   },
@@ -833,6 +879,7 @@
       "parent": "inicio",
       "navTitle": "Afiliarme",
       "waText": "Hola, quiero afiliarme a Solar Servicios Sociales y hablar con un asesor especializado.",
+      "dockMode": "promotions",
       "blocks": [
         {
           "type": "intro",

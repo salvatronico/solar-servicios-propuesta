@@ -21,7 +21,7 @@
     "schemaVersion": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "Versión semántica del esquema (ej. 1.0.0)."
+      "description": "Versión semántica del esquema (ej. 1.1.0)."
     },
     "updatedAt": {
       "type": "string",
@@ -38,6 +38,9 @@
     },
     "welcome": {
       "$ref": "#/$defs/welcome"
+    },
+    "promotions": {
+      "$ref": "#/$defs/promotionsConfig"
     },
     "views": {
       "type": "array",
@@ -89,8 +92,112 @@
         "paw",
         "pulse",
         "tag",
-        "message"
+        "message",
+        "users",
+        "sparkles"
       ]
+    },
+    "badgeTone": {
+      "type": "string",
+      "description": "Tono visual de las etiquetas (.bubble-badge).",
+      "enum": ["blue", "green", "urgent", "neutral"]
+    },
+    "bubbleBadge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "description": "Etiqueta individual dentro de un botón burbuja.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tone": {
+          "$ref": "#/$defs/badgeTone"
+        }
+      }
+    },
+    "promotionItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "peopleCount", "price", "summary"],
+      "description": "Tarjeta de promoción / plan destacado en la ventana flotante de Promociones.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "ID único de la promoción (permite vincular botones del inicio con openPromoId)."
+        },
+        "active": {
+          "type": "boolean",
+          "default": true
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Individual", "Grupal", "Familiar"]
+        },
+        "peopleCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peopleLabel": {
+          "type": "string"
+        },
+        "pricePrefix": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pricePeriod": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ctaLabel": {
+          "type": "string"
+        },
+        "whatsappMessage": {
+          "type": "string"
+        }
+      }
+    },
+    "promotionsConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items"],
+      "description": "Configuración de la barra y ventana flotante de Promociones.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "buttonLabel": {
+          "type": "string"
+        },
+        "modalTitle": {
+          "type": "string"
+        },
+        "modalSubtitle": {
+          "type": "string"
+        },
+        "defaultCtaLabel": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/promotionItem"
+          }
+        }
+      }
     },
     "iconTone": {
       "type": "string",
@@ -151,6 +258,23 @@
         "badge": {
           "type": "string",
           "description": "Etiqueta opcional sobre el título (ej. 'Nuevo servicio')."
+        },
+        "badges": {
+          "type": "array",
+          "description": "Múltiples etiquetas opcionales sobre el título (ej. 'Planes a medida' + 'Promociones activas').",
+          "items": {
+            "$ref": "#/$defs/bubbleBadge"
+          }
+        },
+        "openPromotions": {
+          "type": "boolean",
+          "default": false,
+          "description": "Si es true, abre directamente la ventana flotante de Promociones."
+        },
+        "openPromoId": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Si se especifica, abre la ventana flotante de Promociones destacando esa promoción por ID."
         },
         "title": {
           "type": "string",
@@ -815,6 +939,12 @@
         "waText": {
           "type": "string",
           "description": "Mensaje prearmado de WhatsApp para el dock flotante cuando esta vista está activa."
+        },
+        "dockMode": {
+          "type": "string",
+          "enum": ["default", "promotions"],
+          "default": "default",
+          "description": "Controla el modo de la barra inferior flotante (normal o botón de ancho completo 'Promociones')."
         },
         "blocks": {
           "type": "array",
