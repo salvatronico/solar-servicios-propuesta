@@ -197,6 +197,8 @@
 
   const views = new Map();
   let currentContent = null;
+  let baseContent = null;
+  const staticDockModes = new Map();
   let currentPromotions = [];
   let lastPromoTrigger = null;
   let currentWaNumber = DEFAULT_WA_NUMBER;
@@ -214,6 +216,12 @@
   }
 
   indexViews();
+
+  views.forEach((section, id) => {
+    if (section.dataset.dockMode) {
+      staticDockModes.set(id, section.dataset.dockMode);
+    }
+  });
 
   /* ============================================
      UTILIDADES SEGURAS (DOM SIN innerHTML)
@@ -1582,6 +1590,13 @@
   }
 
   function renderPromotionsModal(content) {
+    if (
+      content?.promotions === undefined &&
+      promoListEl &&
+      promoListEl.querySelector(".promo-card")
+    ) {
+      return;
+    }
     const cfg = content?.promotions || {};
     const items = getActivePromotions(content);
     currentPromotions = items;
@@ -2248,6 +2263,66 @@
     }
   }
 
+  function normalizePreviewPayload(payload) {
+    const normalized = { ...payload };
+    // Evitar que un preview altere la lista blanca de orígenes en memoria
+    if (payload.site && typeof payload.site === "object") {
+      normalized.site = {
+        ...payload.site,
+        preview: {
+          allowedOrigins: Array.isArray(lockedAllowedOrigins)
+            ? [...lockedAllowedOrigins]
+            : [],
+        },
+      };
+    }
+
+    const isLegacyPayload = payload.promotions === undefined;
+    if (isLegacyPayload && baseContent?.promotions) {
+      normalized.promotions = baseContent.promotions;
+    }
+
+    if (Array.isArray(payload.views)) {
+      normalized.views = payload.views.map((v) => {
+        if (!v || typeof v !== "object" || v.dockMode !== undefined) return v;
+        const fallbackDock =
+          baseContent?.views?.find((bv) => bv && bv.id === v.id)?.dockMode ||
+          staticDockModes.get(v.id);
+        return fallbackDock ? { ...v, dockMode: fallbackDock } : v;
+      });
+    }
+
+    if (
+      isLegacyPayload &&
+      Array.isArray(payload.welcome?.items) &&
+      Array.isArray(baseContent?.welcome?.items)
+    ) {
+      normalized.welcome = {
+        ...payload.welcome,
+        items: payload.welcome.items.map((item) => {
+          if (
+            !item ||
+            typeof item !== "object" ||
+            !item.goto ||
+            item.badges !== undefined ||
+            item.badge !== undefined
+          ) {
+            return item;
+          }
+          const baseItem = baseContent.welcome.items.find(
+            (bi) => bi && bi.goto === item.goto
+          );
+          if (baseItem && Array.isArray(baseItem.badges)) {
+            return { ...item, badges: baseItem.badges };
+          }
+          return item;
+        }),
+      };
+    }
+
+    return normalized;
+  }
+
   if (isPreviewMode) {
     window.addEventListener("message", (event) => {
       if (!isOriginAllowed(event.origin)) return;
@@ -2273,21 +2348,7 @@
               "Payload inválido o demasiado grande (máx. 150 KB / 50 vistas)."
             );
           }
-          // Evitar que un preview altere la lista blanca de orígenes en memoria
-          const safePayload =
-            payload.site && typeof payload.site === "object"
-              ? {
-                  ...payload,
-                  site: {
-                    ...payload.site,
-                    preview: {
-                      allowedOrigins: Array.isArray(lockedAllowedOrigins)
-                        ? [...lockedAllowedOrigins]
-                        : [],
-                    },
-                  },
-                }
-              : payload;
+          const safePayload = normalizePreviewPayload(payload);
           applyContent(safePayload);
           replyTarget?.postMessage(
             { type: "cms:ack", ok: true, currentView: currentViewId },
@@ -2363,6 +2424,7 @@
       });
       if (!response.ok) return;
       const json = await response.json();
+      baseContent = json;
       if (lockedAllowedOrigins === null) {
         const rawOrigins = json?.site?.preview?.allowedOrigins;
         lockedAllowedOrigins = Array.isArray(rawOrigins)
