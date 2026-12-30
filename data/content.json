@@ -1,7 +1,7 @@
 {
   "$schema": "./content.schema.json",
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-30T00:55:00-03:00",
+  "updatedAt": "2026-12-30T04:46:02.754Z",
   "site": {
     "id": "solar",
     "name": "Solar Servicios Sociales",
@@ -31,6 +31,11 @@
           "label": "Versión web clásica",
           "href": "clasica.html"
         }
+      ]
+    },
+    "preview": {
+      "allowedOrigins": [
+        "https://gestor-web-app.vercel.app"
       ]
     }
   },
